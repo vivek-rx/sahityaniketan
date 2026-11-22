@@ -397,9 +397,9 @@ export function HeroCarousel() {
                 <button
                   key={dot}
                   onClick={() => scrollTo(dot)}
-                  className={`rounded-full transition-all duration-300 cursor-pointer ${
+                  className={`rounded-full transition-[transform,opacity] duration-300 cursor-pointer ${
                     selectedIndex === dot
-                      ? "h-1.5 w-5 bg-[#E5B869]"
+                      ? "h-1.5 w-5 bg-[#800020]"
                       : "h-1.5 w-1.5 bg-white/40 hover:bg-white/70"
                   }`}
                   aria-label={`Go to slide ${dot + 1}`}
@@ -413,14 +413,14 @@ export function HeroCarousel() {
 
           <button
             onClick={scrollPrev}
-            className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-30 h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-black/30 hover:bg-black/55 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer active:scale-90"
+            className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-30 h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-black/30 hover:bg-black/55 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-[transform,opacity] cursor-pointer active:scale-90"
             aria-label="Previous Slide"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
           <button
             onClick={scrollNext}
-            className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-30 h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-black/30 hover:bg-black/55 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all cursor-pointer active:scale-90"
+            className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-30 h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-black/30 hover:bg-black/55 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-[transform,opacity] cursor-pointer active:scale-90"
             aria-label="Next Slide"
           >
             <ChevronRight className="h-4 w-4" />

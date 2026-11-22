@@ -153,7 +153,7 @@ export default function NotFound() {
               display: inline-flex;
               align-items: center;
               gap: 8px;
-              transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+              transition: transform, opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
               box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
               cursor: pointer;
             }
@@ -182,7 +182,7 @@ export default function NotFound() {
               display: inline-flex;
               align-items: center;
               gap: 8px;
-              transition: all 0.2s ease;
+              transition: transform, opacity 0.2s ease;
               cursor: pointer;
             }
 
