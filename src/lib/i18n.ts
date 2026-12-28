@@ -1,17 +1,18 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import { TRANSLATIONS } from "./translations";
+import mrJson from "../locales/mr/translation.json";
+import hiJson from "../locales/hi/translation.json";
+import enJson from "../locales/en/translation.json";
 
-// Resources loaded synchronously into i18next from our master translations
 const resources = {
   mr: {
-    translation: TRANSLATIONS.mr,
+    translation: mrJson,
   },
   hi: {
-    translation: TRANSLATIONS.hi,
+    translation: hiJson,
   },
   en: {
-    translation: TRANSLATIONS.en,
+    translation: enJson,
   },
 };
 

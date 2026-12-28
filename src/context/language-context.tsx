@@ -11,7 +11,7 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType>({
-  language: "mr",
+  language: "mr" as Language,
   setLanguage: () => {},
   t: TRANSLATIONS.mr,
 });
@@ -37,7 +37,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     i18n.changeLanguage(lang);
   };
 
-  const t = TRANSLATIONS[language] || TRANSLATIONS.mr;
+  const t = TRANSLATIONS[language];
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>

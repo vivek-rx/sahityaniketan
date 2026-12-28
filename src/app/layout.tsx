@@ -117,6 +117,7 @@ export default function RootLayout({
       className={`${geist.variable} ${baloo2.variable} ${notoSansDevanagari.variable}`}
     >
       <head>
+        <meta charSet="UTF-8" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Gajraj+One&display=swap" rel="stylesheet" />
