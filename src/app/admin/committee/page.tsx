@@ -11,7 +11,7 @@ import {
   setCommitteePhoto,
   deleteCommitteePhoto,
 } from "@/lib/actions/committee";
-import { createClient } from "@/lib/supabase/client";
+import { uploadAdminFile } from "@/lib/upload-client";
 import { useAdminLanguage } from "@/context/admin-language-context";
 
 /** Downscale to a portrait-friendly JPEG before upload (keeps storage small). */
@@ -70,21 +70,12 @@ export default function AdminCommitteePage() {
     setDoneSlug(null);
     try {
       const blob = await compressToJpeg(file);
-      const supabase = createClient();
       const path = `team/${slug}.jpg`;
-      let finalUrl = "";
-      const up = await supabase.storage
-        .from("cms-media")
-        .upload(path, blob, { cacheControl: "3600", upsert: true, contentType: "image/jpeg" });
-      if (up.error) {
-        const fb = await supabase.storage
-          .from("library")
-          .upload(path, blob, { cacheControl: "3600", upsert: true, contentType: "image/jpeg" });
-        if (fb.error) throw new Error(fb.error.message);
-        finalUrl = supabase.storage.from("library").getPublicUrl(path).data.publicUrl;
-      } else {
-        finalUrl = supabase.storage.from("cms-media").getPublicUrl(path).data.publicUrl;
-      }
+      let finalUrl = await uploadAdminFile(blob, {
+        bucket: "cms-media",
+        path,
+        filename: `${slug}.jpg`,
+      });
       // Bust CDN cache on re-uploads
       finalUrl = `${finalUrl}${finalUrl.includes("?") ? "&" : "?"}v=${Date.now()}`;
       await setCommitteePhoto(slug, finalUrl);

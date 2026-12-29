@@ -13,7 +13,7 @@ import {
   IconClipboard,
 } from "@tabler/icons-react";
 import { BobbingDots } from "@/components/ui/bobbing-dots";
-import { createClient } from "@/lib/supabase/client";
+import { uploadAdminFile } from "@/lib/upload-client";
 import { cn } from "@/lib/utils";
 import classes from "./DropzoneButton.module.css";
 
@@ -250,25 +250,7 @@ export function DropzoneButton({
     try {
       setIsUploading(true);
       setErrorMessage(null);
-      const supabase = createClient();
-      const ext = file.name.split(".").pop() || "jpg";
-      const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}.${ext}`;
-      const filePath = `uploads/${fileName}`;
-
-      // Upload to target bucket with fallback to 'library' bucket
-      const { error: uploadError } = await supabase.storage
-        .from(bucket)
-        .upload(filePath, file, { cacheControl: "3600", upsert: true });
-
-      if (uploadError) {
-        const { error: fallbackError } = await supabase.storage
-          .from("library")
-          .upload(filePath, file, { cacheControl: "3600", upsert: true });
-        if (fallbackError) throw uploadError;
-      }
-
-      const { data: publicUrlData } = supabase.storage.from(bucket).getPublicUrl(filePath);
-      const finalUrl = publicUrlData?.publicUrl || "";
+      const finalUrl = await uploadAdminFile(file, { bucket });
 
       setUploadedUrl(finalUrl);
       onUploadSuccess?.(finalUrl);

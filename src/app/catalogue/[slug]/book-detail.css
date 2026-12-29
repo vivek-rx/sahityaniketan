@@ -1,0 +1,153 @@
+/*
+ * Goodreads-style book detail page — typography helpers.
+ * The page mimics the information architecture and reading rhythm of a
+ * modern book page (serif display headings, clean sans body, generous
+ * measure) using only free fonts already loaded for this route:
+ *   --font-gr-latin : Libre Baskerville (Latin display)
+ *   --font-gr-deva  : Noto Serif Devanagari (Devanagari display)
+ */
+
+.gr-serif {
+  font-family: var(--font-gr-latin), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+.gr-serif[lang="mr"],
+.gr-serif[lang="hi"],
+.gr-serif[lang="sa"] {
+  font-family: var(--font-gr-deva), var(--font-gr-latin), Georgia, serif;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+/* Goodreads-style genre link: regular weight, thick green underline sitting
+   a little below the baseline. */
+.gr-genre-link {
+  text-decoration-line: underline;
+  text-decoration-color: #409970;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.gr-genre-link:hover {
+  color: #1e6b4d;
+  text-decoration-color: #1e6b4d;
+}
+
+html.dark .gr-genre-link {
+  text-decoration-color: #c9a25a;
+}
+
+html.dark .gr-genre-link:hover {
+  color: #f5d38a;
+  text-decoration-color: #f5d38a;
+}
+
+/* Review text: keep the authored line breaks, never collapse long words out
+   of the column. */
+.gr-review-text {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* Fade the right edge of the related-books rail when more cards exist. */
+.gr-rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gr-rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gr-rail {
+    scroll-behavior: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Page-scoped resets                                                 */
+/*  The site-wide typography rules are tuned for editorial pages; the  */
+/*  book page follows a tighter "catalogue record" rhythm, so a few    */
+/*  globals are re-scoped inside .gr-page only.                        */
+/* ------------------------------------------------------------------ */
+
+.gr-page p {
+  max-width: none;
+}
+
+/* Devanagari metadata, buttons and review copy read cleaner without the
+   global 0.01em tracking. */
+.gr-page :lang(mr),
+.gr-page :lang(hi) {
+  letter-spacing: 0;
+}
+
+/* Text colour escape hatches inside html.dark, where the global
+   `html.dark p { color: … !important }` rule otherwise wins. */
+html.dark .gr-page p.gr-p-ink {
+  color: #faf2e8 !important;
+}
+
+html.dark .gr-page label.gr-label-muted {
+  color: #b8a699 !important;
+}
+
+/* Dark-mode form fields: replace the global maroon field styling with the
+   page's softer plum surface + gold focus ring. */
+html.dark .gr-page input,
+html.dark .gr-page textarea,
+html.dark .gr-page select {
+  background-color: #1e1418 !important;
+  color: #faf2e8 !important;
+  border-color: #4a383e !important;
+}
+
+html.dark .gr-page input::placeholder,
+html.dark .gr-page textarea::placeholder {
+  color: #9c887b !important;
+}
+
+html.dark .gr-page input:focus,
+html.dark .gr-page textarea:focus,
+html.dark .gr-page select:focus {
+  border-color: #e5b869 !important;
+}
+
+/* Primary shelf button — the signature green pill, with a faint fabric
+   sheen so it reads as a tactile book-cloth rather than flat paint. */
+.gr-wtr-btn {
+  background-color: #3f8363;
+  background-image: linear-gradient(
+    104deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.02) 34%,
+    rgba(0, 0, 0, 0.07) 58%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 1px 2px rgba(30, 25, 21, 0.12);
+}
+
+.gr-wtr-btn:hover {
+  background-color: #357256;
+}
+
+html.dark .gr-wtr-btn {
+  background-color: #3d7f60;
+}
+
+html.dark .gr-wtr-btn:hover {
+  background-color: #47906d;
+}
+
+/* Hide the related-books arrow on touch-first screens (the rail is
+   swipeable there, like the reference layout). */
+@media (hover: none) {
+  .gr-rail-arrow {
+    display: none;
+  }
+}

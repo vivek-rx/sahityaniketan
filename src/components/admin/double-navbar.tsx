@@ -143,6 +143,8 @@ export const CATEGORY_LINKS: Record<string, SubLinkItem[]> = {
     { label: "Notice Board", href: "/admin/noticeboard", badge: "Live" },
     { label: "Carousel Manager", href: "/admin/carousel" },
     { label: "Gallery Albums", href: "/admin/gallery" },
+    { label: "Books (पुस्तके)", href: "/admin/books" },
+    { label: "Authors (लेखक)", href: "/admin/authors" },
     { label: "Sahitya Sanchit Stories", href: "/admin/stories" },
     { label: "Choice Awards (पुरस्कार)", href: "/admin/awards" },
   ],
@@ -166,7 +168,7 @@ export function DoubleNavbar() {
 
   // Determine active section based on current pathname
   const getInitialActive = () => {
-    if (pathname.includes("carousel") || pathname.includes("gallery") || pathname.includes("noticeboard") || pathname.includes("stories") || pathname.includes("awards") || pathname.includes("committee")) {
+    if (pathname.includes("carousel") || pathname.includes("gallery") || pathname.includes("noticeboard") || pathname.includes("stories") || pathname.includes("awards") || pathname.includes("committee") || pathname.includes("books") || pathname.includes("authors")) {
       return "Content";
     }
     if (pathname.includes("testimonials")) return "Community";
@@ -197,6 +199,12 @@ export function DoubleNavbar() {
     } else if (pathname === "/admin/awards") {
       setActive("Content");
       setActiveLink("Choice Awards (पुरस्कार)");
+    } else if (pathname === "/admin/books") {
+      setActive("Content");
+      setActiveLink("Books (पुस्तके)");
+    } else if (pathname === "/admin/authors") {
+      setActive("Content");
+      setActiveLink("Authors (लेखक)");
     } else if (pathname === "/admin/committee") {
       setActive("Content");
       setActiveLink("Committee Photos");

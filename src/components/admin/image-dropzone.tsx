@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { UploadCloud, CheckCircle, Clipboard, X, MessageCircle } from "lucide-react";
 import { BobbingDots } from "@/components/ui/bobbing-dots";
-import { createClient } from "@/lib/supabase/client";
+import { uploadAdminFile } from "@/lib/upload-client";
 
 interface ImageDropzoneProps {
   onUploadSuccess?: (url: string) => void;
@@ -42,28 +42,7 @@ export function ImageDropzone({
     try {
       setIsUploading(true);
       setError(null);
-      const supabase = createClient();
-      const ext = file.name.split(".").pop() || "jpg";
-      const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}.${ext}`;
-      const filePath = `uploads/${fileName}`;
-
-      const { data, error: uploadError } = await supabase.storage
-        .from(bucket)
-        .upload(filePath, file, { cacheControl: "3600", upsert: true });
-
-      if (uploadError) {
-        const { error: fallbackError } = await supabase.storage
-          .from("library")
-          .upload(filePath, file, { cacheControl: "3600", upsert: true });
-
-        if (fallbackError) throw uploadError;
-      }
-
-      const { data: publicUrlData } = supabase.storage
-        .from(bucket)
-        .getPublicUrl(filePath);
-
-      const finalUrl = publicUrlData?.publicUrl || "";
+      const finalUrl = await uploadAdminFile(file, { bucket });
       setUploadedUrl(finalUrl);
       onUploadSuccess?.(finalUrl);
     } catch (err: any) {

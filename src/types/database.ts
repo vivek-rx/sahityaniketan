@@ -50,6 +50,15 @@ export interface BookRating {
   created_at: string;
 }
 
+/** Public, display-ready review projected from public.book_ratings. */
+export interface BookReviewEntry {
+  id: string;
+  reviewer_name: string;
+  rating: number;
+  comment: string;
+  created_at: string;
+}
+
 export interface Event {
   id: string;
   title: string;

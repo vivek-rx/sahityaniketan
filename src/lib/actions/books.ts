@@ -4,7 +4,9 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { logAction } from "./audit";
-import type { Book } from "@/types/database";
+import { cleanReviewerName, encodeReviewerEmail } from "@/lib/review-identity";
+import { getPublicBookRatingSummary } from "@/lib/books/public";
+import type { Book, BookReviewEntry } from "@/types/database";
 
 // ─── READ ─────────────────────────────────────────────────────
 
@@ -44,6 +46,24 @@ export async function getBooks({
   const { data, error, count } = await query;
   if (error) throw new Error(error.message);
   return { books: data ?? [], total: count ?? 0 };
+}
+
+/** Admin listing (service role; includes archived rows). */
+export async function getBooksAdmin(search = ""): Promise<Book[]> {
+  await requireAdmin();
+  const supabase = createAdminClient() as any;
+  let query = supabase
+    .from("books")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(500);
+  if (search.trim()) {
+    const q = search.trim();
+    query = query.or(`title.ilike.%${q}%,title_marathi.ilike.%${q}%,author.ilike.%${q}%,isbn.ilike.%${q}%`);
+  }
+  const { data, error } = await query;
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Book[];
 }
 
 export async function getAllBooks() {
@@ -199,51 +219,68 @@ export async function fetchBookCoverByISBN(isbn: string): Promise<string | null>
 }
 
 // ─── BOOK REVIEWS & RATINGS ───────────────────────────────────
+// Reader reviews live in `book_ratings` (see src/lib/review-identity.ts for why
+// the display name is stored in the `user_email` column).
 
-export async function getBookReviews(bookId: string) {
-  try {
-    const supabase = (await createClient()) as any;
-    const { data, error } = await supabase
-      .from("book_reviews")
-      .select("*")
-      .eq("book_id", bookId)
-      .order("created_at", { ascending: false });
-    if (error) return [];
-    return data ?? [];
-  } catch {
-    return [];
-  }
+export async function getBookReviews(bookId: string): Promise<BookReviewEntry[]> {
+  const summary = await getPublicBookRatingSummary(bookId);
+  return summary.reviews;
 }
 
 export async function createBookReview(review: {
-  book_id: string;
-  reviewer_name: string;
+  bookId: string;
+  reviewerName: string;
   rating: number;
-  title: string;
   comment: string;
-}) {
+}): Promise<
+  { ok: true; review: BookReviewEntry } | { ok: false; error: string }
+> {
+  const bookId = String(review.bookId || "").trim();
+  const reviewerName = cleanReviewerName(review.reviewerName || "");
+  const rating = Math.round(Number(review.rating));
+  const comment = (review.comment || "").normalize("NFC").trim().slice(0, 2000);
+
+  if (!bookId) return { ok: false, error: "Missing book id" };
+  if (!reviewerName) return { ok: false, error: "Please enter your name." };
+  if (!Number.isFinite(rating) || rating < 1 || rating > 5) {
+    return { ok: false, error: "Please choose a star rating." };
+  }
+  if (comment.length < 2) {
+    return { ok: false, error: "Please write a short review." };
+  }
+
   try {
     const supabase = (await createClient()) as any;
     const { data, error } = await supabase
-      .from("book_reviews")
+      .from("book_ratings")
       .insert([
         {
-          book_id: review.book_id,
-          reviewer_name: review.reviewer_name,
-          rating: review.rating,
-          title: review.title,
-          comment: review.comment,
+          book_id: bookId,
+          user_email: encodeReviewerEmail(reviewerName),
+          rating_score: rating,
+          review_text: comment,
         },
       ])
-      .select()
+      .select("id, rating_score, review_text, created_at")
       .single();
 
     if (error) {
       console.error("Failed to create review in Supabase:", error.message);
+      return { ok: false, error: "Could not save the review. Please try again." };
     }
-    return data;
+
+    return {
+      ok: true,
+      review: {
+        id: data.id,
+        reviewer_name: reviewerName,
+        rating,
+        comment,
+        created_at: data.created_at,
+      },
+    };
   } catch (err) {
     console.error("Failed to create review:", err);
-    return null;
+    return { ok: false, error: "Could not save the review. Please try again." };
   }
 }

@@ -39,6 +39,7 @@ import { DropzoneButton } from "@/components/admin/dropzone-button";
 import { BobbingDots } from "@/components/ui/bobbing-dots";
 import { useAdminLanguage } from "@/context/admin-language-context";
 import { createClient } from "@/lib/supabase/client";
+import { uploadAdminFile } from "@/lib/upload-client";
 import {
   getDailyAnnouncement,
   updateDailyAnnouncement,
@@ -246,27 +247,14 @@ export default function AdminDashboardPage() {
     setMediaSuccess(null);
 
     try {
-      const supabase = createClient();
       const ext = droppedFile.name.split(".").pop() || "jpg";
       const fileName = `whatsapp_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${ext}`;
-      const filePath = `uploads/${fileName}`;
 
-      // Upload file to storage
-      const { error: uploadError } = await supabase.storage
-        .from("cms-media")
-        .upload(filePath, droppedFile, { cacheControl: "3600", upsert: true });
-
-      let publicUrl = "";
-      if (uploadError) {
-        // Fallback to library bucket
-        const { error: fallbackError } = await supabase.storage
-          .from("library")
-          .upload(filePath, droppedFile, { cacheControl: "3600", upsert: true });
-        if (fallbackError) throw new Error(fallbackError.message);
-        publicUrl = supabase.storage.from("library").getPublicUrl(filePath).data.publicUrl;
-      } else {
-        publicUrl = supabase.storage.from("cms-media").getPublicUrl(filePath).data.publicUrl;
-      }
+      // Upload file to storage via the admin upload API
+      const publicUrl = await uploadAdminFile(droppedFile, {
+        bucket: "cms-media",
+        filename: fileName,
+      });
 
       if (!publicUrl) throw new Error("Could not retrieve public URL for uploaded file.");
 

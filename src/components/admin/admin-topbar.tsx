@@ -41,6 +41,18 @@ export function AdminTopbar({ title, subtitle }: AdminTopbarProps) {
     { href: "/admin/noticeboard", label: t.navNotices, sublabel: t.navNoticesSub, icon: Megaphone },
     { href: "/admin/gallery", label: t.navGallery, sublabel: t.navGallerySub, icon: UploadCloud },
     { href: "/admin/carousel", label: t.navCarousel, sublabel: t.navCarouselSub, icon: Layers },
+    {
+      href: "/admin/books",
+      label: lang === "mr" ? "पुस्तके व ग्रंथ" : "Books",
+      sublabel: lang === "mr" ? "ग्रंथ जोडा / दुरुस्त करा" : "Add & Edit Books",
+      icon: BookOpen,
+    },
+    {
+      href: "/admin/authors",
+      label: lang === "mr" ? "लेखक" : "Authors",
+      sublabel: lang === "mr" ? "लेखक जोडा / फोटो" : "Add Authors & Photos",
+      icon: UserCheck,
+    },
     { href: "/catalogue", label: t.navCatalogue, sublabel: t.navCatalogueSub, icon: BookOpen, external: true },
   ];
 

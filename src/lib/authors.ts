@@ -580,7 +580,28 @@ function bookPopularity(a: BookVolume, b: BookVolume): number {
  * - Aliases of the same person ("कुसुमाग्रज" / "वि. वा. शिरवाडकर (कुसुमाग्रज)") merge.
  * - Unknown authors become fallback collections instead of disappearing.
  */
-export function buildAuthorCollections(books: BookVolume[]): AuthorCollection[] {
+export function buildAuthorCollections(
+  books: BookVolume[],
+  extraProfiles: AuthorProfile[] = []
+): AuthorCollection[] {
+  // Merge curated profiles with admin-added profiles from the CMS.
+  let lookupProfile = findAuthorProfile;
+  if (extraProfiles.length > 0) {
+    const map = new Map<string, AuthorProfile>(PROFILE_BY_ALIAS);
+    for (const profile of extraProfiles) {
+      const keys = [
+        profile.slug,
+        profile.name?.mr,
+        profile.name?.hi,
+        profile.name?.en,
+        ...(profile.aliases ?? []),
+      ].filter(Boolean) as string[];
+      for (const key of keys) map.set(canonAuthorKey(key), profile);
+    }
+    lookupProfile = (name?: string | null) =>
+      name ? map.get(canonAuthorKey(name)) ?? null : null;
+  }
+
   const buckets = new Map<
     string,
     {
@@ -597,7 +618,7 @@ export function buildAuthorCollections(books: BookVolume[]): AuthorCollection[] 
       book.author?.trim() ||
       book.authors?.[0]?.trim() ||
       "अज्ञात लेखक";
-    const profile = findAuthorProfile(raw) ?? findAuthorProfile(book.author);
+    const profile = lookupProfile(raw) ?? lookupProfile(book.author);
     const slug = profile?.slug ?? fallbackAuthorSlug(raw);
     let bucket = buckets.get(slug);
     if (!bucket) {

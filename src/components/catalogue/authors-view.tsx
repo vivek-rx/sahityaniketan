@@ -41,6 +41,7 @@ import {
   buildAuthorCollections,
   canonAuthorKey,
   type AuthorCollection,
+  type AuthorProfile,
 } from "@/lib/authors";
 import type { Language } from "@/lib/translations";
 import { cn } from "@/lib/utils";
@@ -1474,6 +1475,7 @@ export function AuthorsView() {
   const searchParams = useSearchParams();
 
   const [books, setBooks] = useState<BookVolume[] | null>(null);
+  const [customAuthors, setCustomAuthors] = useState<AuthorProfile[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [reloadKey, setReloadKey] = useState(0);
   const [followed, setFollowed] = useState<string[]>([]);
@@ -1483,6 +1485,20 @@ export function AuthorsView() {
   const pendingScrollRef = useRef<"hero" | "index" | null>(null);
 
   const rawAuthor = searchParams.get("author") ?? "";
+
+  /* Load admin-added author profiles (merged with the curated ones). */
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/authors")
+      .then((r) => (r.ok ? r.json() : { authors: [] }))
+      .then((data: { authors?: AuthorProfile[] }) => {
+        if (!cancelled && Array.isArray(data.authors)) setCustomAuthors(data.authors);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]);
 
   /* Load the catalogue once (module cache keeps author switching instant). */
   useEffect(() => {
@@ -1531,8 +1547,8 @@ export function AuthorsView() {
   }, []);
 
   const collections = useMemo(
-    () => (books ? buildAuthorCollections(books) : []),
-    [books]
+    () => (books ? buildAuthorCollections(books, customAuthors) : []),
+    [books, customAuthors]
   );
 
   const selectedAuthor = useMemo(

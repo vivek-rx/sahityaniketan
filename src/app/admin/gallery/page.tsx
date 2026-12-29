@@ -37,7 +37,7 @@ import {
   deleteGalleryItemsBulk,
   getAlbumWithItems,
 } from "@/lib/actions/gallery";
-import { createClient } from "@/lib/supabase/client";
+import { uploadAdminFile } from "@/lib/upload-client";
 import type { GalleryAlbum, GalleryItem } from "@/types/database";
 
 type AlbumCategory = "Events" | "Library" | "Heritage" | "General";
@@ -334,35 +334,18 @@ export default function AdminGalleryPage() {
       display_order: number;
     }[] = [];
 
-    const supabase = createClient();
     let completedCount = 0;
 
     try {
-      // 1. Upload files to Supabase Storage
+      // 1. Upload files to storage via the admin upload API
       for (const item of pendingFiles) {
         const file = item.file;
-        const ext = file.name.split(".").pop() || "jpg";
-        const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}.${ext}`;
-        const filePath = `uploads/${fileName}`;
-
-        const { error: uploadError } = await supabase.storage
-          .from("cms-media")
-          .upload(filePath, file, { cacheControl: "3600", upsert: true });
-
         let finalUrl = "";
-        if (uploadError) {
-          // Fallback to library bucket
-          const { error: fallbackError } = await supabase.storage
-            .from("library")
-            .upload(filePath, file, { cacheControl: "3600", upsert: true });
-
-          if (fallbackError) {
-            console.error("Upload error for file:", file.name, fallbackError);
-            continue;
-          }
-          finalUrl = supabase.storage.from("library").getPublicUrl(filePath).data.publicUrl;
-        } else {
-          finalUrl = supabase.storage.from("cms-media").getPublicUrl(filePath).data.publicUrl;
+        try {
+          finalUrl = await uploadAdminFile(file, { bucket: "cms-media" });
+        } catch (uploadErr) {
+          console.error("Upload error for file:", file.name, uploadErr);
+          continue;
         }
 
         if (finalUrl) {
