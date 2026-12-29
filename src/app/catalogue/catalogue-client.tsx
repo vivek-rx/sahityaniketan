@@ -558,7 +558,7 @@ function CatalogueContent() {
                       <div className="space-y-1.5 flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px]">
                           <span className="px-2 py-0.5 rounded-md bg-[#800020]/10 dark:bg-[#800020]/25 text-[#800020] dark:text-[#E5B869] font-bold border border-[#800020]/20 dark:border-[#800020]/40">
-                            {book.category}
+                            {language === "en" ? book.categoryEn || book.category : book.category}
                           </span>
                           <span className="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-[#332228] text-stone-700 dark:text-stone-300 font-medium">
                             {LANGUAGE_BADGE[book.language]?.[langIdx] ?? book.language}
@@ -585,7 +585,11 @@ function CatalogueContent() {
                         </p>
 
                         <p className="text-xs text-stone-600 dark:text-stone-300 line-clamp-2 leading-relaxed font-devanagari">
-                          {language === "en" ? book.description : book.descriptionMarathi || book.description}
+                          {language === "en"
+                            ? book.description && !/[\u0900-\u097F]/.test(book.description)
+                              ? book.description
+                              : `${book.titleEn || book.title} — by ${book.authorEn || book.author}${book.categoryEn ? ` (${book.categoryEn})` : ""}`
+                            : book.descriptionMarathi || book.description}
                         </p>
 
                         <div className="flex flex-wrap items-center gap-3 pt-1 text-[11px] text-stone-500 dark:text-stone-400 font-mono">
@@ -674,7 +678,11 @@ function CatalogueContent() {
                         </p>
 
                         <p className="text-xs text-stone-600 dark:text-stone-300 line-clamp-2 leading-relaxed font-devanagari">
-                          {language === "en" ? book.description : book.descriptionMarathi || book.description}
+                          {language === "en"
+                            ? book.description && !/[\u0900-\u097F]/.test(book.description)
+                              ? book.description
+                              : `${book.titleEn || book.title} — by ${book.authorEn || book.author}${book.categoryEn ? ` (${book.categoryEn})` : ""}`
+                            : book.descriptionMarathi || book.description}
                         </p>
                       </div>
                     </div>

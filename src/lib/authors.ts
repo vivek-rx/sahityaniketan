@@ -692,6 +692,32 @@ export function buildAuthorCollections(
     });
   }
 
+  // Include admin-added author profiles even before any book is linked to them.
+  for (const profile of extraProfiles) {
+    if (collections.some((c) => c.slug === profile.slug)) continue;
+    const accent =
+      profile.accent ?? FALLBACK_ACCENTS[hashString(profile.slug) % FALLBACK_ACCENTS.length];
+    collections.push({
+      slug: profile.slug,
+      profile,
+      name: profile.name,
+      photo: profile.photo,
+      photoCredit: profile.photoCredit,
+      accent,
+      period: profile.period,
+      genres: profile.genres,
+      bio: profile.bio,
+      books: [],
+      popular: [],
+      groups: [],
+      languages: [],
+      avgRating: 0,
+      totalRatings: 0,
+      rank: profile.rank ?? 500,
+      isFallback: false,
+    });
+  }
+
   collections.sort((a, b) => {
     if (a.rank !== b.rank) return a.rank - b.rank;
     if (b.books.length !== a.books.length) return b.books.length - a.books.length;

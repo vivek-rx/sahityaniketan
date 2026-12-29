@@ -7,7 +7,10 @@ import type { Book } from "@/types/database";
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
   const query = searchParams.get("q") || "";
-  const limit = parseInt(searchParams.get("limit") || "15", 10);
+  const parsedLimit = parseInt(searchParams.get("limit") || "15", 10);
+  const limit = Number.isFinite(parsedLimit)
+    ? Math.min(Math.max(parsedLimit, 1), 50)
+    : 15;
 
   try {
     const { books: dbBooks, total } = await getBooks({ search: query, pageSize: limit });

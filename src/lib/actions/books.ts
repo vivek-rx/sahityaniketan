@@ -1,14 +1,31 @@
 "use server";
 
-import { createAdminClient } from "@/lib/supabase/admin";
+import { headers } from "next/headers";
+import { createAdminClient, createUntypedAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { logAction } from "./audit";
 import { cleanReviewerName, encodeReviewerEmail } from "@/lib/review-identity";
 import { getPublicBookRatingSummary } from "@/lib/books/public";
+import {
+  fetchOpenLibraryCoverByISBN,
+  resolveFreeApiCoverUrl,
+} from "@/lib/open-library-cover";
 import type { Book, BookReviewEntry } from "@/types/database";
 
 // ─── READ ─────────────────────────────────────────────────────
+
+/**
+ * Strip PostgREST filter syntax characters so a search term cannot inject
+ * extra `.or()` clauses (commas/parens) or act as a wildcard (`%`, `*`).
+ */
+function sanitizeSearchTerm(raw: string): string {
+  return raw
+    .replace(/[(),%*\\"']/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 100);
+}
 
 export async function getBooks({
   page = 1,
@@ -29,15 +46,24 @@ export async function getBooks({
   featured?: boolean;
   archived?: boolean;
 } = {}) {
+  const safePage = Number.isFinite(page) && page > 0 ? Math.floor(page) : 1;
+  const safePageSize = Number.isFinite(pageSize)
+    ? Math.min(Math.max(Math.floor(pageSize), 1), 100)
+    : 20;
+  const term = sanitizeSearchTerm(search || "");
   const supabase = (await createClient()) as any;
   let query = supabase
     .from("books")
     .select("*", { count: "exact" })
     .eq("is_archived", archived)
     .order("created_at", { ascending: false })
-    .range((page - 1) * pageSize, page * pageSize - 1);
+    .range((safePage - 1) * safePageSize, safePage * safePageSize - 1);
 
-  if (search) query = query.or(`title.ilike.%${search}%,author.ilike.%${search}%,isbn.ilike.%${search}%`);
+  if (term) {
+    query = query.or(
+      `title.ilike.%${term}%,author.ilike.%${term}%,isbn.ilike.%${term}%`
+    );
+  }
   if (category) query = query.eq("category", category);
   if (language) query = query.eq("language", language);
   if (availability) query = query.eq("availability", availability);
@@ -57,9 +83,11 @@ export async function getBooksAdmin(search = ""): Promise<Book[]> {
     .select("*")
     .order("created_at", { ascending: false })
     .limit(500);
-  if (search.trim()) {
-    const q = search.trim();
-    query = query.or(`title.ilike.%${q}%,title_marathi.ilike.%${q}%,author.ilike.%${q}%,isbn.ilike.%${q}%`);
+  const q = sanitizeSearchTerm(search || "");
+  if (q) {
+    query = query.or(
+      `title.ilike.%${q}%,title_marathi.ilike.%${q}%,author.ilike.%${q}%,isbn.ilike.%${q}%`
+    );
   }
   const { data, error } = await query;
   if (error) throw new Error(error.message);
@@ -106,13 +134,17 @@ export async function getBookById(id: string) {
 export async function createBook(input: Omit<Book, "id" | "created_at" | "updated_at">) {
   await requireAdmin();
 
-  // Automatic cover: if the librarian did not upload one, try the ISBN once.
-  // A miss is fine — /api/covers/{id}.svg generates a typographic cover, so
-  // no book is ever left with a blank image and nothing is stored in the 1 GB
-  // Supabase bucket.
+  // Automatic cover: if the librarian did not upload one, query the free
+  // Open Library API by ISBN and then by author-verified title search.
+  // No image is downloaded or stored in Supabase Storage.
   const payload = { ...input };
-  if (!payload.cover_url && payload.isbn) {
-    const resolved = await fetchBookCoverByISBN(payload.isbn);
+  if (!payload.cover_url) {
+    const resolved = await resolveFreeApiCoverUrl({
+      isbn: payload.isbn,
+      title: payload.title,
+      titleMarathi: payload.title_marathi,
+      author: payload.author,
+    });
     if (resolved) payload.cover_url = resolved;
   }
 
@@ -207,15 +239,7 @@ export async function bulkImportBooks(rows: Omit<Book, "id" | "created_at" | "up
 // ─── FETCH COVER FROM OPEN LIBRARY ───────────────────────────
 
 export async function fetchBookCoverByISBN(isbn: string): Promise<string | null> {
-  try {
-    const url = `https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`;
-    const res = await fetch(url, { next: { revalidate: 86400 } });
-    const json = await res.json();
-    const book = json[`ISBN:${isbn}`];
-    return book?.cover?.large ?? book?.cover?.medium ?? null;
-  } catch {
-    return null;
-  }
+  return fetchOpenLibraryCoverByISBN(isbn);
 }
 
 // ─── BOOK REVIEWS & RATINGS ───────────────────────────────────
@@ -225,6 +249,37 @@ export async function fetchBookCoverByISBN(isbn: string): Promise<string | null>
 export async function getBookReviews(bookId: string): Promise<BookReviewEntry[]> {
   const summary = await getPublicBookRatingSummary(bookId);
   return summary.reviews;
+}
+
+// Per-instance in-memory rate limit for anonymous reader reviews.
+const reviewBuckets = new Map<string, { count: number; resetAt: number }>();
+const REVIEW_WINDOW_MS = 10 * 60 * 1000;
+const MAX_REVIEWS_PER_WINDOW = 5;
+
+async function allowReviewRequest(): Promise<boolean> {
+  try {
+    const h = await headers();
+    const ip =
+      (h.get("x-forwarded-for") || "").split(",")[0].trim() ||
+      h.get("x-real-ip") ||
+      "unknown";
+    const now = Date.now();
+    if (reviewBuckets.size > 5000) {
+      for (const [key, entry] of reviewBuckets) {
+        if (entry.resetAt <= now) reviewBuckets.delete(key);
+      }
+    }
+    const bucket = reviewBuckets.get(ip);
+    if (!bucket || bucket.resetAt <= now) {
+      reviewBuckets.set(ip, { count: 1, resetAt: now + REVIEW_WINDOW_MS });
+      return true;
+    }
+    if (bucket.count >= MAX_REVIEWS_PER_WINDOW) return false;
+    bucket.count += 1;
+    return true;
+  } catch {
+    return true;
+  }
 }
 
 export async function createBookReview(review: {
@@ -248,9 +303,17 @@ export async function createBookReview(review: {
   if (comment.length < 2) {
     return { ok: false, error: "Please write a short review." };
   }
+  if (!(await allowReviewRequest())) {
+    return {
+      ok: false,
+      error: "Too many reviews submitted. Please try again in a few minutes.",
+    };
+  }
 
   try {
-    const supabase = (await createClient()) as any;
+    // Service-role insert after validation so the public REST API doesn't need
+    // an open INSERT policy on book_ratings.
+    const supabase = createUntypedAdminClient() as any;
     const { data, error } = await supabase
       .from("book_ratings")
       .insert([

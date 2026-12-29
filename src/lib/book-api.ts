@@ -571,7 +571,7 @@ export async function searchBooksOnline(query: string, limit = 15): Promise<Book
       const title = doc.title || "Untitled Volume";
       const publishYear = doc.first_publish_year || doc.publish_year?.[0] || "N/A";
       const coverUrl = doc.cover_i
-        ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`
+        ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-L.jpg`
         : "";
       const keyId = doc.key ? doc.key.replace("/works/", "") : `ol-${index}`;
       const isbn = doc.isbn?.[0] || undefined;

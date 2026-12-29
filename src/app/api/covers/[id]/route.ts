@@ -2,19 +2,17 @@ import { NextResponse } from "next/server";
 import { getPublicBookById } from "@/lib/books/public";
 import { generateCoverSvg } from "@/lib/covers";
 import { sanitizeCoverUrl } from "@/lib/book-mapper";
+import { resolveFreeApiCoverUrl } from "@/lib/open-library-cover";
 
 export const revalidate = 3600;
 
 /**
- * Direct cover API — no storage, no upload step.
+ * Direct cover API — no storage, no upload step, no downloaded files.
  *
  * GET /api/covers/{bookId}.svg
  *   - 302 to the stored real cover when `books.cover_url` is set
- *   - otherwise a generated 600×900 typographic cover (≈2 KB, cached at the edge)
- *
- * The `.svg` suffix matters: next/image treats SVG sources as unoptimized
- * automatically, so catalogue cards can keep using <Image> without enabling
- * dangerouslyAllowSVG for the whole site.
+ *   - 302 to a live Open Library cover URL when found via the free API
+ *   - otherwise a clean library-branded typographic SVG cover (≈2 KB, cached)
  */
 export async function GET(
   _request: Request,
@@ -35,6 +33,21 @@ export async function GET(
   const storedCover = sanitizeCoverUrl(book.cover_url);
   if (storedCover) {
     return NextResponse.redirect(storedCover, {
+      status: 302,
+      headers: {
+        "Cache-Control": "public, max-age=3600, s-maxage=86400",
+      },
+    });
+  }
+
+  const apiCover = await resolveFreeApiCoverUrl({
+    isbn: book.isbn,
+    title: book.title,
+    titleMarathi: book.title_marathi,
+    author: book.author,
+  });
+  if (apiCover) {
+    return NextResponse.redirect(apiCover, {
       status: 302,
       headers: {
         "Cache-Control": "public, max-age=3600, s-maxage=86400",
