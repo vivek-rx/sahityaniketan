@@ -20,19 +20,19 @@
   font-weight: 600;
 }
 
-/* Goodreads-style genre link: regular weight, thick green underline sitting
+/* Editorial genre link: regular weight, maroon underline sitting
    a little below the baseline. */
 .gr-genre-link {
   text-decoration-line: underline;
-  text-decoration-color: #409970;
+  text-decoration-color: #800020;
   text-decoration-thickness: 2px;
   text-underline-offset: 7px;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
 .gr-genre-link:hover {
-  color: #1e6b4d;
-  text-decoration-color: #1e6b4d;
+  color: #5c0017;
+  text-decoration-color: #5c0017;
 }
 
 html.dark .gr-genre-link {
@@ -116,15 +116,15 @@ html.dark .gr-page select:focus {
   border-color: #e5b869 !important;
 }
 
-/* Primary shelf button — the signature green pill, with a faint fabric
+/* Primary shelf button — the maroon/gold signature pill, with a faint fabric
    sheen so it reads as a tactile book-cloth rather than flat paint. */
 .gr-wtr-btn {
-  background-color: #3f8363;
+  background-color: #800020;
   background-image: linear-gradient(
     104deg,
     rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.02) 34%,
-    rgba(0, 0, 0, 0.07) 58%,
+    rgba(229, 184, 105, 0.14) 34%,
+    rgba(0, 0, 0, 0.12) 58%,
     rgba(255, 255, 255, 0.08) 100%
   );
   box-shadow:
@@ -133,15 +133,15 @@ html.dark .gr-page select:focus {
 }
 
 .gr-wtr-btn:hover {
-  background-color: #357256;
+  background-color: #66001a;
 }
 
 html.dark .gr-wtr-btn {
-  background-color: #3d7f60;
+  background-color: #9a2137;
 }
 
 html.dark .gr-wtr-btn:hover {
-  background-color: #47906d;
+  background-color: #b02a43;
 }
 
 /* Hide the related-books arrow on touch-first screens (the rail is

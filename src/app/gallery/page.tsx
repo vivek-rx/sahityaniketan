@@ -336,7 +336,7 @@ function GalleryContent() {
               </div>
 
               {/* Modal Body: Photo Carousel Display */}
-              <div className="relative flex-1 bg-black/40 flex items-center justify-center overflow-hidden min-h-[280px] sm:min-h-[420px] max-h-[55vh]">
+              <div className="relative h-[44vh] min-h-[260px] sm:h-[52vh] sm:min-h-[360px] max-h-[55vh] bg-black/40 flex items-center justify-center overflow-hidden">
                 {/* Main Photo (fit contain so aspect ratio stays exact) */}
                 <div className="relative w-full h-full flex items-center justify-center p-4">
                   <Image

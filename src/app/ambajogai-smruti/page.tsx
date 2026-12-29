@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   Navbar, 
   Footer,
-  Breadcrumbs 
+  PageHeader
 } from "@/components/layout";
 import { 
   Landmark, 
@@ -88,56 +88,47 @@ export default function RememberingAmbajogaiPage() {
       <Navbar />
       <main id="main-content" className="min-h-screen bg-[#FAF8F5] dark:bg-[#120B0D] text-stone-900 dark:text-[#FAF2E8] font-marathi-body transition-colors">
         
-        {/* =================================================================
-            1. PAGE BANNER (Editorial Heritage Letterpress Styling)
-           ================================================================= */}
-        <section className="relative overflow-hidden py-14 sm:py-18 bg-gradient-to-b from-[#800020] via-[#5C0017] to-[#120B0D] text-white border-b border-[#B8860B]/40">
-          <div className="absolute inset-0 bg-[radial-gradient(#B8860B_0.5px,transparent_0.5px)] [background-size:26px_26px] opacity-15 pointer-events-none" />
-
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-4">
-            <div className="flex justify-center">
-              <Breadcrumbs variant="transparent" />
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-marathi-heading text-white leading-tight">
-              {isEn
-                ? "Historic Memories of Ambajogai"
-                : isHi
-                ? "अंबाजोगाई की ऐतिहासिक स्मृतियाँ"
-                : "अंबाजोगाईच्या ऐतिहासिक स्मृती"}
-            </h1>
-
-            <p className="max-w-2xl mx-auto text-xs sm:text-sm text-stone-200 font-medium leading-relaxed">
-              {isEn
-                ? "Vintage photographs, historic periodicals, heritage monuments, literature, and living community archives preserved by Sahitya Niketan."
-                : isHi
-                ? "पुरानी तस्वीरें, ऐतिहासिक समाचार पत्र, प्राचीन इमारतें एवं सांस्कृतिक आंदोलनों की समृद्ध डिजिटल ज्ञान धरोहर।"
-                : "जुनी छायाचित्रे, ऐतिहासिक वृत्तपत्रे, प्राचीन वास्तू, साहित्यिक आणि लोकचळवळींचा जिवंत वारसा. केवळ ग्रंथालयापुरते मर्यादित न राहता संपूर्ण अंबाजोगाईचा डिजिटल ज्ञानवारसा."}
-            </p>
-
-            {/* In-Page Quick Stats */}
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs text-stone-300 font-medium">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#E5B869]" />
-                <span>
-                  {isEn
-                    ? `${AMBAJOGAI_MEMORY_ITEMS.length}+ Archival Records`
-                    : isHi
-                    ? `${AMBAJOGAI_MEMORY_ITEMS.length}+ ऐतिहासिक अभिलेख`
-                    : `${AMBAJOGAI_MEMORY_ITEMS.length}+ ऐतिहासिक नोंदी`}
-                </span>
-              </span>
-              <span>•</span>
+        <PageHeader
+          title={
+            isEn
+              ? "Historic Memories of Ambajogai"
+              : isHi
+              ? "अंबाजोगाई की ऐतिहासिक स्मृतियाँ"
+              : "अंबाजोगाईच्या ऐतिहासिक स्मृती"
+          }
+          subtitle={
+            isEn
+              ? "Vintage photographs, historic periodicals, heritage monuments, literature, and living community archives preserved by Sahitya Niketan."
+              : isHi
+              ? "पुरानी तस्वीरें, ऐतिहासिक समाचार पत्र, प्राचीन इमारतें एवं सांस्कृतिक आंदोलनों की समृद्ध डिजिटल ज्ञान धरोहर।"
+              : "जुनी छायाचित्रे, ऐतिहासिक वृत्तपत्रे, प्राचीन वास्तू, साहित्यिक आणि लोकचळवळींचा जिवंत वारसा. केवळ ग्रंथालयापुरते मर्यादित न राहता संपूर्ण अंबाजोगाईचा डिजिटल ज्ञानवारसा."
+          }
+          categoryBadge={
+            isEn ? "Ambajogai Digital Archive" : isHi ? "अंबाजोगाई डिजिटल अभिलेख" : "अंबाजोगाई डिजिटल अभिलेख"
+          }
+          backgroundImage="/images/real/library_vintage_books.png"
+        >
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full border border-[#E5B869]/25 bg-[#2A060C]/55 px-5 py-2.5 text-xs font-medium text-[#F5EBDD]/90 backdrop-blur-sm">
+            <span className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-[#E5B869]" />
               <span>
-                {isEn ? "Est. 1 August 1945" : isHi ? "स्थापना १ अगस्त १९४५" : "स्थापना १ ऑगस्ट १९४५"}
+                {isEn
+                  ? `${AMBAJOGAI_MEMORY_ITEMS.length}+ Archival Records`
+                  : isHi
+                  ? `${AMBAJOGAI_MEMORY_ITEMS.length}+ ऐतिहासिक अभिलेख`
+                  : `${AMBAJOGAI_MEMORY_ITEMS.length}+ ऐतिहासिक नोंदी`}
               </span>
-              <span>•</span>
-              <span>
-                {isEn ? "Mandai Bazar Road, Ambajogai" : isHi ? "मंडई बाजार रोड, अंबाजोगाई" : "मंडई बाजार रोड, अंबाजोगाई"}
-              </span>
-            </div>
+            </span>
+            <span className="text-white/25">•</span>
+            <span>
+              {isEn ? "Est. 1 August 1945" : isHi ? "स्थापना १ अगस्त १९४५" : "स्थापना १ ऑगस्ट १९४५"}
+            </span>
+            <span className="text-white/25">•</span>
+            <span>
+              {isEn ? "Mandai Bazar Road, Ambajogai" : isHi ? "मंडई बाजार रोड, अंबाजोगाई" : "मंडई बाजार रोड, अंबाजोगाई"}
+            </span>
           </div>
-        </section>
+        </PageHeader>
 
         {/* =================================================================
             2. FILTER BAR & SEARCH (Tactile, Crisp)

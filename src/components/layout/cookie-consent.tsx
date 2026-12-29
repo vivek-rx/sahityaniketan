@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Cookie } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 
@@ -14,18 +15,24 @@ import { useLanguage } from "@/context/language-context";
 const CONSENT_KEY = "sn_cookie_consent";
 
 export function CookieConsent() {
+  const pathname = usePathname();
+  const isAdminRoute = Boolean(pathname?.startsWith("/admin"));
   const { language } = useLanguage();
   const [visible, setVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+    if (isAdminRoute) {
+      setVisible(false);
+      return;
+    }
     if (typeof window !== "undefined" && !localStorage.getItem(CONSENT_KEY)) {
       // gentle delay so it never blocks the first paint or CLS measurement
       const timer = setTimeout(() => setVisible(true), 1500);
       return () => clearTimeout(timer);
     }
-  }, []);
+  }, [isAdminRoute]);
 
   const accept = () => {
     localStorage.setItem(CONSENT_KEY, "accepted");
@@ -39,7 +46,7 @@ export function CookieConsent() {
     setVisible(false);
   };
 
-  if (!mounted || !visible) return null;
+  if (!mounted || !visible || isAdminRoute) return null;
 
   const t = {
     title:
@@ -74,7 +81,7 @@ export function CookieConsent() {
     <div
       role="dialog"
       aria-label={t.title}
-      className="fixed bottom-5 left-5 z-[60] w-[calc(100vw-2.5rem)] max-w-[320px] rounded-2xl bg-white dark:bg-[#1E1418] [box-shadow:rgba(60,64,67,0.3)_0_1px_2px_0,rgba(60,64,67,0.15)_0_2px_6px_2px] border border-[#E5DDD0] dark:border-[#332228] animate-in fade-in slide-in-from-bottom-4 duration-500"
+      className="fixed bottom-24 lg:bottom-5 left-5 z-[60] w-[calc(100vw-2.5rem)] max-w-[320px] rounded-2xl bg-white dark:bg-[#1E1418] shadow-[0_24px_60px_-22px_rgba(58,4,11,0.5)] border border-[#E5B869]/40 dark:border-[#E5B869]/25 animate-in fade-in slide-in-from-bottom-4 duration-500"
     >
       <div className="flex flex-col items-start justify-between pt-9 px-6 pb-6 relative">
         <span className="absolute -top-6 left-6 h-12 w-12 rounded-2xl bg-[#800020] dark:bg-[#5E0017] border border-[#E5B869]/50 shadow-md flex items-center justify-center">

@@ -4,8 +4,8 @@ import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Trophy, Vote, Clock, BookOpen, ChevronRight } from "lucide-react";
-import { Navbar, Footer } from "@/components/layout";
+import { Vote, Clock, BookOpen, ChevronRight } from "lucide-react";
+import { Navbar, Footer, PageHeader } from "@/components/layout";
 import { useLanguage } from "@/context/language-context";
 import { categoryToSlug, CATEGORY_EN_LABELS } from "@/lib/awards-slugs";
 
@@ -103,97 +103,54 @@ export default function AwardsClient() {
     <>
       <Navbar />
 
-      {/* ─── Masthead Hero (Goodreads-choice-awards style, brand palette) ─── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#3A040B] via-[#55000E] to-[#800020] text-white">
-        {/* Decorative gold rays */}
-        <div
-          className="absolute inset-0 opacity-[0.07] pointer-events-none"
-          style={{
-            backgroundImage:
-              "repeating-conic-gradient(from 0deg at 50% 120%, #E5B869 0deg 6deg, transparent 6deg 14deg)",
-          }}
-        />
-        <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 pt-14 pb-12 sm:pt-20 sm:pb-16 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-[#E5B869]/40 text-[#F4D98C] text-xs font-bold tracking-widest uppercase mb-6"
+      <PageHeader
+        title={t.title}
+        subtitle={t.subtitle}
+        categoryBadge={t.badge}
+        backgroundImage="/images/real/marathi_books_display.png"
+      >
+        {votingOpen ? (
+          <a
+            href="#categories"
+            className="inline-flex items-center gap-2 rounded-full bg-[#E5B869] px-7 py-3 text-sm font-bold text-[#3A040B] shadow-lg shadow-black/25 transition-colors hover:bg-[#F4D98C]"
           >
-            <Trophy className="w-4 h-4" />
-            <span>{t.badge}</span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="font-marathi-heading text-3xl sm:text-5xl lg:text-6xl font-black leading-tight max-w-4xl mx-auto text-white"
-          >
-            {t.title}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.16 }}
-            className="text-sm sm:text-base text-white/80 max-w-2xl mx-auto mt-5 leading-relaxed"
-          >
-            {t.subtitle}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.24 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8"
-          >
-            {votingOpen ? (
-              <a
-                href="#categories"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#E5B869] hover:bg-[#F4D98C] text-[#3A040B] text-sm sm:text-base font-black shadow-lg shadow-black/30 transition-all hover:scale-[1.03] active:scale-95 cursor-pointer"
-              >
-                <Vote className="w-5 h-5" />
-                <span>{t.cta}</span>
-              </a>
-            ) : (
-              <span className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-white/10 text-white/70 text-sm font-bold border border-white/20">
-                <Clock className="w-5 h-5" />
-                <span>{t.votingClosed}</span>
-              </span>
-            )}
-
-            <div className="flex items-center gap-5 text-xs sm:text-sm text-white/80">
-              <span className="flex items-center gap-2">
-                <span
-                  className={`w-2 h-2 rounded-full ${votingOpen ? "bg-emerald-400 animate-pulse" : "bg-red-400"}`}
-                />
-                <span className="font-bold">{votingOpen ? t.votingOpen : t.votingClosed}</span>
-              </span>
-              <span className="hidden sm:inline text-white/30">•</span>
+            <Vote className="h-4 w-4" />
+            <span>{t.cta}</span>
+          </a>
+        ) : (
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-7 py-3 text-sm font-bold text-white/75">
+            <Clock className="h-4 w-4" />
+            <span>{t.votingClosed}</span>
+          </span>
+        )}
+        <span className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full border border-[#E5B869]/25 bg-[#2A060C]/55 px-5 py-2.5 text-xs text-[#F5EBDD]/85 backdrop-blur-sm sm:text-sm">
+          <span className="flex items-center gap-2">
+            <span
+              className={`h-2 w-2 rounded-full ${votingOpen ? "bg-[#E5B869]" : "bg-red-400"}`}
+            />
+            <span className="font-semibold">{votingOpen ? t.votingOpen : t.votingClosed}</span>
+          </span>
+          <span className="hidden text-white/25 sm:inline">•</span>
+          <span>
+            <span className="text-base font-black text-[#F4D98C]">
+              {totalVotes.toLocaleString(isEn ? "en-IN" : "mr-IN")}
+            </span>{" "}
+            {t.votesCast}
+          </span>
+          {votedCount > 0 && (
+            <>
+              <span className="hidden text-white/25 sm:inline">•</span>
               <span>
-                <span className="font-black text-[#F4D98C] text-base">{totalVotes.toLocaleString(isEn ? "en-IN" : "mr-IN")}</span>{" "}
-                {t.votesCast}
+                {isEn
+                  ? `You voted in ${votedCount}`
+                  : isHi
+                    ? `आपने ${votedCount} में वोट किया`
+                    : `तुम्ही ${votedCount} श्रेणींत मतदान केले`}
               </span>
-              {votedCount > 0 && (
-                <>
-                  <span className="hidden sm:inline text-white/30">•</span>
-                  <span>
-                    {isEn
-                      ? `You voted in ${votedCount}`
-                      : isHi
-                        ? `आपने ${votedCount} में वोट किया`
-                        : `तुम्ही ${votedCount} श्रेणींत मतदान केले`}
-                  </span>
-                </>
-              )}
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Gold divider */}
-        <div className="h-1 bg-gradient-to-r from-[#E5B869]/0 via-[#E5B869] to-[#E5B869]/0" />
-      </section>
+            </>
+          )}
+        </span>
+      </PageHeader>
 
       <main className="bg-[#FAF8F5] dark:bg-[#120B0D] transition-colors">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-12 sm:py-16">

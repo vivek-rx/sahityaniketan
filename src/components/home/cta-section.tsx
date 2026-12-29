@@ -83,17 +83,17 @@ export function CTASection() {
           <div ref={buttonsRef} className="flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/membership"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-100 dark:text-zinc-900 text-xs sm:text-sm font-semibold shadow-xs transition-all active:scale-95 cursor-pointer font-marathi-body"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#800020] hover:bg-[#66001A] text-[#FFF9F0] ring-1 ring-[#E5B869]/40 text-xs sm:text-sm font-bold shadow-[0_12px_28px_-14px_rgba(128,0,32,0.7)] transition-all active:scale-95 cursor-pointer font-marathi-body"
             >
-              <UserCheck className="w-4 h-4" />
+              <UserCheck className="w-4 h-4 text-[#E5B869]" />
               <span>{content.btnMember[lang]}</span>
             </Link>
 
             <Link
               href="/catalogue"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-white dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-100 text-xs sm:text-sm font-semibold border border-zinc-200 dark:border-zinc-700 transition-all shadow-xs font-marathi-body"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white dark:bg-[#1E1418] hover:bg-[#F3ECE3] dark:hover:bg-[#26161B] text-[#5A0A1A] dark:text-[#F5EBDD] text-xs sm:text-sm font-bold border border-[#E5B869]/45 dark:border-[#E5B869]/30 transition-all shadow-xs font-marathi-body"
             >
-              <BookOpen className="w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+              <BookOpen className="w-4 h-4 text-[#B8860B] dark:text-[#E5B869]" />
               <span>{content.btnCatalogue[lang]}</span>
             </Link>
           </div>

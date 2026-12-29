@@ -397,6 +397,7 @@ export const ThemeToggleButton4 = ({
         <path d="M19.8 29.5h-7.6" />
         <path d="M19.8 30.7h-7.6" />
         <motion.path
+          initial={{ pathLength: isDark ? 0 : 1, opacity: isDark ? 0 : 1 }}
           animate={{
             pathLength: isDark ? 0 : 1,
             opacity: isDark ? 0 : 1,
@@ -407,6 +408,7 @@ export const ThemeToggleButton4 = ({
           d="M14.6 27.1c0-3.4 0-6.8-.1-10.2-.2-1-1.1-1.7-2-1.7-1.2-.1-2.3 1-2.2 2.3.1 1 .9 1.9 2.1 2h7.2c1.1-.1 2-1 2.1-2 .1-1.2-1-2.3-2.2-2.3-.9 0-1.7.7-2 1.7 0 3.4 0 6.8-.1 10.2"
         />
         <motion.g
+          initial={{ scale: isDark ? 0.5 : 1, opacity: isDark ? 0 : 1 }}
           animate={{
             scale: isDark ? 0.5 : 1,
             opacity: isDark ? 0 : 1,

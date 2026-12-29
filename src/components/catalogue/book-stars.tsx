@@ -122,7 +122,7 @@ export function InteractiveStars({
           onFocus={() => setHover(n)}
           onBlur={() => setHover(0)}
           onClick={() => onChange(n)}
-          className="cursor-pointer rounded-full p-0.5 transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:focus-visible:outline-[#E5B869]"
+          className="cursor-pointer rounded-full p-0.5 transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:focus-visible:outline-[#E5B869]"
         >
           <StarGlyph filled={n <= active} size={size} />
         </button>

@@ -111,8 +111,9 @@ export function BookRequestModal({ isOpen, onClose }: BookRequestModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs font-marathi-body">
-      <div className="relative w-full max-w-lg rounded-3xl bg-white dark:bg-[#1E1418] border border-[#E5DDD0] dark:border-[#332228] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs font-marathi-body">
+      <div className="flex min-h-full items-start justify-center p-4">
+      <div role="dialog" aria-modal="true" className="relative my-auto w-full max-w-lg rounded-3xl bg-white dark:bg-[#1E1418] border border-[#E5DDD0] dark:border-[#332228] shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="bg-[#800020] p-5 text-white flex items-center justify-between border-b border-[#B8860B]/30">
           <div className="flex items-center gap-3">
@@ -120,7 +121,7 @@ export function BookRequestModal({ isOpen, onClose }: BookRequestModalProps) {
               <BookPlus className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold font-marathi-heading">
+              <h3 className="text-base font-bold font-marathi-heading text-[#FFF9F0]">
                 {language === "en"
                   ? "Request a Book"
                   : language === "hi"
@@ -139,6 +140,7 @@ export function BookRequestModal({ isOpen, onClose }: BookRequestModalProps) {
 
           <button
             onClick={onClose}
+            aria-label={language === "en" ? "Close request form" : language === "hi" ? "फ़ॉर्म बंद करें" : "मागणी फॉर्म बंद करा"}
             className="h-8 w-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
@@ -149,7 +151,7 @@ export function BookRequestModal({ isOpen, onClose }: BookRequestModalProps) {
         <div className="p-6">
           {submitted ? (
             <div className="py-8 text-center space-y-4 font-marathi-body">
-              <div className="mx-auto h-16 w-16 rounded-full bg-emerald-100 dark:bg-emerald-950/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+              <div className="mx-auto h-16 w-16 rounded-full bg-[#F3ECE3] dark:bg-[#2A1C21] flex items-center justify-center text-[#800020] dark:text-[#E5B869]">
                 <CheckCircle2 className="h-8 w-8" />
               </div>
               <h4 className="text-lg font-bold text-gray-900 dark:text-white font-marathi-heading">
@@ -418,6 +420,7 @@ export function BookRequestModal({ isOpen, onClose }: BookRequestModalProps) {
             </form>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

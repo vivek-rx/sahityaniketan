@@ -76,6 +76,16 @@ export function GoogleTranslateWidget({
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
+  /* ── Close on Escape ── */
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [open]);
+
   /* ── Native Language Change (Instant React State + LocalStorage) ── */
   const selectLanguage = (lang: LangOption) => {
     setLanguage(lang.code);

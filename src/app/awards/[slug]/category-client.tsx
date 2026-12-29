@@ -170,7 +170,7 @@ export default function CategoryClient({ slug }: { slug: string }) {
                 <Trophy className="w-5 h-5 text-[#F4D98C]" />
               </div>
               <div>
-                <h1 className="font-marathi-heading text-xl sm:text-2xl font-black leading-tight">
+                <h1 className="font-marathi-heading text-xl sm:text-2xl font-black leading-tight text-[#FAF2E8]">
                   {category ? catLabel(category) : "—"}
                 </h1>
                 <p className="text-[11px] text-white/70">
@@ -207,7 +207,7 @@ export default function CategoryClient({ slug }: { slug: string }) {
                       }`}
                     >
                       <span className="truncate">{catLabel(c.category)}</span>
-                      {hasVoted && <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-emerald-500" />}
+                      {hasVoted && <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-[#E5B869]" />}
                     </Link>
                   );
                 })}
@@ -225,7 +225,7 @@ export default function CategoryClient({ slug }: { slug: string }) {
                 )}
               </h2>
               {myVote && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3ECE3] dark:bg-[#2A1C21] border border-[#E5B869]/40 text-[11px] font-bold text-[#800020] dark:text-[#E5B869]">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   {t.yourPick}
                 </span>
@@ -245,7 +245,7 @@ export default function CategoryClient({ slug }: { slug: string }) {
               </div>
             )}
             {myVote && data?.votingOpen && (
-              <div className="mb-6 p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+              <div className="mb-6 p-3.5 rounded-xl bg-[#F3ECE3] dark:bg-[#2A1C21] border border-[#E5B869]/40 text-xs font-semibold text-[#800020] dark:text-[#E5B869] flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 {t.already}
               </div>

@@ -2,8 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Navbar, Footer, PageHeader, Breadcrumbs } from "@/components/layout";
+import { Navbar, Footer, PageHeader } from "@/components/layout";
 import { InspiringJourneySection } from "@/components/history/inspiring-journey-section";
 import { ScrollTimeline } from "@/components/history/scroll-timeline";
 import { 
@@ -30,52 +29,39 @@ export default function HistoryPage() {
         {/* =================================================================
             1. PAGE BANNER HEADER (Authentic Marathi Archives Background)
            ================================================================= */}
-        <section className="relative overflow-hidden py-14 sm:py-20 bg-zinc-950 text-white border-b border-zinc-800">
-          <div className="absolute inset-0 pointer-events-none overflow-hidden">
-            <Image
-              src="/images/real/marathi_books_display.png"
-              alt="Historical Marathi Books Archives"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-[center_35%] scale-[1.02] opacity-85 dark:opacity-80"
-            />
-            <div className="absolute inset-0 bg-black/40" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/60" />
-          </div>
-
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-4">
-            <div className="flex justify-center">
-              <Breadcrumbs variant="glass" />
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight font-marathi-heading text-white leading-tight drop-shadow-sm">
-              {language === "en" ? "Sahitya Niketan: Historical Journey" : "साहित्य निकेतन ग्रंथालय: ऐतिहासिक वाटचाल"}
-            </h1>
-
-            <p className="max-w-3xl mx-auto text-sm sm:text-base text-zinc-300 font-medium leading-relaxed">
-              {language === "en"
-                ? "Founded on 1 August 1945 during the Hyderabad liberation movement, preserving 39,953 volumes and 12th-century rare manuscripts."
-                : "हैदराबाद मुक्ती संग्रामाच्या काळात १ ऑगस्ट १९४५ रोजी स्थापन झालेले हे ग्रंथालय आज ३९,९५३ मुद्रित ग्रंथांचे व १२ व्या शतकातील दुर्मीळ हस्तलिखितांचे अधिकृत केंद्र आहे."}
-            </p>
-
-            {/* Quick Section Anchor Navigation */}
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
-              <a
-                href="#inspiring-journey"
-                className="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 transition-colors border border-amber-500/30 font-bold"
-              >
-                {language === "en" ? "Founding Chronicle (Original)" : "आमचा प्रेरणादायी प्रवास (मूळ दस्तऐवज)"}
-              </a>
-              <a
-                href="#timeline"
-                className="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-[#800020] text-white transition-colors border border-white/15"
-              >
-                {language === "en" ? "Chronological Timeline" : "ऐतिहासिक कालक्रम"}
-              </a>
-            </div>
-          </div>
-        </section>
+        <PageHeader
+          title={
+            language === "en"
+              ? "Sahitya Niketan: Historical Journey"
+              : language === "hi"
+                ? "साहित्य निकेतन ग्रंथालय: ऐतिहासिक यात्रा"
+                : "साहित्य निकेतन ग्रंथालय: ऐतिहासिक वाटचाल"
+          }
+          subtitle={
+            language === "en"
+              ? "Founded on 1 August 1945 during the Hyderabad liberation movement, preserving 39,953 volumes and 12th-century rare manuscripts."
+              : language === "hi"
+                ? "हैदराबाद मुक्ति संग्राम के काल में १ अगस्त १९४५ को स्थापित यह पुस्तकालय आज ३९,९५३ मुद्रित ग्रंथों और १२वीं शताब्दी की दुर्लभ पाण्डुलिपियों का आधिकारिक केंद्र है।"
+                : "हैदराबाद मुक्ती संग्रामाच्या काळात १ ऑगस्ट १९४५ रोजी स्थापन झालेले हे ग्रंथालय आज ३९,९५३ मुद्रित ग्रंथांचे व १२ व्या शतकातील दुर्मीळ हस्तलिखितांचे अधिकृत केंद्र आहे."
+          }
+          categoryBadge={
+            language === "en" ? "Heritage & Chronicle" : language === "hi" ? "विरासत एवं इतिहास" : "वारसा व इतिहास"
+          }
+          backgroundImage="/images/real/library_signboard.png"
+        >
+          <a
+            href="#inspiring-journey"
+            className="inline-flex items-center gap-2 rounded-full border border-[#E5B869]/35 bg-[#2A060C]/50 px-4 py-2 text-xs font-semibold text-[#F4D98C] backdrop-blur-sm transition-colors hover:bg-[#E5B869] hover:text-[#3A040B]"
+          >
+            {language === "en" ? "Founding Chronicle (Original)" : language === "hi" ? "प्रेरणादायी यात्रा (मूल दस्तावेज़)" : "आमचा प्रेरणादायी प्रवास (मूळ दस्तऐवज)"}
+          </a>
+          <a
+            href="#timeline"
+            className="inline-flex items-center gap-2 rounded-full border border-[#FAF2E8]/20 bg-white/[0.06] px-4 py-2 text-xs font-semibold text-[#F5EBDD] backdrop-blur-sm transition-colors hover:border-[#E5B869] hover:text-[#E5B869]"
+          >
+            {language === "en" ? "Chronological Timeline" : language === "hi" ? "ऐतिहासिक कालक्रम" : "ऐतिहासिक कालक्रम"}
+          </a>
+        </PageHeader>
 
         {/* =================================================================
             2. SECTION: आमचा प्रेरणादायी प्रवास: साहित्य निकेतन, अंबाजोगाई (ORIGINAL DOCUMENT)

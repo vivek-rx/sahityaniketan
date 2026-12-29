@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Library, Sparkles, BookOpen, Trophy } from "lucide-react";
+import { ArrowRight, Library, BookOpen, Trophy } from "lucide-react";
 import { Navbar, Footer, PageHeader } from "@/components/layout";
 import { useLanguage } from "@/context/language-context";
 import { CATEGORY_EN as EN_LABELS } from "@/lib/book-titles";
@@ -15,16 +15,12 @@ export interface GenreGroup {
   covers: string[];
 }
 
-/** Choice-Awards-style rotating card gradients (maroon-first, warm parchment family). */
+/** Warm heritage palette — keeps every genre card inside the maroon/gold system. */
 const CARD_STYLES = [
-  "from-[#800020] via-[#93233B] to-[#4A050E] text-white",
-  "from-amber-500 via-amber-600 to-orange-700 text-white",
-  "from-[#7C3A46] via-[#8E4A56] to-[#521E28] text-white",
-  "from-emerald-700 via-emerald-800 to-emerald-950 text-white",
-  "from-rose-800 via-rose-900 to-[#4A050E] text-white",
-  "from-[#B8860B] via-[#A0740A] to-[#6B4E06] text-white",
-  "from-slate-800 via-slate-900 to-black text-white",
-  "from-[#93334D] via-[#A54A63] to-[#5C1E30] text-white",
+  "from-[#66001A] via-[#800020] to-[#3F0710] text-[#FFF9F0]",
+  "from-[#3F0A15] via-[#55101E] to-[#26050B] text-[#FFF9F0]",
+  "from-[#8A6428] via-[#9C7633] to-[#5A4216] text-[#FFF9F0]",
+  "from-[#4A1B24] via-[#632734] to-[#2E0D14] text-[#FFF9F0]",
 ];
 
 const container = {
@@ -53,84 +49,41 @@ export function GenresClient({ groups }: { groups: GenreGroup[] }) {
     <>
       <Navbar />
       <main className="min-h-screen bg-[#FAF8F5] dark:bg-[#120B0D] transition-colors">
-        {/* ── Choice-Awards-style hero ── */}
-        <section className="relative overflow-hidden pt-10 pb-6 px-4 sm:px-6">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-72 w-[42rem] rounded-full bg-[#800020]/10 dark:bg-[#E5B869]/10 blur-3xl"
-          />
-          <div className="max-w-6xl mx-auto text-center relative">
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#800020]/10 dark:bg-[#E5B869]/15 border border-[#800020]/20 dark:border-[#E5B869]/25 text-[11px] font-bold text-[#800020] dark:text-[#E5B869] mb-4"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              {t("वाचकांची निवड", "पाठकों की पसंद", "Readers' Choice")}
-            </motion.div>
+        <PageHeader
+          title={t(
+            "ग्रंथश्रेणी व विषयसंग्रह",
+            "पुस्तक श्रेणियाँ और विषय संग्रह",
+            "Genres & Subject Collections"
+          )}
+          subtitle={t(
+            "ग्रंथालयाच्या अभिलेखागारातील संग्रह विषयानुसार शोधा — प्रत्येक श्रेणीतील उपलब्ध ग्रंथ पाहा.",
+            "लाइब्रेरी संग्रह को विषय के अनुसार खोजें — हर श्रेणी की उपलब्ध पुस्तकें देखें.",
+            "Explore the library's archive by subject — see the books available in every category."
+          )}
+          categoryBadge={t("विषयानुसार संग्रह", "विषय के अनुसार संग्रह", "Browse by Subject")}
+          backgroundImage="/images/real/library_cupboards.png"
+        >
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#E5B869]/25 bg-[#2A060C]/55 px-4 py-2 text-xs font-semibold text-[#F5EBDD]/90 backdrop-blur-sm">
+            <Library className="h-4 w-4 text-[#E5B869]" />
+            {groups.length} {t("श्रेणी", "श्रेणियाँ", "genres")} • {totalBooks}{" "}
+            {t("ग्रंथ", "पुस्तकें", "books")}
+          </span>
+          <Link
+            href="/awards"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#E5B869] px-4 py-2 text-xs font-bold text-[#3A040B] shadow-sm transition-colors hover:bg-[#F4D98C] sm:text-sm"
+          >
+            <Trophy className="h-4 w-4" />
+            {t(
+              "वाचकांचा निवड पुरस्कार — मतदान करा",
+              "पाठकों की पसंद पुरस्कार — वोट करें",
+              "Readers' Choice Awards — Vote now"
+            )}
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </PageHeader>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08 }}
-              className="text-4xl sm:text-6xl md:text-7xl font-black font-marathi-heading tracking-tight text-stone-900 dark:text-white leading-[1.05]"
-            >
-              {t(
-                "ग्रंथश्रेणी २०२६",
-                "पुस्तक श्रेणियाँ २०२६",
-                "Book Genres 2026"
-              )}
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.16 }}
-              className="mt-4 text-sm sm:text-base text-stone-600 dark:text-stone-300 max-w-2xl mx-auto"
-            >
-              {t(
-                "ग्रंथालयाच्या अभिलेखागारातील संग्रह विषयानुसार शोधा — प्रत्येक श्रेणीतील उपलब्ध ग्रंथ पाहा.",
-                "लाइब्रेरी संग्रह को विषय के अनुसार खोजें — हर श्रेणी की उपलब्ध पुस्तकें देखें.",
-                "Explore the library's archive by subject — see the books available in every category."
-              )}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.22 }}
-              className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white dark:bg-[#231A1E] border border-[#E5DDD0] dark:border-stone-800 shadow-sm text-xs font-bold text-stone-700 dark:text-stone-200"
-            >
-              <Library className="w-4 h-4 text-[#800020] dark:text-[#E5B869]" />
-              {groups.length} {t("श्रेणी", "श्रेणियाँ", "genres")} • {totalBooks}{" "}
-              {t("ग्रंथ", "पुस्तकें", "books")}
-            </motion.div>
-
-            {/* Choice Awards promo */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.28 }}
-              className="mt-5 flex justify-center"
-            >
-              <Link
-                href="/awards"
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#800020] to-[#93233B] dark:from-[#E5B869] dark:to-[#C9A227] text-white dark:text-[#18080A] text-xs sm:text-sm font-bold shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all"
-              >
-                <Trophy className="w-4 h-4" />
-                {t(
-                  "वाचकांचा निवड पुरस्कार २०२६ — मतदान करा!",
-                  "पाठकों की पसंद पुरस्कार २०२६ — वोट करें!",
-                  "Readers' Choice Awards 2026 — Vote now!"
-                )}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* ── Genre card grid (cover-centric, Choice-Awards style) ── */}
-        <section className="px-4 sm:px-6 pb-20">
+        {/* ── Genre card grid ── */}
+        <section className="px-4 sm:px-6 py-12 sm:py-16 pb-20">
           {groups.length === 0 ? (
             <div className="max-w-lg mx-auto text-center py-24 space-y-4">
               <BookOpen className="w-12 h-12 mx-auto text-stone-300 dark:text-stone-600" />
@@ -159,7 +112,7 @@ export function GenresClient({ groups }: { groups: GenreGroup[] }) {
                   <motion.div key={g.category} variants={cardAnim} whileHover={{ y: -6 }} className="h-full">
                     <Link
                       href={`/catalogue?category=${encodeURIComponent(g.category)}`}
-                      className={`group relative flex flex-col h-full overflow-hidden rounded-3xl bg-gradient-to-br ${style} p-5 shadow-sm hover:shadow-xl transition-shadow duration-300`}
+                      className={`group relative flex flex-col h-full overflow-hidden rounded-3xl border border-[#E5B869]/20 bg-gradient-to-br ${style} p-5 shadow-sm hover:shadow-xl transition-shadow duration-300`}
                     >
                       {/* decorative arc */}
                       <div
@@ -202,7 +155,7 @@ export function GenresClient({ groups }: { groups: GenreGroup[] }) {
                         )}
                       </div>
 
-                      <h2 className="font-marathi-heading text-base sm:text-lg font-extrabold leading-snug">
+                      <h2 className="font-marathi-heading text-base sm:text-lg font-extrabold leading-snug text-[#FFF9F0]">
                         {isEn ? en || g.category : g.category}
                       </h2>
                       {en && !isEn && (

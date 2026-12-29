@@ -4,11 +4,11 @@ import React from "react";
 import { Footer as BaseFooter } from "@/components/ui/footer";
 import { useLanguage } from "@/context/language-context";
 import { YEARS_OF_SERVICE_MR } from "@/lib/site";
-import { subscribeToNewsletter } from "@/lib/actions/public-forms";
 
 /**
- * Footer — Exact 21st.dev/shadcn responsive footer with newsletter subscription.
- * Replaced old extraneous components with clean 4-column layout.
+ * Footer — Maroon/gold editorial card matching the rest of the site.
+ * Structure mirrors the supplied floating-card reference: brand + badges,
+ * mission line, single row of site links, divider, copyright + social icons.
  */
 export function Footer() {
   const { language } = useLanguage();
@@ -17,27 +17,18 @@ export function Footer() {
 
   const usefulLinks = [
     { label: isEn ? "Home" : isHi ? "मुख्य पृष्ठ" : "मुख्यपृष्ठ", href: "/" },
-    { label: isEn ? "Catalogue" : isHi ? "ग्रंथसूची" : "ग्रंथसूची शोध", href: "/catalogue" },
+    { label: isEn ? "Catalogue" : isHi ? "ग्रंथसूची" : "ग्रंथसूची", href: "/catalogue" },
     { label: isEn ? "About Us" : isHi ? "परिचय" : "ग्रंथालयाविषयी", href: "/about" },
-    { label: isEn ? "Trustees & Founders" : isHi ? "विश्वस्त व संस्थापक" : "पहिले विश्वस्त व संस्थापक", href: "/trustees" },
-    { label: isEn ? "Membership" : isHi ? "सदस्यता" : "अभ्यासिका व सभासदत्व", href: "/membership" },
-    { label: isEn ? "History (1945–2026)" : isHi ? "इतिहास" : `${YEARS_OF_SERVICE_MR} वर्षांची ऐतिहासिक वाटचाल`, href: "/history" },
-    { label: isEn ? "Contact Us" : isHi ? "संपर्क" : "थेट संपर्क व पत्ता", href: "/contact" },
+    {
+      label: isEn ? "Membership" : isHi ? "सदस्यता" : "सभासदत्व",
+      href: "/membership",
+    },
+    {
+      label: isEn ? "History" : isHi ? "इतिहास" : "इतिहास",
+      href: "/history",
+    },
+    { label: isEn ? "Contact Us" : isHi ? "संपर्क" : "संपर्क", href: "/contact" },
   ];
-
-  const handleSubscribe = async (
-    email: string,
-    consent: boolean
-  ): Promise<boolean> => {
-    const result = await subscribeToNewsletter({
-      email,
-      consent,
-      source: "footer",
-      website: "",
-      elapsedMs: 5000,
-    });
-    return result.ok;
-  };
 
   return (
     <BaseFooter
@@ -51,58 +42,49 @@ export function Footer() {
       }
       description={
         isEn
-          ? "Govt. of Maharashtra Grade 'A' Recognized Public Library (Est. 1945). Preserving 39,953+ books, rare manuscripts, and modern reading halls."
+          ? "A Govt. of Maharashtra Grade 'A' public library in Ambajogai, established on 1 August 1945. We preserve 39,953+ printed volumes, rare Modi and Sanskrit manuscripts, and a free reading room for every generation."
           : isHi
-          ? "महाराष्ट्र शासन मान्यता प्राप्त वर्ग 'अ' सार्वजनिक पुस्तकालय (स्था. १ अगस्त १९४५). ३९,९५३+ मुद्रित ग्रंथ और ज्ञानसेवा."
-          : "महाराष्ट्र शासन वर्ग 'अ' मान्यताप्राप्त सार्वजनिक ग्रंथालय (स्थापना: १ ऑगस्ट १९४५). ३९,९५३+ मुद्रित ग्रंथ, दुर्मीळ हस्तलिखिते व ज्ञानसेवा."
+          ? "महाराष्ट्र शासन वर्ग 'अ' मान्यताप्राप्त सार्वजनिक पुस्तकालय, अंबाजोगाई (स्थापना: १ अगस्त १९४५)। ३९,९५३+ मुद्रित ग्रंथ, दुर्मीळ मोडी व संस्कृत हस्तलिखिते और निःशुल्क वाचनालय — पीढ़ियों के लिए।"
+          : `महाराष्ट्र शासन वर्ग 'अ' मान्यताप्राप्त सार्वजनिक ग्रंथालय, अंबाजोगाई (स्थापना: १ ऑगस्ट १९४५). ${YEARS_OF_SERVICE_MR}+ वर्षांची ज्ञानसेवा — ३९,९५३+ मुद्रित ग्रंथ, दुर्मीळ मोडी व संस्कृत हस्तलिखिते आणि सर्वांसाठी खुला वाचन कक्ष.`
       }
       usefulLinks={usefulLinks}
-      newsletterTitle={
-        isEn
-          ? "Newsletter Subscription"
-          : isHi
-          ? "वार्तापत्र सदस्यता"
-          : "वार्तापत्र सदस्यता"
-      }
       strings={
         isEn
           ? {
               linksTitle: "Useful Links",
               socialTitle: "Social Media",
-              emailPlaceholder: "Enter your email address...",
-              subscribeCta: "Join",
-              submittingCta: "Subscribing...",
-              consentPrefix:
-                "I consent to receive the library's newsletter and event updates by email.",
               privacyLink: "Privacy Policy",
-              successMsg: "Subscribed successfully! 🎉",
-              errorMsg: "Please try again.",
               copyright:
                 "Sahitya Niketan Library, Ambajogai. All rights reserved.",
               termsLink: "Terms of Use",
               grievanceLink: "Grievance Contact",
+              memberCta: "Become a Member",
+              catalogueCta: "Browse Catalogue",
             }
           : isHi
             ? {
                 linksTitle: "उपयोगी लिंक",
                 socialTitle: "सोशल मीडिया",
-                emailPlaceholder: "ईमेल पता दर्ज करें...",
-                subscribeCta: "सदस्य बनें",
-                submittingCta: "पंजीकरण...",
-                consentPrefix:
-                  "मुझे ग्रंथालय की न्यूज़लेटर व कार्यक्रमों की जानकारी ईमेल पर प्राप्त करने की सहमति है।",
                 privacyLink: "गोपनीयता नीति",
-                successMsg: "सदस्यता सफल रही! 🎉",
-                errorMsg: "कृपया पुनः प्रयास करें।",
                 copyright:
                   "साहित्य निकेतन सार्वजनिक ग्रंथालय, अंबाजोगाई। सर्वाधिकार सुरक्षित।",
                 termsLink: "उपयोग की शर्तें",
                 grievanceLink: "शिकायत संपर्क",
+                memberCta: "सदस्य बनें",
+                catalogueCta: "ग्रंथसूची देखें",
               }
-            : undefined
+            : {
+                linksTitle: "उपयुक्त दुवे",
+                socialTitle: "सोशल माध्यमे",
+                privacyLink: "गोपनीयता धोरण",
+                copyright:
+                  "साहित्य निकेतन सार्वजनिक ग्रंथालय, अंबाजोगाई. सर्व हक्क राखीव.",
+                termsLink: "वापरण्याच्या अटी",
+                grievanceLink: "तक्रार संपर्क",
+                memberCta: "सभासद व्हा",
+                catalogueCta: "ग्रंथसूची पहा",
+              }
       }
-      onSubscribe={handleSubscribe}
-      className="border-t border-border"
     />
   );
 }

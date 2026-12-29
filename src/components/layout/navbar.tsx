@@ -270,6 +270,21 @@ export function Navbar() {
     }
   }, [isDarkMode]);
 
+  // Close mobile drawer on Escape and lock body scroll while open
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isMobileMenuOpen]);
+
   // Don't show navbar on admin portal layout
   if (pathname?.startsWith("/admin")) return null;
 
@@ -545,16 +560,34 @@ export function Navbar() {
 
             {/* Desktop & Tablet Masthead Row: Pure Centered Branding with Single CTA */}
             <div className="flex items-center justify-between gap-4">
-              {/* Left spacer to keep logo perfectly centered */}
-              <div className="hidden sm:block w-40 xl:w-44 shrink-0" />
+              {/* Left heritage note to keep logo perfectly centered */}
+              <div className="hidden lg:flex lg:w-36 xl:w-44 shrink-0 flex-col items-start gap-0.5 text-left">
+                <span className="text-[9.5px] font-bold uppercase tracking-[0.22em] text-[#B8860B] dark:text-[#E5B869]">
+                  {language === "en" ? "Established" : language === "hi" ? "स्थापना" : "स्थापना"}
+                </span>
+                <span className="font-marathi-heading text-[13px] font-bold leading-tight text-[#5A0A1A] dark:text-[#FAF2E8]">
+                  {language === "en"
+                    ? "1 August 1945"
+                    : language === "hi"
+                      ? "१ अगस्त १९४५"
+                      : "१ ऑगस्ट १९४५"}
+                </span>
+                <span className="text-[10px] font-semibold leading-tight text-stone-500 dark:text-stone-400">
+                  {language === "en"
+                    ? "Grade 'A' · Ambajogai"
+                    : language === "hi"
+                      ? "वर्ग 'अ' · अंबाजोगाई"
+                      : "वर्ग 'अ' · अंबाजोगाई"}
+                </span>
+              </div>
 
               {/* Center: Grand Centered Heritage Logo */}
               <div className="flex-1 flex justify-center text-center py-1 sm:py-2">
                 <LogoBrand colorScheme="light" align="center" size="2xl" />
               </div>
 
-              {/* Right: Clean Membership CTA (Single source of language switcher is in the nav bar below) */}
-              <div className="hidden sm:flex items-center justify-end gap-2.5 w-40 xl:w-44 shrink-0">
+              {/* Right: Clean Membership CTA (tablet keeps the masthead pure; CTA lives in the nav bar) */}
+              <div className="hidden lg:flex items-center justify-end gap-2.5 lg:w-36 xl:w-44 shrink-0">
                 <Link
                   href="/membership"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#800020] hover:bg-[#66001A] text-white text-[13.5px] font-bold shadow-md ring-1 ring-[#E5B869]/50 hover:shadow-lg transition-all whitespace-nowrap active:scale-95 cursor-pointer"
@@ -563,15 +596,6 @@ export function Navbar() {
                   <UserCheck className="h-4 w-4 text-[#E5B869]" />
                   <span>{language === "en" ? "Join Library" : language === "hi" ? "सदस्यता लें" : "सभासद व्हा"}</span>
                 </Link>
-
-                <button
-                  type="button"
-                  onClick={() => setIsMobileMenuOpen(true)}
-                  className="lg:hidden p-2 rounded-full bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 ml-1 cursor-pointer"
-                  aria-label="मेनू उघडा"
-                >
-                  <Menu className="h-4 w-4" />
-                </button>
               </div>
             </div>
           </div>
@@ -803,7 +827,7 @@ export function Navbar() {
                   className="h-10 w-10 object-contain shrink-0 rounded-full drop-shadow-sm"
                 />
                 <div>
-                  <h3 className="font-gajraj text-base font-bold leading-tight">
+                  <h3 className="font-gajraj text-base font-bold leading-tight text-[#FAF2E8]">
                     {language === "en" ? "Sahitya Niketan Library" : language === "hi" ? "साहित्य निकेतन ग्रन्थालय" : "साहित्य निकेतन ग्रंथालय"}
                   </h3>
                   <p className="text-[11px] text-[#E5B869] mt-0.5">
@@ -814,7 +838,8 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="p-1 rounded-md text-white/80 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 cursor-pointer"
+                aria-label="मेनू बंद करा"
               >
                 <X className="h-5 w-5" />
               </button>

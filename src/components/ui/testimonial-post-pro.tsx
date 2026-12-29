@@ -89,8 +89,8 @@ const DEFAULT_NOTES: PostcardNote[] = [
     caption: "वातानुकूलित अभ्यासिका दालन",
     postmark: "26 JAN 1962",
     imageUrl: "/images/real/library_window.png",
-    cardColor: "#F0F7F2",
-    stampTint: "#1E4D38",
+    cardColor: "#FBF4EA",
+    stampTint: "#6B0F1A",
   },
   {
     name: "मराठी भाषा अभ्यासक",
@@ -101,8 +101,8 @@ const DEFAULT_NOTES: PostcardNote[] = [
     caption: "३९,९५३+ मुद्रित ग्रंथ संपदा",
     postmark: "01 MAY 1975",
     imageUrl: "/images/real/library_vintage_books.png",
-    cardColor: "#FFF4EC",
-    stampTint: "#9C3A24",
+    cardColor: "#FBF1E6",
+    stampTint: "#8A3A1E",
   },
   {
     name: "आजीवन सभासद (४० वर्षे)",
@@ -113,8 +113,8 @@ const DEFAULT_NOTES: PostcardNote[] = [
     caption: "८१ वर्षांची अखंड ज्ञानसेवा",
     postmark: "01 AUG 2020",
     imageUrl: "/images/real/library_cupboards.png",
-    cardColor: "#EDF4FA",
-    stampTint: "#1D3B64",
+    cardColor: "#F7EFE2",
+    stampTint: "#8A5A16",
   },
 ];
 

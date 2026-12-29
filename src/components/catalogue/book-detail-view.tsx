@@ -238,7 +238,7 @@ function ShareControl({ title, className }: { title: string; className?: string 
         onClick={handleShare}
         aria-label={label}
         title={label}
-        className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[#1E1915] transition-colors hover:bg-[#F1EFEC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:text-[#FAF2E8] dark:hover:bg-[#2A1C21] dark:focus-visible:outline-[#E5B869]"
+        className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[#1E1915] transition-colors hover:bg-[#F1EFEC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:text-[#FAF2E8] dark:hover:bg-[#2A1C21] dark:focus-visible:outline-[#E5B869]"
       >
         <Share2 className="h-[21px] w-[21px]" aria-hidden="true" />
       </button>
@@ -348,7 +348,7 @@ function AuthorLine({
       lang={lang}
       className={cn(
         classes,
-        "rounded-sm underline-offset-4 decoration-[1.5px] transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:focus-visible:outline-[#E5B869]"
+        "rounded-sm underline-offset-4 decoration-[1.5px] transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:focus-visible:outline-[#E5B869]"
       )}
     >
       {name}
@@ -575,7 +575,7 @@ function ShelfButton({
                   onMenuOpenChange(false);
                 }}
                 className={cn(
-                  "flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#3F8363] dark:focus-visible:outline-[#E5B869]",
+                  "flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#800020] dark:focus-visible:outline-[#E5B869]",
                   selected
                     ? "bg-[#F1EFEC] text-[#1E1915] dark:bg-[#2A1C21] dark:text-[#FAF2E8]"
                     : "text-[#1E1915] hover:bg-[#F4F4F4] dark:text-[#E3D5C9] dark:hover:bg-[#2A1C21]"
@@ -583,7 +583,7 @@ function ShelfButton({
               >
                 <span>{labelFor(shelf)}</span>
                 {selected && (
-                  <Check className="h-4 w-4 shrink-0 text-[#3F8363] dark:text-[#E5B869]" aria-hidden="true" />
+                  <Check className="h-4 w-4 shrink-0 text-[#800020] dark:text-[#E5B869]" aria-hidden="true" />
                 )}
               </button>
             );
@@ -606,7 +606,7 @@ function RequestLink({ language }: { language: Language }) {
   return (
     <Link
       href="/contact"
-      className="mt-3 flex h-11 w-full items-center justify-center rounded-full border-[1.5px] border-[#409970] px-4 text-center text-[15px] font-medium text-[#1E1915] transition-colors hover:bg-[#F0F7F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:border-[#5FAE8A] dark:text-[#FAF2E8] dark:hover:bg-[#18261F] dark:focus-visible:outline-[#E5B869]"
+      className="mt-3 flex h-11 w-full items-center justify-center rounded-full border-[1.5px] border-[#800020] px-4 text-center text-[15px] font-medium text-[#1E1915] transition-colors hover:bg-[#F3ECE3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:border-[#E5B869] dark:text-[#FAF2E8] dark:hover:bg-[#26161B] dark:focus-visible:outline-[#E5B869]"
     >
       {tr(language, "ग्रंथ मागितले", "पुस्तक मँगवाएँ", "Request from library")}
     </Link>
@@ -692,7 +692,7 @@ function ClampedText({
             type="button"
             onClick={() => setExpanded((value) => !value)}
             aria-expanded={expanded}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-sm text-[14px] font-semibold text-[#1E1915] hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:text-[#FAF2E8] dark:focus-visible:outline-[#E5B869]"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-sm text-[14px] font-semibold text-[#1E1915] hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:text-[#FAF2E8] dark:focus-visible:outline-[#E5B869]"
           >
             {expanded
               ? tr(language, "कमी दाखवा", "कम दिखाएँ", "Show less")
@@ -732,7 +732,7 @@ function LibraryFactsStrip({
           className={cn(
             "flex h-11 w-11 shrink-0 items-center justify-center rounded-full",
             available
-              ? "bg-[#E8F2EC] text-[#2F6B4F] dark:bg-[#18261F] dark:text-[#8FD0B0]"
+              ? "bg-[#F3ECE3] text-[#800020] dark:bg-[#2A1C21] dark:text-[#E5B869]"
               : "bg-[#F4EFE6] text-[#7A5A2E] dark:bg-[#2A1C21] dark:text-[#E5B869]"
           )}
         >
@@ -803,7 +803,7 @@ function BookDetails({
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-[14px] font-semibold text-[#1E1915] hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:text-[#E3D5C9] dark:focus-visible:outline-[#E5B869]"
+        className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-[14px] font-semibold text-[#1E1915] hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:text-[#E3D5C9] dark:focus-visible:outline-[#E5B869]"
       >
         {tr(language, "ग्रंथाचे तपशील व आवृत्ती", "पुस्तक का विवरण और संस्करण", "Book details & editions")}
         <ChevronDown
@@ -944,7 +944,7 @@ function AuthorSection({
           <Link
             href={profileHref}
             aria-label={displayName}
-            className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:focus-visible:outline-[#E5B869]"
+            className="shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:focus-visible:outline-[#E5B869]"
           >
             {avatar}
           </Link>
@@ -956,7 +956,7 @@ function AuthorSection({
           {profileHref ? (
             <Link
               href={profileHref}
-              className="gr-serif inline-block max-w-full break-words rounded-sm text-[18px] font-semibold leading-[1.35] text-[#1E1915] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:text-[#FAF2E8] dark:focus-visible:outline-[#E5B869]"
+              className="gr-serif inline-block max-w-full break-words rounded-sm text-[18px] font-semibold leading-[1.35] text-[#1E1915] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:text-[#FAF2E8] dark:focus-visible:outline-[#E5B869]"
             >
               {displayName}
             </Link>
@@ -982,7 +982,7 @@ function AuthorSection({
             onClick={toggleFollow}
             aria-pressed={followed}
             className={cn(
-              "inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-6 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:focus-visible:outline-[#E5B869]",
+              "inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-full px-6 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:focus-visible:outline-[#E5B869]",
               followed
                 ? "border border-[#CFCCC9] bg-transparent text-[#1E1915] hover:bg-[#F4F1ED] dark:border-[#4A383E] dark:text-[#FAF2E8] dark:hover:bg-[#2A1C21]"
                 : "bg-[#1E1915] text-white hover:bg-[#39322D] dark:bg-[#E5B869] dark:text-[#1E1915] dark:hover:bg-[#F0CC8C]"
@@ -1005,7 +1005,7 @@ function AuthorSection({
               profileHref ? (
                 <Link
                   href={profileHref}
-                  className="inline-flex items-center gap-0.5 rounded-sm text-[13.5px] font-semibold text-[#1E1915] underline decoration-[#409970] decoration-[1.5px] underline-offset-[5px] transition-colors hover:text-[#1E6B4D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:text-[#FAF2E8] dark:decoration-[#C9A25A] dark:hover:text-[#F5D38A]"
+                  className="inline-flex items-center gap-0.5 rounded-sm text-[13.5px] font-semibold text-[#1E1915] underline decoration-[#800020] decoration-[1.5px] underline-offset-[5px] transition-colors hover:text-[#5C0017] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:text-[#FAF2E8] dark:decoration-[#C9A25A] dark:hover:text-[#F5D38A]"
                 >
                   {tr(language, "लेखकाचे सर्व ग्रंथ", "लेखक की सभी पुस्तकें", "All books by this author")}
                   <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1024,7 +1024,7 @@ function AuthorSection({
           )}{" "}
           <Link
             href={`/catalogue?query=${encodeURIComponent(author.name.mr)}`}
-            className="font-semibold text-[#1E1915] underline decoration-[#409970] decoration-2 underline-offset-4 dark:text-[#FAF2E8] dark:decoration-[#C9A25A]"
+            className="font-semibold text-[#1E1915] underline decoration-[#800020] decoration-2 underline-offset-4 dark:text-[#FAF2E8] dark:decoration-[#C9A25A]"
           >
             {tr(language, "पुस्तके पहा", "पुस्तकें देखें", "View books")}
           </Link>
@@ -1146,7 +1146,7 @@ function RelatedBooks({
               <Link
                 key={related.id}
                 href={`/catalogue/${related.id}`}
-                className="group w-[152px] shrink-0 snap-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3F8363] dark:focus-visible:outline-[#E5B869] sm:w-[184px] lg:w-[calc((100%-4.5rem)/4)]"
+                className="group w-[152px] shrink-0 snap-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#800020] dark:focus-visible:outline-[#E5B869] sm:w-[184px] lg:w-[calc((100%-4.5rem)/4)]"
               >
                 <CoverArt
                   book={related}
@@ -1187,7 +1187,7 @@ function RelatedBooks({
             type="button"
             onClick={() => scrollByPage(-1)}
             aria-label={tr(language, "मागील पुस्तके", "पिछली पुस्तकें", "Previous books")}
-            className="gr-rail-arrow absolute -left-2 top-[calc((100%-84px)/2)] z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#D8D4CF] bg-[#FFFFFF] text-[#1E1915] shadow-[0_2px_10px_rgba(30,25,21,0.2)] transition-colors hover:bg-[#F5F4F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:border-[#4A383E] dark:bg-[#1E1418] dark:text-[#FAF2E8] dark:hover:bg-[#2A1C21] dark:focus-visible:outline-[#E5B869]"
+            className="gr-rail-arrow absolute -left-2 top-[calc((100%-84px)/2)] z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#D8D4CF] bg-[#FFFFFF] text-[#1E1915] shadow-[0_2px_10px_rgba(30,25,21,0.2)] transition-colors hover:bg-[#F5F4F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:border-[#4A383E] dark:bg-[#1E1418] dark:text-[#FAF2E8] dark:hover:bg-[#2A1C21] dark:focus-visible:outline-[#E5B869]"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -1197,7 +1197,7 @@ function RelatedBooks({
             type="button"
             onClick={() => scrollByPage(1)}
             aria-label={tr(language, "पुढील पुस्तके", "अगली पुस्तकें", "Next books")}
-            className="gr-rail-arrow absolute -right-2 top-[calc((100%-84px)/2)] z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#D8D4CF] bg-[#FFFFFF] text-[#1E1915] shadow-[0_2px_10px_rgba(30,25,21,0.2)] transition-colors hover:bg-[#F5F4F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:border-[#4A383E] dark:bg-[#1E1418] dark:text-[#FAF2E8] dark:hover:bg-[#2A1C21] dark:focus-visible:outline-[#E5B869]"
+            className="gr-rail-arrow absolute -right-2 top-[calc((100%-84px)/2)] z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#D8D4CF] bg-[#FFFFFF] text-[#1E1915] shadow-[0_2px_10px_rgba(30,25,21,0.2)] transition-colors hover:bg-[#F5F4F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:border-[#4A383E] dark:bg-[#1E1418] dark:text-[#FAF2E8] dark:hover:bg-[#2A1C21] dark:focus-visible:outline-[#E5B869]"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -1207,7 +1207,7 @@ function RelatedBooks({
       <Link
         href={similarHref}
         aria-label={`${tr(language, "समान पुस्तके", "समान पुस्तकें", "All similar books")} — ${categoryLabel}`}
-        className="mt-5 inline-flex h-11 w-full items-center justify-center gap-1 rounded-full border border-[#5F5B57] text-[14px] font-semibold text-[#1E1915] transition-colors hover:bg-[#F5F4F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:border-[#8A7A72] dark:text-[#FAF2E8] dark:hover:bg-[#1E1418] dark:focus-visible:outline-[#E5B869] lg:mt-4 lg:h-auto lg:w-auto lg:rounded-sm lg:border-0 lg:px-0 lg:hover:bg-transparent lg:hover:underline lg:underline-offset-4 lg:dark:hover:bg-transparent"
+        className="mt-5 inline-flex h-11 w-full items-center justify-center gap-1 rounded-full border border-[#5F5B57] text-[14px] font-semibold text-[#1E1915] transition-colors hover:bg-[#F5F4F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:border-[#8A7A72] dark:text-[#FAF2E8] dark:hover:bg-[#1E1418] dark:focus-visible:outline-[#E5B869] lg:mt-4 lg:h-auto lg:w-auto lg:rounded-sm lg:border-0 lg:px-0 lg:hover:bg-transparent lg:hover:underline lg:underline-offset-4 lg:dark:hover:bg-transparent"
       >
         {tr(language, "समान पुस्तके", "समान पुस्तकें", "All similar books")}
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -1447,7 +1447,7 @@ export function BookDetailView({
               </span>
               <Link
                 href={`/catalogue?category=${encodeURIComponent(book.category)}`}
-                className="gr-genre-link rounded-sm font-medium text-[#1E1915] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3F8363] dark:text-[#FAF2E8] dark:focus-visible:outline-[#E5B869]"
+                className="gr-genre-link rounded-sm font-medium text-[#1E1915] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#800020] dark:text-[#FAF2E8] dark:focus-visible:outline-[#E5B869]"
               >
                 {categoryLabel}
               </Link>
@@ -1459,7 +1459,7 @@ export function BookDetailView({
                   `${categoryLabel} शैली की अधिक पुस्तकें`,
                   `More books in ${categoryLabel}`
                 )}
-                className="gr-genre-link rounded-sm font-medium text-[#1E1915] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3F8363] dark:text-[#FAF2E8] dark:focus-visible:outline-[#E5B869]"
+                className="gr-genre-link rounded-sm font-medium text-[#1E1915] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#800020] dark:text-[#FAF2E8] dark:focus-visible:outline-[#E5B869]"
               >
                 …{tr(language, "आणखी", "और", "more")}
               </Link>

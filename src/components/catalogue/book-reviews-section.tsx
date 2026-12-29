@@ -330,7 +330,7 @@ function ReviewComposerModal({
             type="button"
             onClick={onClose}
             aria-label={tr(language, "बंद करा", "बंद करें", "Close")}
-            className="-mr-1 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#4F4A45] transition-colors hover:bg-[#F1EFEC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:text-[#D5C2B4] dark:hover:bg-[#2A1C21]"
+            className="-mr-1 inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#4F4A45] transition-colors hover:bg-[#F1EFEC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:text-[#D5C2B4] dark:hover:bg-[#2A1C21]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -385,7 +385,7 @@ function ReviewComposerModal({
               autoComplete="name"
               aria-required="true"
               placeholder={tr(language, "उदा. राहुल जोशी", "उदा. राहुल जोशी", "e.g. Rahul Joshi")}
-              className="mt-1.5 w-full rounded-lg border border-[#CFCCC9] bg-[#FFFFFF] px-3.5 py-2.5 text-[15px] text-[#1E1915] outline-none transition-colors placeholder:text-[#8C8781] focus:border-[#3F8363] focus:ring-2 focus:ring-[#3F8363]/25 dark:border-[#4A383E] dark:focus:border-[#E5B869] dark:focus:ring-[#E5B869]/25"
+              className="mt-1.5 w-full rounded-lg border border-[#CFCCC9] bg-[#FFFFFF] px-3.5 py-2.5 text-[15px] text-[#1E1915] outline-none transition-colors placeholder:text-[#8C8781] focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/25 dark:border-[#4A383E] dark:focus:border-[#E5B869] dark:focus:ring-[#E5B869]/25"
             />
           </div>
 
@@ -414,7 +414,7 @@ function ReviewComposerModal({
                 "यह पुस्तक आपको कैसा लगा? अपने विचार लिखें...",
                 "What did you think of this book? Share your thoughts..."
               )}
-              className="mt-1.5 w-full resize-y rounded-lg border border-[#CFCCC9] bg-[#FFFFFF] px-3.5 py-2.5 text-[15px] leading-[1.65] text-[#1E1915] outline-none transition-colors placeholder:text-[#8C8781] focus:border-[#3F8363] focus:ring-2 focus:ring-[#3F8363]/25 dark:border-[#4A383E] dark:focus:border-[#E5B869] dark:focus:ring-[#E5B869]/25"
+              className="mt-1.5 w-full resize-y rounded-lg border border-[#CFCCC9] bg-[#FFFFFF] px-3.5 py-2.5 text-[15px] leading-[1.65] text-[#1E1915] outline-none transition-colors placeholder:text-[#8C8781] focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/25 dark:border-[#4A383E] dark:focus:border-[#E5B869] dark:focus:ring-[#E5B869]/25"
             />
           </div>
 
@@ -431,14 +431,14 @@ function ReviewComposerModal({
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full px-5 text-[14.5px] font-semibold text-[#1E1915] transition-colors hover:bg-[#F1EFEC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:text-[#FAF2E8] dark:hover:bg-[#2A1C21]"
+              className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full px-5 text-[14.5px] font-semibold text-[#1E1915] transition-colors hover:bg-[#F1EFEC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:text-[#FAF2E8] dark:hover:bg-[#2A1C21]"
             >
               {tr(language, "रद्द करा", "रद्द करें", "Cancel")}
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1E1915] px-6 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#39322D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#EDE4D3] dark:text-[#1E1915] dark:hover:bg-[#FAF2E8]"
+              className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#800020] px-6 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#66001A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#E5B869] dark:text-[#2A060C] dark:hover:bg-[#F4D98C]"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {submitting
@@ -601,7 +601,7 @@ export function BookReviewsSection({
           <button
             type="button"
             onClick={() => onWriteReview(pendingRating || undefined)}
-            className="inline-flex h-12 cursor-pointer items-center justify-center rounded-full bg-[#1E1915] px-6 text-[16px] font-semibold text-white transition-colors hover:bg-[#39322D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:bg-[#EDE4D3] dark:text-[#1E1915] dark:hover:bg-[#FAF2E8]"
+            className="inline-flex h-12 cursor-pointer items-center justify-center rounded-full bg-[#800020] px-6 text-[16px] font-semibold text-white transition-colors hover:bg-[#66001A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:bg-[#E5B869] dark:text-[#2A060C] dark:hover:bg-[#F4D98C]"
             lang={language}
           >
             {tr(language, "अभिप्राय लिहा", "समीक्षा लिखें", "Write a Review")}
@@ -637,7 +637,7 @@ export function BookReviewsSection({
               )}{" "}
               <Link
                 href="/contact"
-                className="font-semibold text-[#1E1915] underline decoration-[#409970] decoration-2 underline-offset-4 hover:text-[#1E6B4D] dark:text-[#FAF2E8] dark:decoration-[#C9A25A]"
+                className="font-semibold text-[#1E1915] underline decoration-[#800020] decoration-2 underline-offset-4 hover:text-[#5C0017] dark:text-[#FAF2E8] dark:decoration-[#C9A25A]"
               >
                 {tr(language, "संपर्क साधा", "संपर्क करें", "Contact the library")}
               </Link>
@@ -677,7 +677,7 @@ export function BookReviewsSection({
                 value={sort}
                 onChange={(event) => setSort(event.target.value as SortOrder)}
                 aria-label={tr(language, "अभिप्रायांचा क्रम", "समीक्षाओं का क्रम", "Sort reviews")}
-                className="h-9 cursor-pointer rounded-lg border border-[#CFCCC9] bg-[#FFFFFF] px-3 pr-8 text-[13.5px] font-semibold text-[#1E1915] outline-none focus:border-[#3F8363] dark:border-[#4A383E] dark:text-[#FAF2E8]"
+                className="h-9 cursor-pointer rounded-lg border border-[#CFCCC9] bg-[#FFFFFF] px-3 pr-8 text-[13.5px] font-semibold text-[#1E1915] outline-none focus:border-[#800020] dark:border-[#4A383E] dark:text-[#FAF2E8]"
               >
                 <option value="newest">{tr(language, "नवीनतम", "नवीनतम", "Newest")}</option>
                 <option value="highest">{tr(language, "सर्वाधिक स्टार", "सर्वाधिक स्टार", "Highest rated")}</option>
@@ -730,7 +730,7 @@ export function BookReviewsSection({
             <button
               type="button"
               onClick={() => onWriteReview(pendingRating || undefined)}
-              className="mt-4 inline-flex h-10 cursor-pointer items-center justify-center rounded-full border border-[#1E1915] px-5 text-[13.5px] font-semibold text-[#1E1915] transition-colors hover:bg-[#1E1915] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:border-[#EDE4D3] dark:text-[#FAF2E8] dark:hover:bg-[#EDE4D3] dark:hover:text-[#1E1915]"
+              className="mt-4 inline-flex h-10 cursor-pointer items-center justify-center rounded-full border border-[#1E1915] px-5 text-[13.5px] font-semibold text-[#1E1915] transition-colors hover:bg-[#800020] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:border-[#EDE4D3] dark:text-[#FAF2E8] dark:hover:bg-[#EDE4D3] dark:hover:text-[#1E1915]"
             >
               {tr(language, "पहिला अभिप्राय लिहा", "पहली समीक्षा लिखें", "Write the first review")}
             </button>
@@ -784,10 +784,10 @@ export function BookReviewsSection({
                         onClick={() => toggleFollowReviewer(review.reviewer_name)}
                         aria-pressed={followed}
                         className={cn(
-                          "mt-2 hidden h-9 cursor-pointer items-center justify-center rounded-full px-5 text-[13.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] sm:inline-flex",
+                          "mt-2 hidden h-9 cursor-pointer items-center justify-center rounded-full px-5 text-[13.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] sm:inline-flex",
                           followed
                             ? "border border-[#CFCCC9] bg-transparent text-[#1E1915] hover:bg-[#F4F1ED] dark:border-[#4A383E] dark:text-[#FAF2E8] dark:hover:bg-[#2A1C21]"
-                            : "bg-[#1E1915] text-white hover:bg-[#39322D] dark:bg-[#EDE4D3] dark:text-[#1E1915] dark:hover:bg-[#FAF2E8]"
+                            : "bg-[#800020] text-white hover:bg-[#66001A] dark:bg-[#E5B869] dark:text-[#2A060C] dark:hover:bg-[#F4D98C]"
                         )}
                       >
                         {followed
@@ -824,7 +824,7 @@ export function BookReviewsSection({
                         type="button"
                         onClick={() => toggleExpanded(review.id)}
                         aria-expanded={isOpen}
-                        className="mt-1.5 inline-flex cursor-pointer items-center gap-1 rounded text-[13.5px] font-semibold text-[#1E1915] hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:text-[#FAF2E8]"
+                        className="mt-1.5 inline-flex cursor-pointer items-center gap-1 rounded text-[13.5px] font-semibold text-[#1E1915] hover:underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:text-[#FAF2E8]"
                       >
                         {isOpen
                           ? tr(language, "कमी पहा", "कम देखें", "Show less")
@@ -842,9 +842,9 @@ export function BookReviewsSection({
                         onClick={() => toggleLike(review.id)}
                         aria-pressed={liked}
                         className={cn(
-                          "inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2 py-1 text-[13px] font-semibold transition-colors hover:bg-[#F1EFEC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F8363] dark:hover:bg-[#2A1C21]",
+                          "inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2 py-1 text-[13px] font-semibold transition-colors hover:bg-[#F1EFEC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:hover:bg-[#2A1C21]",
                           liked
-                            ? "text-[#1E6B4D] dark:text-[#E5B869]"
+                            ? "text-[#800020] dark:text-[#E5B869]"
                             : "text-[#4F4A45] dark:text-[#D5C2B4]"
                         )}
                       >

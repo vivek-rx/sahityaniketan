@@ -59,7 +59,7 @@ export function HistoryTimelineSection() {
         <div ref={ctaRef} className="mt-12 text-center pt-8 border-t border-zinc-200 dark:border-zinc-800">
           <Link
             href="/history"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-100 dark:text-zinc-900 text-xs sm:text-sm font-bold shadow-xs hover:shadow-md transition-all active:scale-95 font-marathi-body"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#800020] hover:bg-[#66001A] text-[#FFF9F0] ring-1 ring-[#E5B869]/40 text-xs sm:text-sm font-bold shadow-[0_14px_34px_-16px_rgba(128,0,32,0.75)] hover:shadow-[0_18px_40px_-16px_rgba(128,0,32,0.85)] transition-all active:scale-95 font-marathi-body"
           >
             <span>
               {isEn
