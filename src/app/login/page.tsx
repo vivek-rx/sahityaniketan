@@ -8,8 +8,12 @@ import { Loader2 } from "lucide-react";
 
 function LoginContent() {
   return (
-    <div className="flex min-h-[calc(100vh-160px)] flex-col items-center justify-center py-10 px-4 sm:px-6 bg-[#FAF8F5] dark:bg-[#120B0D] font-marathi-body">
-      <div className="w-full max-w-md flex flex-col items-center gap-6">
+    <div className="relative flex min-h-[calc(100vh-160px)] flex-col items-center justify-center overflow-hidden bg-[#FAF8F5] py-12 px-4 font-marathi-body dark:bg-[#120B0D] sm:px-6">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-[#800020]/[0.06] to-transparent dark:from-[#E5B869]/[0.06]"
+      />
+      <div className="relative w-full max-w-md flex flex-col items-center gap-6">
         {/* Brand Header with Authentic Emblem Logo */}
         <div className="flex flex-col items-center text-center gap-2.5">
           <div className="relative group">

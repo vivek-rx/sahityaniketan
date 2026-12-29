@@ -401,7 +401,7 @@ CREATE POLICY books_admin_write ON public.books FOR ALL   USING (public.is_admin
 DROP POLICY IF EXISTS ratings_public_read ON public.book_ratings;
 DROP POLICY IF EXISTS ratings_any_insert  ON public.book_ratings;
 CREATE POLICY ratings_public_read ON public.book_ratings FOR SELECT USING (TRUE);
-CREATE POLICY ratings_any_insert  ON public.book_ratings FOR INSERT WITH CHECK (TRUE);
+-- Inserts happen only through the createBookReview server action (service role).
 
 -- EVENTS
 DROP POLICY IF EXISTS events_public_read ON public.events;
@@ -456,14 +456,21 @@ CREATE POLICY admin_superadmin ON public.admin_users FOR ALL
 -- SITE SETTINGS
 DROP POLICY IF EXISTS settings_public_read ON public.site_settings;
 DROP POLICY IF EXISTS settings_admin_write ON public.site_settings;
-CREATE POLICY settings_public_read ON public.site_settings FOR SELECT USING (TRUE);
+CREATE POLICY settings_public_read ON public.site_settings
+  FOR SELECT TO anon, authenticated
+  USING (key IN (
+    'daily_sticky_banner', 'library_testimonials_list', 'choice_awards_voting_open',
+    'library_name', 'library_name_en', 'library_city', 'library_phone',
+    'library_email', 'library_hours', 'established_year',
+    'total_books_display', 'total_members_display', 'hero_tagline'
+  ));
 CREATE POLICY settings_admin_write ON public.site_settings FOR ALL   USING (public.is_admin());
 
 -- AUDIT LOG
 DROP POLICY IF EXISTS audit_admin_read ON public.audit_log;
 DROP POLICY IF EXISTS audit_any_insert ON public.audit_log;
 CREATE POLICY audit_admin_read ON public.audit_log FOR SELECT USING (public.is_admin());
-CREATE POLICY audit_any_insert ON public.audit_log FOR INSERT WITH CHECK (TRUE);
+-- Inserts happen only from admin server actions (service role).
 
 -- PUBLIC FORM TABLES
 -- No anon/authenticated policies: RLS denies every browser read and write.

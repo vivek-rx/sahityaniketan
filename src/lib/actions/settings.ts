@@ -17,7 +17,8 @@ export async function getSetting(key: string): Promise<Json | null> {
 }
 
 export async function getAllSettings(): Promise<Record<string, Json>> {
-  const supabase = (await createClient()) as any;
+  await requireAdmin();
+  const supabase = createAdminClient() as any;
   const { data, error } = await supabase.from("site_settings").select("key, value");
   if (error) throw new Error(error.message);
   return Object.fromEntries(((data as any[]) ?? []).map((r) => [r.key, r.value]));

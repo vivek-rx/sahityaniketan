@@ -132,7 +132,7 @@ export function LoginForm({
       {/* Top Language & Role Header */}
       <div className="flex items-center justify-between gap-2">
         {/* Role Selection Tabs */}
-        <div className="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 flex-1">
+        <div className="grid grid-cols-2 p-1 bg-[#F3ECE3] dark:bg-[#1E1418] rounded-xl border border-[#E5DDD0] dark:border-[#332228] flex-1">
           <button
             type="button"
             onClick={() => {
@@ -143,7 +143,7 @@ export function LoginForm({
               "flex items-center justify-center gap-2 py-2 px-3 text-sm font-bold rounded-lg transition-all cursor-pointer",
               role === "member"
                 ? "bg-[#800020] text-white shadow-xs"
-                : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
+                : "text-stone-600 dark:text-stone-300 hover:text-[#800020] dark:hover:text-[#E5B869]"
             )}
           >
             <UserCheck className="h-4 w-4" />
@@ -160,7 +160,7 @@ export function LoginForm({
               "flex items-center justify-center gap-2 py-2 px-3 text-sm font-bold rounded-lg transition-all cursor-pointer",
               role === "admin"
                 ? "bg-[#800020] text-white shadow-xs"
-                : "text-slate-600 dark:text-slate-300 hover:text-slate-900"
+                : "text-stone-600 dark:text-stone-300 hover:text-[#800020] dark:hover:text-[#E5B869]"
             )}
           >
             <ShieldCheck className="h-4 w-4" />
@@ -172,7 +172,7 @@ export function LoginForm({
         <button
           type="button"
           onClick={() => setLanguage(isMr ? "en" : "mr")}
-          className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 cursor-pointer shadow-2xs flex items-center gap-1.5"
+          className="px-3 py-2 rounded-xl border border-[#E5DDD0] dark:border-[#332228] bg-white dark:bg-[#1E1418] text-xs font-bold text-stone-700 dark:text-stone-200 hover:bg-[#FAF8F5] dark:hover:bg-[#26161B] cursor-pointer shadow-2xs flex items-center gap-1.5"
           title={isEn ? "Switch Language" : isHi ? "भाषा बदलें" : "भाषा बदला"}
         >
           <Languages className="h-3.5 w-3.5 text-[#800020]" />
@@ -180,21 +180,21 @@ export function LoginForm({
         </button>
       </div>
 
-      <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-md rounded-2xl">
+      <Card className="border border-[#E5DDD0] border-t-4 border-t-[#800020] dark:border-[#332228] dark:border-t-[#E5B869] bg-white dark:bg-[#1A1215] shadow-[0_24px_60px_-34px_rgba(74,10,22,0.5)] rounded-2xl">
         <CardHeader className="text-center pb-4 pt-6">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#800020]/10 dark:bg-rose-950/40 text-[#800020] dark:text-rose-300 border border-[#800020]/20">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#800020]/10 dark:bg-[#E5B869]/10 text-[#800020] dark:text-[#E5B869] border border-[#800020]/20 dark:border-[#E5B869]/20">
             {role === "admin" ? (
-              <ShieldCheck className="h-7 w-7 text-[#800020] dark:text-rose-400" />
+              <ShieldCheck className="h-7 w-7 text-[#800020] dark:text-[#E5B869]" />
             ) : (
-              <BookOpen className="h-7 w-7 text-[#800020] dark:text-rose-400" />
+              <BookOpen className="h-7 w-7 text-[#800020] dark:text-[#E5B869]" />
             )}
           </div>
-          <CardTitle className="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100">
+          <CardTitle className="text-xl sm:text-2xl font-black text-stone-900 dark:text-[#FAF2E8]">
             {role === "admin"
               ? (isEn ? "Administrator Sign In" : isHi ? "प्रशासक प्रवेश" : "प्रशासक प्रवेश द्वार")
               : (isEn ? "Member Sign In" : isHi ? "सदस्य प्रवेश" : "सभासद प्रवेश")}
           </CardTitle>
-          <CardDescription className="text-sm font-medium text-slate-600 dark:text-slate-400 mt-1">
+          <CardDescription className="text-sm font-medium text-stone-600 dark:text-stone-400 mt-1">
             {role === "admin"
               ? (isEn ? "Sahitya Niketan Library CMS Management" : isHi ? "साहित्य निकेतन पुस्तकालय CMS प्रबंधन" : "साहित्य निकेतन ग्रंथालय CMS व्यवस्थापन")
               : (isEn ? "Access library catalogue, services & digital pass" : isHi ? "पुस्तकालय सेवाएँ, ई-पुस्तकें एवं डिजिटल पास" : "ग्रंथालय सेवा, ई-पुस्तके आणि डिजिटल पास")}
@@ -212,7 +212,7 @@ export function LoginForm({
 
             <FieldGroup className="space-y-4">
               <Field>
-                <FieldLabel htmlFor="identifier" className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                <FieldLabel htmlFor="identifier" className="text-sm font-bold text-stone-800 dark:text-stone-200">
                   {role === "admin"
                     ? (isEn ? "Administrator Email" : isHi ? "प्रशासक ईमेल" : "प्रशासक ईमेल")
                     : (isEn ? "Membership ID or Email" : isHi ? "सदस्य क्रमांक या ईमेल" : "सभासद क्रमांक किंवा ईमेल")}
@@ -230,16 +230,19 @@ export function LoginForm({
 
               <Field>
                 <div className="flex items-center justify-between mb-1">
-                  <FieldLabel htmlFor="password" className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                  <FieldLabel htmlFor="password" className="text-sm font-bold text-stone-800 dark:text-stone-200">
                     {isEn ? "Password" : isHi ? "पासवर्ड" : "संकेतशब्द"}
                   </FieldLabel>
                   <a
-                    href="#"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert(isEn ? "Please contact the library administration office." : isHi ? "कृपया पुस्तकालय प्रशासन कार्यालय से संपर्क करें।" : "कृपया ग्रंथालय प्रशासकाशी कार्यालयात संपर्क साधा.");
-                    }}
-                    className="text-xs text-[#800020] dark:text-rose-400 hover:underline font-bold"
+                    href="/contact"
+                    className="text-xs text-[#800020] dark:text-[#E5B869] hover:underline font-bold"
+                    title={
+                      isEn
+                        ? "Contact the library office to reset your password"
+                        : isHi
+                          ? "पासवर्ड रीसेट के लिए पुस्तकालय कार्यालय से संपर्क करें"
+                          : "संकेतशब्द बदलण्यासाठी ग्रंथालय कार्यालयाशी संपर्क साधा"
+                    }
                   >
                     {isEn ? "Forgot password?" : isHi ? "पासवर्ड भूल गए?" : "संकेतशब्द विसरलात?"}
                   </a>
@@ -257,7 +260,16 @@ export function LoginForm({
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1"
+                    aria-label={
+                      showPassword
+                        ? isEn
+                          ? "Hide password"
+                          : "संकेतशब्द लपवा"
+                        : isEn
+                          ? "Show password"
+                          : "संकेतशब्द दाखवा"
+                    }
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#800020] dark:hover:text-[#E5B869] p-1"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -281,18 +293,18 @@ export function LoginForm({
                 />
               </Field>
 
-              <FieldSeparator className="text-xs text-slate-400 pt-1">
+              <FieldSeparator className="text-xs text-stone-400 pt-1">
                 {isEn ? "Sahitya Niketan Library, Ambajogai" : isHi ? "साहित्य निकेतन पुस्तकालय, अंबाजोगाई" : "साहित्य निकेतन ग्रंथालय, अंबाजोगाई"}
               </FieldSeparator>
 
-              <FieldDescription className="text-center text-xs pt-1 text-slate-500">
+              <FieldDescription className="text-center text-xs pt-1 text-stone-500">
                 {role === "admin" ? (
                   <span>
                     {isEn ? "Looking for Reader / Member login? " : isHi ? "पाठक / सदस्य लॉगिन चाहिए? " : "वाचक / सभासद लॉगिन करायचे आहे? "}
                     <button
                       type="button"
                       onClick={() => setRole("member")}
-                      className="text-[#800020] dark:text-rose-400 font-bold hover:underline cursor-pointer"
+                      className="text-[#800020] dark:text-[#E5B869] font-bold hover:underline cursor-pointer"
                     >
                       {isEn ? "Click here" : isHi ? "यहाँ क्लिक करें" : "येथे क्लिक करा"}
                     </button>
@@ -300,7 +312,7 @@ export function LoginForm({
                 ) : (
                   <span>
                     {isEn ? "New member registration? " : isHi ? "नए सदस्य पंजीकरण के लिए? " : "नवीन सभासद नोंदणीसाठी? "}
-                    <a href="/membership" className="text-[#800020] dark:text-rose-400 font-bold hover:underline">
+                    <a href="/membership" className="text-[#800020] dark:text-[#E5B869] font-bold hover:underline">
                       {isEn ? "Apply online" : isHi ? "ऑनलाइन आवेदन करें" : "ऑनलाइन अर्ज करा"}
                     </a>
                   </span>

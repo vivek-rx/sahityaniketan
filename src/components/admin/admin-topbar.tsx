@@ -65,7 +65,7 @@ export function AdminTopbar({ title, subtitle }: AdminTopbarProps) {
   const handleSignOut = async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
-    router.push("/login?role=admin");
+    router.push("/admin/login");
     router.refresh();
   };
 

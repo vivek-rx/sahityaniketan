@@ -32,14 +32,14 @@ export function AdminAuthGuard({ children }: { children: React.ReactNode }) {
         if (cancelled) return;
 
         if (!res.ok) {
-          router.replace("/login?role=admin&reason=forbidden");
+          router.replace("/admin/login?reason=forbidden");
           return;
         }
 
         setAuthorized(true);
       } catch {
         if (!cancelled) {
-          router.replace("/login?role=admin&reason=error");
+          router.replace("/admin/login?reason=error");
         }
       } finally {
         if (!cancelled) setChecking(false);

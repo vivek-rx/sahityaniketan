@@ -40,8 +40,8 @@ export async function proxy(request: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
       const loginUrl = request.nextUrl.clone();
-      loginUrl.pathname = "/login";
-      loginUrl.search = "?role=admin";
+      loginUrl.pathname = "/admin/login";
+      loginUrl.search = "";
       return NextResponse.redirect(loginUrl);
     }
   }

@@ -76,13 +76,17 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
-        s.setAllowFileAccess(true);
+        s.setAllowFileAccess(false);
         s.setAllowContentAccess(true);
         s.setJavaScriptCanOpenWindowsAutomatically(true);
         s.setSupportMultipleWindows(false);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
+        s.setGeolocationEnabled(false);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            s.setSafeBrowsingEnabled(true);
+        }
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
@@ -127,7 +131,10 @@ public class MainActivity extends Activity {
             @SuppressWarnings("deprecation")
             @Override
             public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
-                showOffline(view);
+                String current = view.getUrl();
+                if (current != null && current.equals(failingUrl)) {
+                    showOffline(view);
+                }
             }
         });
 
@@ -176,7 +183,9 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPermissionRequest(final PermissionRequest request) {
-                runOnUiThread(() -> request.grant(request.getResources()));
+                // Admin content entry only needs the file picker, not WebView
+                // camera/mic/location grants.
+                runOnUiThread(request::deny);
             }
         });
 
@@ -191,29 +200,40 @@ public class MainActivity extends Activity {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
+    private boolean isInternalHost(String host) {
+        if (host == null) return false;
+        String h = host.toLowerCase();
+        return h.equals(ALLOWED_HOST_SUFFIX) ||
+                h.endsWith("." + ALLOWED_HOST_SUFFIX) ||
+                h.equals(ALLOWED_HOST_SUFFIX_2) ||
+                h.endsWith("." + ALLOWED_HOST_SUFFIX_2);
+    }
+
+    private void openExternal(Uri uri) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Exception ignored) {}
+    }
+
     private boolean handleUrl(Uri uri) {
-        if (uri == null) return false;
+        if (uri == null) return true;
         String scheme = uri.getScheme();
-        String host = uri.getHost();
-        if (scheme != null && (scheme.equals("tel") || scheme.equals("mailto") || scheme.equals("whatsapp") || scheme.equals("intent"))) {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, uri));
-            } catch (Exception ignored) {}
+        if (scheme == null) return true;
+        scheme = scheme.toLowerCase();
+        if (scheme.equals("https")) {
+            // Keep admin pages inside the app; send other HTTPS links to the
+            // phone's browser.
+            if (isInternalHost(uri.getHost())) return false;
+            openExternal(uri);
             return true;
         }
-        if (scheme == null || (!scheme.equals("https") && !scheme.equals("http"))) {
-            return false;
+        if (scheme.equals("tel") || scheme.equals("mailto") || scheme.equals("whatsapp")) {
+            openExternal(uri);
+            return true;
         }
-        boolean internal = host != null && (
-                host.equals(ALLOWED_HOST_SUFFIX) ||
-                host.endsWith("." + ALLOWED_HOST_SUFFIX) ||
-                host.equals(ALLOWED_HOST_SUFFIX_2) ||
-                host.endsWith("." + ALLOWED_HOST_SUFFIX_2));
-        if (internal) return false;
-
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, uri));
-        } catch (Exception ignored) {}
+        // Block javascript:, file:, content:, intent:, cleartext http: and any
+        // other scheme from being loaded inside the WebView.
         return true;
     }
 

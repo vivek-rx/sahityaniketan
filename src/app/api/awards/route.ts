@@ -2,10 +2,33 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { titleEnFor, authorEnFor } from "@/lib/book-titles";
 import { createClient } from "@supabase/supabase-js";
+import { createUntypedAdminClient } from "@/lib/supabase/admin";
 import type { Database } from "@/types/database";
 
 // Route runs at request time (dynamic) — vote counts change constantly.
 export const dynamic = "force-dynamic";
+
+// Per-instance vote rate limit (in addition to the one-vote-per-category DB constraint).
+const voteBuckets = new Map<string, { count: number; resetAt: number }>();
+const VOTE_WINDOW_MS = 10 * 60 * 1000;
+const MAX_VOTES_PER_WINDOW = 40;
+
+function allowVote(ip: string): boolean {
+  const now = Date.now();
+  if (voteBuckets.size > 5000) {
+    for (const [key, entry] of voteBuckets) {
+      if (entry.resetAt <= now) voteBuckets.delete(key);
+    }
+  }
+  const bucket = voteBuckets.get(ip);
+  if (!bucket || bucket.resetAt <= now) {
+    voteBuckets.set(ip, { count: 1, resetAt: now + VOTE_WINDOW_MS });
+    return true;
+  }
+  if (bucket.count >= MAX_VOTES_PER_WINDOW) return false;
+  bucket.count += 1;
+  return true;
+}
 
 /** Cookie-free anon client: public reads + vote inserts (RLS-protected). */
 function publicAnonClient() {
@@ -117,9 +140,22 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-  const supabase = publicAnonClient() as any;
+  // Writes happen with the service-role client after all checks, so the
+  // browser/anon key has no direct INSERT access to choice_votes.
+  const supabase = createUntypedAdminClient() as any;
 
   try {
+    const ip =
+      (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+      request.headers.get("x-real-ip") ||
+      "unknown";
+    if (!allowVote(ip)) {
+      return NextResponse.json(
+        { success: false, error: "RATE_LIMITED" },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
     const parsed = VoteSchema.safeParse(body);
     if (!parsed.success) {

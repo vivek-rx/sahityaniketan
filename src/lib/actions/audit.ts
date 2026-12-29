@@ -1,11 +1,16 @@
 "use server";
 
 import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import type { AuditLog } from "@/types/database";
 
-/** Append an entry to the audit_log table. Fire-and-forget safe. */
+/**
+ * Append an entry to the audit_log table. Fire-and-forget safe.
+ *
+ * Because this is exported from a "use server" module it is a callable Server
+ * Action endpoint, so it must authenticate the administrator itself; otherwise
+ * anyone could forge or spam audit entries through the service-role client.
+ */
 export async function logAction(
   action: string,
   resourceType: string,
@@ -13,13 +18,11 @@ export async function logAction(
   resourceTitle?: string,
   details?: Record<string, unknown>
 ): Promise<void> {
+  const { admin } = await requireAdmin();
   try {
-    const serverClient = await createClient();
-    const { data: { user } } = await serverClient.auth.getUser();
-
     const supabase = createAdminClient() as any;
     await supabase.from("audit_log").insert({
-      actor_email: user?.email ?? "system",
+      actor_email: admin.email,
       action,
       resource_type: resourceType,
       resource_id: resourceId ?? null,

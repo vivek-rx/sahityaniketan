@@ -12,6 +12,7 @@ import {
   Trash2,
   UploadCloud,
   CheckCircle2,
+  AlertCircle,
   X,
   FolderPlus,
   RefreshCw,
@@ -87,6 +88,7 @@ export default function AdminGalleryPage() {
   const [bulkUploading, setBulkUploading] = useState(false);
   const [bulkProgress, setBulkProgress] = useState<{ current: number; total: number } | null>(null);
   const [bulkSuccessMsg, setBulkSuccessMsg] = useState<string | null>(null);
+  const [bulkFailedFiles, setBulkFailedFiles] = useState<{ name: string; error: string }[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // WhatsApp Paste State
@@ -165,6 +167,7 @@ export default function AdminGalleryPage() {
     setPastedUrls("");
     setBulkProgress(null);
     setBulkSuccessMsg(null);
+    setBulkFailedFiles([]);
     setShowBulkUploadModal(true);
   };
 
@@ -324,6 +327,7 @@ export default function AdminGalleryPage() {
     setBulkUploading(true);
     setBulkProgress({ current: 0, total: totalToUpload });
     setBulkSuccessMsg(null);
+    setBulkFailedFiles([]);
 
     const itemsToInsert: {
       album_id: string;
@@ -334,6 +338,7 @@ export default function AdminGalleryPage() {
       display_order: number;
     }[] = [];
 
+    const failed: { id: string; name: string; error: string }[] = [];
     let completedCount = 0;
 
     try {
@@ -344,8 +349,10 @@ export default function AdminGalleryPage() {
         try {
           finalUrl = await uploadAdminFile(file, { bucket: "cms-media" });
         } catch (uploadErr) {
+          const msg =
+            uploadErr instanceof Error ? uploadErr.message : "Upload failed";
           console.error("Upload error for file:", file.name, uploadErr);
-          continue;
+          failed.push({ id: item.id, name: file.name, error: msg });
         }
 
         if (finalUrl) {
@@ -388,20 +395,31 @@ export default function AdminGalleryPage() {
         }
       }
 
-      setBulkSuccessMsg(
-        lang === "mr"
-          ? `यशस्वी! एकूण ${itemsToInsert.length} छायाचित्रे अल्बममध्ये जोडली गेली.`
-          : `Success! ${itemsToInsert.length} photos added to the album.`
-      );
-      setPendingFiles([]);
+      if (itemsToInsert.length > 0) {
+        setBulkSuccessMsg(
+          lang === "mr"
+            ? `यशस्वी! एकूण ${itemsToInsert.length} छायाचित्रे अल्बममध्ये जोडली गेली.`
+            : `Success! ${itemsToInsert.length} photos added to the album.`
+        );
+      }
+      if (failed.length > 0) {
+        // Keep only the failed files selected so the admin can retry them.
+        const failedIds = new Set(failed.map((f) => f.id));
+        setBulkFailedFiles(failed.map(({ name, error }) => ({ name, error })));
+        setPendingFiles((prev) => prev.filter((pf) => failedIds.has(pf.id)));
+      } else {
+        setPendingFiles([]);
+      }
       setPastedUrls("");
       await loadData();
 
-      // Auto close after 2.5 seconds
-      setTimeout(() => {
-        setShowBulkUploadModal(false);
-        setBulkSuccessMsg(null);
-      }, 2500);
+      // Auto close only when everything succeeded.
+      if (failed.length === 0) {
+        setTimeout(() => {
+          setShowBulkUploadModal(false);
+          setBulkSuccessMsg(null);
+        }, 2500);
+      }
     } catch (err: any) {
       console.error("Bulk upload failed:", err);
       alert((lang === "mr" ? "बल्क अपलोड दरम्यान त्रुटी आली: " : "Error during bulk upload: ") + (err?.message || "Error"));
@@ -716,6 +734,27 @@ export default function AdminGalleryPage() {
             <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-center gap-3 text-emerald-800 dark:text-emerald-200">
               <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
               <p className="text-sm font-bold">{bulkSuccessMsg}</p>
+            </div>
+          )}
+
+          {/* Failed Uploads Banner */}
+          {bulkFailedFiles.length > 0 && (
+            <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 space-y-1.5">
+              <div className="flex items-center gap-2">
+                <AlertCircle className="h-5 w-5 text-red-600 shrink-0" />
+                <p className="text-sm font-bold">
+                  {lang === "mr"
+                    ? `${bulkFailedFiles.length} फाईल अपलोड होऊ शकल्या नाहीत — खालील फाईल्स पुन्हा प्रयत्न करा:`
+                    : `${bulkFailedFiles.length} file(s) failed to upload — retry the remaining files:`}
+                </p>
+              </div>
+              <ul className="text-xs pl-7 list-disc space-y-0.5">
+                {bulkFailedFiles.map((f, i) => (
+                  <li key={`${f.name}-${i}`}>
+                    <span className="font-semibold">{f.name}</span>: {f.error}
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
