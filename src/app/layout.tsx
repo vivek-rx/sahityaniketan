@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { 
   Geist,
-  Baloo_2, 
   Noto_Sans_Devanagari, 
 } from "next/font/google";
 import dynamic from "next/dynamic";
@@ -30,17 +29,9 @@ const geist = Geist({
 
 /**
  * Unified Typography Suite:
- * - Baloo 2: Primary Devanagari Headings
- * - Noto Sans Devanagari: Crisp, modern Devanagari body & UI
+ * - Noto Sans Devanagari: Headings, body & UI (same family as Maharashtra Times)
  * - Geist: Ultra-clean English & UI base
  */
-const baloo2 = Baloo_2({
-  weight: ["500", "600", "700", "800"],
-  subsets: ["devanagari", "latin", "latin-ext"],
-  variable: "--font-baloo",
-  display: "swap",
-});
-
 const notoSansDevanagari = Noto_Sans_Devanagari({
   weight: ["400", "500", "600", "700", "800"],
   subsets: ["devanagari", "latin", "latin-ext"],
@@ -114,7 +105,7 @@ export default function RootLayout({
     <html
       lang="mr"
       suppressHydrationWarning
-      className={`${geist.variable} ${baloo2.variable} ${notoSansDevanagari.variable}`}
+      className={`${geist.variable} ${notoSansDevanagari.variable}`}
     >
       <head>
         <meta charSet="UTF-8" />

@@ -51,29 +51,26 @@
    --------------------------------------------------------- */
 @theme inline {
   /* Unified Font Stack:
+     - Noto Sans Devanagari for Marathi/Hindi Headings, Body & UI
+       (matches Maharashtra Times / maharashtratimes.com)
      - Geist for English & Clean UI
-     - Noto Sans Devanagari for Marathi/Hindi Body
-     - Baloo 2 for Devanagari Headings
   */
   --font-geist-sans: var(--font-geist-sans);
   --font-geist: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
-  /* Brand-era stacks (DO NOT reorder): Noto-first body, Baloo-first headings.
-     The logo/hero brand look depends on this order — changing it changes the
-     brand typography across the site. */
   --font-sans: var(--font-noto-devanagari), var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: var(--font-noto-devanagari), var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading: var(--font-baloo), var(--font-noto-devanagari), sans-serif;
+  --font-heading: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
   --font-marathi: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
-  --font-marathi-heading: var(--font-baloo), var(--font-noto-devanagari), sans-serif;
-  --font-marathi-serif: var(--font-baloo), var(--font-noto-devanagari), sans-serif;
+  --font-marathi-heading: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
+  --font-marathi-serif: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
   --font-marathi-editorial: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
-  --font-marathi-display: var(--font-baloo), var(--font-noto-devanagari), sans-serif;
+  --font-marathi-display: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
   --font-marathi-body: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
   --font-hindi: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
-  --font-hindi-heading: var(--font-baloo), var(--font-noto-devanagari), sans-serif;
+  --font-hindi-heading: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
 
   --font-noto-devanagari: var(--font-noto-devanagari);
-  --font-baloo: var(--font-baloo);
+  --font-baloo: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-gajraj: 'Gajraj One', 'Gajraj One Local', cursive, sans-serif;
   --font-ams: 'AMS Vasudeva', cursive, sans-serif;
@@ -264,9 +261,9 @@ body {
     font-family: inherit;
   }
 
-  /* Headings — Crisp, Elegant Baloo 2 & Noto Sans Devanagari */
+  /* Headings — Crisp newspaper-style Noto Sans Devanagari (Maharashtra Times) */
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-baloo), var(--font-noto-devanagari), sans-serif;
+    font-family: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
     font-weight: 700;
     line-height: 1.34;
     letter-spacing: -0.01em;
@@ -448,7 +445,7 @@ body {
 
   /* =========================================================
      Unified Typography Utilities:
-     - Heading: Baloo 2 & Noto Sans Devanagari
+     - Heading: Noto Sans Devanagari (Maharashtra Times style)
      - Body: Noto Sans Devanagari & Geist
      ========================================================= */
   .font-marathi-heading, 
@@ -458,7 +455,7 @@ body {
   .font-devanagari-serif, 
   .font-marathi-display, 
   .font-baloo {
-    font-family: var(--font-baloo), var(--font-noto-devanagari), sans-serif;
+    font-family: var(--font-noto-devanagari), var(--font-geist-sans), sans-serif;
     letter-spacing: -0.01em;
     line-height: 1.34;
   }
