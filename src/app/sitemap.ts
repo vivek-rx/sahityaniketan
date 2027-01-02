@@ -12,9 +12,12 @@ const STATIC_ROUTES: Array<{
 }> = [
   { path: "/", changeFrequency: "daily", priority: 1.0 },
   { path: "/catalogue", changeFrequency: "daily", priority: 0.9 },
-  { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/history", changeFrequency: "monthly", priority: 0.8 },
   { path: "/trustees", changeFrequency: "yearly", priority: 0.7 },
+  { path: "/committee", changeFrequency: "yearly", priority: 0.7 },
+  { path: "/founding-trustees", changeFrequency: "yearly", priority: 0.6 },
+  { path: "/founders", changeFrequency: "yearly", priority: 0.6 },
+  { path: "/early-teachers", changeFrequency: "yearly", priority: 0.6 },
   { path: "/library", changeFrequency: "monthly", priority: 0.8 },
   { path: "/membership", changeFrequency: "monthly", priority: 0.8 },
   { path: "/events", changeFrequency: "weekly", priority: 0.7 },

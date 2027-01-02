@@ -21,9 +21,12 @@ export async function GET() {
 ## Pages
 
 - [Home](${SITE_URL}/): Overview of the library, collections and latest updates
-- [History 1945–2026](${SITE_URL}/history): The official journey document, decade timeline and rare-book stories
-- [Trustees & Founders](${SITE_URL}/trustees): Boards of trustees past and present
-- [About](${SITE_URL}/about): Institutional profile and governance
+- [Introduction & History 1945–2026](${SITE_URL}/history): Institutional introduction, official journey document, and decade timeline
+- [Current Trustees](${SITE_URL}/trustees): Incumbent board of trustees
+- [Executive Committee](${SITE_URL}/committee): Elected office-bearers and committee members (2023–29)
+- [1962 Founding Trustees](${SITE_URL}/founding-trustees): First registered board of trustees (BHR/3/1962)
+- [1945 Founding Pioneers](${SITE_URL}/founders): Visionary youth who founded the library on 1 August 1945
+- [Early Devoted Teachers](${SITE_URL}/early-teachers): Honorary educators who served during 1945–1955
 - [Library Catalogue](${SITE_URL}/catalogue): Search the book collection (Marathi, Hindi, English, Sanskrit)
 - [Events & Programmes](${SITE_URL}/events): Lectures, literary gatherings, exhibitions and competitive-exam guidance
 - [Stories & Writings](${SITE_URL}/stories): "Sahitya Sanchit" — published articles on the library's heritage

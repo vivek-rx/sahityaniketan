@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "पहिले विश्वस्त मंडळ व संस्थापक",
+  title: "विद्यमान विश्वस्त मंडळ",
   description:
-    "साहित्य निकेतन सार्वजनिक ग्रंथालयाच्या स्थापनेत पुढाकार घेतलेले स्वातंत्र्यसैनिक, विश्वस्त, संस्थापक अध्यक्ष आणि ग्रंथालय चळवळीतील कार्यकर्ते.",
+    "साहित्य निकेतन सार्वजनिक ग्रंथालय, अंबाजोगाईचे विद्यमान विश्वस्त मंडळ आणि संस्थात्मक प्रशासन (नोंदणी क्र. BHR/3/1962).",
   path: "/trustees",
   image: "/images/real/library_signboard.png",
   imageAlt: "साहित्य निकेतन ग्रंथालयाची ऐतिहासिक इमारत",
