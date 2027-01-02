@@ -23,6 +23,7 @@ import type { BookVolume } from "@/lib/book-api";
 import type { BookReviewEntry } from "@/types/database";
 import type { Language } from "@/lib/translations";
 import { createBookReview } from "@/lib/actions/books";
+import { hapticTap } from "@/lib/haptics";
 import {
   InteractiveStars,
   StarGlyph,
@@ -800,7 +801,10 @@ function BookDetails({
     <div className="mt-5">
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          hapticTap();
+          setOpen((value) => !value);
+        }}
         aria-expanded={open}
         aria-controls={panelId}
         className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm text-[14px] font-semibold text-[#1E1915] hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800020] dark:text-[#E3D5C9] dark:focus-visible:outline-[#E5B869]"

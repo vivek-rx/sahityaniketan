@@ -729,9 +729,14 @@ export function buildAuthorCollections(
 
 /** First grapheme of a name, used for monogram avatars. */
 export function authorInitial(name: string): string {
-  const trimmed = canonAuthorKey(name);
+  const cleaned = name
+    .replace(/(श्री\.?|सौ\.?|डॉ\.?|प्रा\.?|प्रो\.?|ॲड\.?|संत|आद्यकवि|महाकवी|Shri|Smt|Mrs|Dr|Prof|Adv|Saint)\s*/gi, "")
+    .trim();
+  const trimmed = canonAuthorKey(cleaned || name);
   if (!trimmed) return "ल";
-  const firstWord = trimmed.split(" ")[0] ?? trimmed;
-  const chars = Array.from(firstWord);
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  // Skip single-letter initials like "M." / "A." / "एम." / "ए."
+  const meaningful = words.find((w) => Array.from(w.replace(/\./g, "")).length > 2) || words[0];
+  const chars = Array.from(meaningful);
   return chars[0] ?? "ल";
 }

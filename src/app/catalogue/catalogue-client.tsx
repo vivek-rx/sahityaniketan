@@ -856,25 +856,16 @@ function CatalogueLayout({ isAuthorsView }: { isAuthorsView: boolean }) {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="font-marathi-body bg-[#FAF8F5] dark:bg-[#120B0D] text-stone-900 dark:text-[#FAF2E8] min-h-screen transition-colors">
-        {isAuthorsView ? (
-          <PageHeader
-            title={
-              language === "mr"
-                ? "लेखक व साहित्यिक"
-                : language === "hi"
-                  ? "लेखक एवं साहित्यकार"
-                  : "Authors & Literary Voices"
-            }
-            subtitle={
-              language === "mr"
-                ? "साहित्य निकेतनच्या संग्रहातील लेखकांची छायाचित्रे, परिचय आणि त्यांची सर्व पुस्तके एकाच ठिकाणी. लेखक निवडा आणि त्यांची कृती पहा."
-                : language === "hi"
-                  ? "साहित्य निकेतन संग्रह के लेखकों के चित्र, परिचय और उनकी सभी पुस्तकें एक ही स्थान पर। लेखक चुनें और उनकी कृतियाँ देखें।"
-                  : "Portraits, biographies and complete works of the writers in the Sahitya Niketan collection — choose an author to open their artist-style page."
-            }
-          />
-        ) : (
+      <main
+        id="main-content"
+        className={cn(
+          "font-marathi-body min-h-screen transition-colors text-[#1E1915] dark:text-[#FAF2E8]",
+          isAuthorsView
+            ? "bg-[#FAF6EE] dark:bg-[#120B0D]"
+            : "bg-[#FAF8F5] dark:bg-[#120B0D]"
+        )}
+      >
+        {!isAuthorsView && (
           <PageHeader
             title={
               language === "mr"
@@ -893,7 +884,7 @@ function CatalogueLayout({ isAuthorsView }: { isAuthorsView: boolean }) {
           />
         )}
 
-        <section className="section py-10">
+        <section className={cn("section", isAuthorsView ? "max-w-6xl py-12 sm:py-16" : "py-10")}>
           {isAuthorsView ? (
             <Suspense
               fallback={

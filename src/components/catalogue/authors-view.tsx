@@ -187,55 +187,52 @@ function BookCover({
 
 function AuthorAvatar({
   photo,
-  accent,
   initialName,
   alt,
   priority = false,
   sizes,
   className,
+  archivalTone = false,
 }: {
   photo?: string;
-  accent: [string, string];
+  accent?: [string, string];
   initialName: string;
   alt: string;
   priority?: boolean;
   sizes: string;
   className?: string;
+  archivalTone?: boolean;
 }) {
   return (
     <div
       className={cn(
-        "relative h-full w-full rounded-full p-[3px] transition-transform duration-500 group-hover:scale-[1.03]",
+        "relative h-full w-full overflow-hidden rounded-xl border border-[#DFD2BC] bg-[#EFE8DC] dark:border-[#3A282E] dark:bg-[#23181C]",
         className
       )}
-      style={{
-        backgroundImage: `linear-gradient(140deg, ${accent[1]} 0%, ${accent[0]} 100%)`,
-      }}
     >
-      <div className="relative h-full w-full overflow-hidden rounded-full bg-[#E9DFD2] dark:bg-[#25181C]">
-        {photo ? (
-          <Image
-            src={photo}
-            alt={alt}
-            fill
-            sizes={sizes}
-            priority={priority}
-            className="object-cover"
-          />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="flex h-full w-full items-center justify-center [container-type:inline-size]"
-            style={{
-              backgroundImage: `linear-gradient(140deg, ${accent[0]} 0%, ${accent[1]} 100%)`,
-            }}
-          >
-            <span className="select-none font-marathi-heading text-[46cqw] font-black leading-[1.2] text-white/90">
-              {authorInitial(initialName)}
-            </span>
-          </div>
-        )}
-      </div>
+      {photo ? (
+        <Image
+          src={photo}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={cn(
+            "object-cover object-top transition-[filter,transform] duration-500 ease-out group-hover:scale-[1.035]",
+            archivalTone &&
+              "grayscale-[0.58] sepia-[0.15] contrast-[1.04] brightness-[0.98] mix-blend-multiply group-hover:grayscale-0 group-hover:sepia-0 dark:mix-blend-normal dark:grayscale-[0.25] dark:brightness-95"
+          )}
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#F3ECE1] via-[#EAE0D0] to-[#E1D4BE] [container-type:inline-size] dark:from-[#2C1A20] dark:via-[#221419] dark:to-[#190F12]"
+        >
+          <span className="select-none font-marathi-heading text-[38cqw] font-bold leading-none text-[#6E1220] dark:text-[#E5B869]">
+            {authorInitial(initialName)}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -297,10 +294,7 @@ function AuthorCard({
   onOpenAuthorClick: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
   const displayName = author.name[language];
-  const altName = language === "en" ? author.name.mr : author.name.en;
-  const showAlt =
-    Boolean(altName) &&
-    canonAuthorKey(altName) !== canonAuthorKey(displayName);
+  const genreLabel = author.groups[0] ? groupLabel(author.groups[0], language) : "";
 
   return (
     <Link
@@ -308,59 +302,118 @@ function AuthorCard({
       scroll={false}
       onClick={onOpenAuthorClick}
       aria-label={`${displayName} — ${formatBookCount(author.books.length, language)}`}
-      className="group flex h-full flex-col items-center rounded-3xl p-2 text-center outline-none transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-2 dark:focus-visible:ring-[#E5B869] dark:focus-visible:ring-offset-[#120B0D]"
+      className="group flex h-full flex-col rounded-xl text-left outline-none transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-4 dark:focus-visible:ring-[#E5B869] dark:focus-visible:ring-offset-[#120B0D]"
     >
-      <div className="relative aspect-square w-full max-w-[170px]">
+      <div className="relative aspect-[4/5] w-full">
         <AuthorAvatar
           photo={author.photo}
-          accent={author.accent}
           initialName={displayName}
-          alt=""
-          sizes="(min-width: 1280px) 170px, (min-width: 1024px) 160px, (min-width: 768px) 22vw, (min-width: 640px) 30vw, 44vw"
-          className="shadow-lg ring-2 ring-white dark:ring-[#1E1418]"
+          alt={displayName}
+          archivalTone
+          sizes="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 45vw"
         />
-        <span
-          aria-hidden="true"
-          className="absolute inset-[3px] flex items-center justify-center rounded-full bg-black/0 opacity-0 transition-[background-color,opacity] duration-200 group-hover:bg-black/40 group-hover:opacity-100 group-focus-visible:bg-black/40 group-focus-visible:opacity-100"
-        >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#800020] shadow-lg">
-            <BookOpen className="h-3 w-3" aria-hidden="true" />
-            {tr(language, "पुस्तके पहा", "पुस्तकें देखें", "View books")}
-          </span>
-        </span>
         {isFollowed && (
           <span
             title={tr(language, "फॉलो करत आहे", "फ़ॉलो कर रहे हैं", "Following")}
-            className="absolute bottom-1 right-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#800020] text-white ring-2 ring-white dark:bg-[#E5B869] dark:text-[#18080A] dark:ring-[#120B0D]"
+            className="absolute bottom-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#800020] text-white shadow-md ring-2 ring-[#FAF6EE] dark:bg-[#E5B869] dark:text-[#18080A] dark:ring-[#120B0D]"
           >
             <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
         )}
       </div>
 
-      <div className="mt-3 flex w-full flex-col items-center">
+      <div className="mt-3.5 flex w-full flex-col">
         <h3
           lang={language}
-          className="line-clamp-2 text-balance font-marathi-heading text-sm font-extrabold leading-snug text-stone-900 transition-colors group-hover:text-[#800020] dark:text-[#FAF2E8] dark:group-hover:text-[#E5B869] sm:text-base"
+          className="line-clamp-2 font-marathi-heading text-[16px] font-bold leading-[1.3] text-[#1E1915] transition-colors group-hover:text-[#800020] dark:text-[#FAF2E8] dark:group-hover:text-[#E5B869]"
         >
           {displayName}
         </h3>
-        {showAlt && (
-          <p
-            lang={language === "en" ? "mr" : "en"}
-            className="mt-0.5 line-clamp-1 max-w-full text-[11px] font-medium text-stone-500 dark:text-stone-400"
-          >
-            {altName}
-          </p>
-        )}
-        <p className="mt-1.5 inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[11px] font-bold text-stone-500 dark:text-stone-400">
+        <p className="mt-1 inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12.5px] font-medium text-[#6B5D51] dark:text-[#B8A699]">
           <span>{formatBookCount(author.books.length, language)}</span>
           {author.avgRating > 0 && (
             <>
-              <span aria-hidden="true" className="text-stone-300 dark:text-stone-600">
-                •
+              <span aria-hidden="true" className="text-[#C8B9A6] dark:text-[#523E44]">
+                ·
               </span>
-              <span className="inline-flex items-center gap-0.5 text-amber-600 dark:text-[#E5B869]">
+              <span className="inline-flex items-center gap-0.5 font-semibold text-[#8C6508] dark:text-[#E5B869]">
+                <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                {formatRating(author.avgRating, language)}
+              </span>
+            </>
+          )}
+        </p>
+        {genreLabel && (
+          <p className="mt-0.5 line-clamp-1 text-[11.5px] text-[#8A7868] dark:text-[#9E8B7E]">
+            {genreLabel}
+          </p>
+        )}
+      </div>
+    </Link>
+  );
+}
+
+/** Refined index row for authors whose archival portrait is not yet available (zero giant empty beige boxes). */
+function AuthorIndexRow({
+  author,
+  language,
+  isFollowed,
+  onOpenAuthorClick,
+}: {
+  author: AuthorCollection;
+  language: Language;
+  isFollowed: boolean;
+  onOpenAuthorClick: (event: MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const displayName = author.name[language];
+  const primaryGenre = author.groups[0] ? groupLabel(author.groups[0], language) : "";
+
+  return (
+    <Link
+      href={authorHref(author.slug)}
+      scroll={false}
+      onClick={onOpenAuthorClick}
+      aria-label={`${displayName} — ${formatBookCount(author.books.length, language)}`}
+      className="group flex items-center gap-4 border-b border-[#E5DAC6] px-2 py-4 transition-colors hover:bg-[#F3ECE0]/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#800020] dark:border-[#2C1E23] dark:hover:bg-[#1E1418] dark:focus-visible:ring-[#E5B869]"
+    >
+      <span
+        aria-hidden="true"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D9CCB5] bg-[#FFFCF6] font-marathi-heading text-lg font-bold text-[#800020] transition-colors group-hover:border-[#800020] group-hover:bg-[#800020] group-hover:text-white dark:border-[#3A282E] dark:bg-[#1C1216] dark:text-[#E5B869] dark:group-hover:border-[#E5B869] dark:group-hover:bg-[#E5B869] dark:group-hover:text-[#18080A]"
+      >
+        {authorInitial(displayName)}
+      </span>
+
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-2">
+          <h3
+            lang={language}
+            className="truncate font-marathi-heading text-[17px] font-bold leading-snug text-[#1E1915] transition-colors group-hover:text-[#800020] dark:text-[#FAF2E8] dark:group-hover:text-[#E5B869]"
+          >
+            {displayName}
+          </h3>
+          {isFollowed && (
+            <UserCheck
+              className="h-3.5 w-3.5 shrink-0 text-[#800020] dark:text-[#E5B869]"
+              aria-hidden="true"
+            />
+          )}
+        </div>
+        <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12.5px] font-medium text-[#6B5D51] dark:text-[#B8A699]">
+          <span>{formatBookCount(author.books.length, language)}</span>
+          {primaryGenre && (
+            <>
+              <span aria-hidden="true" className="text-[#C8B9A6] dark:text-[#523E44]">
+                ·
+              </span>
+              <span className="truncate">{primaryGenre}</span>
+            </>
+          )}
+          {author.avgRating > 0 && (
+            <>
+              <span aria-hidden="true" className="text-[#C8B9A6] dark:text-[#523E44]">
+                ·
+              </span>
+              <span className="inline-flex items-center gap-0.5 font-semibold text-[#8C6508] dark:text-[#E5B869]">
                 <Star className="h-3 w-3 fill-current" aria-hidden="true" />
                 {formatRating(author.avgRating, language)}
               </span>
@@ -368,6 +421,11 @@ function AuthorCard({
           )}
         </p>
       </div>
+
+      <ArrowRight
+        className="h-4 w-4 shrink-0 text-[#A89682] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#800020] dark:text-[#6E5C62] dark:group-hover:text-[#E5B869]"
+        aria-hidden="true"
+      />
     </Link>
   );
 }
@@ -405,12 +463,16 @@ function AuthorIndex({
   );
   const hasActiveFilter = Boolean(query.trim()) || followingOnly;
 
+  const withPhotos = useMemo(() => filtered.filter((a) => Boolean(a.photo)), [filtered]);
+  const withoutPhotos = useMemo(() => filtered.filter((a) => !a.photo), [filtered]);
+  const headingFont = language === "en" ? "font-serif" : "font-marathi-heading";
+
   return (
     <div>
       {hasUnknownAuthor && (
         <div
           role="status"
-          className="mb-4 flex flex-wrap items-center gap-2.5 rounded-2xl border border-amber-300/70 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100"
+          className="mb-6 flex flex-wrap items-center gap-2.5 rounded-2xl border border-amber-300/70 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-900 dark:border-amber-500/30 dark:bg-amber-950/30 dark:text-amber-100"
         >
           <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="min-w-0 flex-1">
@@ -431,60 +493,73 @@ function AuthorIndex({
         </div>
       )}
 
-      <div className="relative overflow-hidden rounded-3xl border border-[#E5DDD0] bg-white p-5 shadow-2xs dark:border-[#332228] dark:bg-[#1E1418] sm:p-7">
-        {/* Decorative backdrop */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#800020]/10 blur-3xl dark:bg-[#E5B869]/10" />
-          <div className="absolute -bottom-28 left-1/4 h-56 w-56 rounded-full bg-[#C5A059]/10 blur-3xl" />
-        </div>
+      {/* Open, unboxed editorial masthead — matches /news, /gallery, /people */}
+      <header className="border-b border-[#E2D6C1] pb-8 dark:border-[#2C1E23]">
+        <Link
+          href="/catalogue"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#E2D6C1] bg-[#FFFCF6] px-3.5 py-1.5 text-xs font-semibold text-[#5C4E42] transition-colors hover:border-[#800020] hover:text-[#800020] dark:border-[#332228] dark:bg-[#1A1215] dark:text-[#C4B4A6] dark:hover:border-[#E5B869] dark:hover:text-[#E5B869]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{tr(language, "ग्रंथसूची", "ग्रन्थ सूची", "Catalogue")}</span>
+        </Link>
 
-        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#800020]/20 bg-[#800020]/10 px-3 py-1 text-[11px] font-bold text-[#800020] dark:border-[#E5B869]/25 dark:bg-[#E5B869]/10 dark:text-[#E5B869]">
-              <PenLine className="h-3.5 w-3.5" aria-hidden="true" />
-              {tr(language, "साहित्यिक वाणी", "साहित्यिक स्वर", "Literary voices")}
-            </span>
-            <h2 className="mt-3 text-balance font-marathi-heading text-2xl font-black leading-tight text-stone-900 dark:text-[#FAF2E8] sm:text-3xl lg:text-4xl">
-              {tr(language, "लेखक शोधा", "लेखक खोजें", "Browse authors")}
-            </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+            <p
+              className={cn(
+                "text-xs font-bold text-[#800020] dark:text-[#E5B869] sm:text-sm",
+                language === "en" ? "uppercase tracking-[0.08em]" : "tracking-normal"
+              )}
+            >
+              {tr(language, "साहित्यिक व ग्रंथकार", "साहित्यकार एवं रचनाकार", "Authors & Literary Voices")}
+            </p>
+            <h1
+              className={cn(
+                headingFont,
+                "mt-2 text-3xl font-bold leading-[1.2] text-[#1E1915] dark:text-[#FAF2E8] sm:text-5xl"
+              )}
+              style={{ textWrap: "balance" }}
+            >
+              {tr(language, "लेखक व साहित्यिक", "लेखक एवं साहित्यकार", "Writers in Our Stacks")}
+            </h1>
+            <p className="mt-3 max-w-xl text-[15px] leading-[1.72] text-[#5C4E42] dark:text-[#C4B4A6] sm:text-base">
               {tr(
                 language,
-                "आवडत्या साहित्यिकाचे छायाचित्र निवडा — त्यांची सर्व पुस्तके, परिचय आणि लोकप्रिय कृती एकाच पानावर पहा.",
-                "अपने पसंदीदा साहित्यकार का चित्र चुनें — उनकी सभी पुस्तकें, परिचय और लोकप्रिय कृतियाँ एक ही पृष्ठ पर देखें।",
-                "Pick a writer's portrait to open their page with popular books, complete works and biography."
+                "कोणत्याही साहित्यिकाची निवड करा — त्यांचा परिचय, लोकप्रिय कृती आणि ग्रंथालयातील सर्व उपलब्ध पुस्तके एकाच पानावर पहा.",
+                "किसी भी साहित्यकार को चुनें — उनका परिचय, लोकप्रिय कृतियाँ और पुस्तकालय की सभी उपलब्ध पुस्तकें एक ही पृष्ठ पर देखें।",
+                "Select any writer to read their biography, popular titles, and complete works held in Sahitya Niketan."
               )}
             </p>
           </div>
 
-          <dl className="grid shrink-0 grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-[#E5DDD0] bg-[#FAF8F5] px-4 py-3 dark:border-[#332228] dark:bg-[#180E11]">
-              <dt className="text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                {tr(language, "लेखक", "लेखक", "Authors")}
+          <dl className="flex shrink-0 items-center gap-6 border-l-2 border-[#800020] pl-5 dark:border-[#E5B869]">
+            <div>
+              <dt className="text-[11px] font-bold text-[#7A6858] dark:text-[#B8A699]">
+                {tr(language, "एकूण लेखक", "कुल लेखक", "Authors")}
               </dt>
-              <dd className="mt-0.5 font-marathi-heading text-2xl font-black leading-none text-[#800020] dark:text-[#E5B869]">
+              <dd className={cn(headingFont, "mt-0.5 text-3xl font-bold leading-none tabular-nums text-[#800020] dark:text-[#E5B869]")}>
                 {formatDigits(collections.length, language)}
               </dd>
             </div>
-            <div className="rounded-2xl border border-[#E5DDD0] bg-[#FAF8F5] px-4 py-3 dark:border-[#332228] dark:bg-[#180E11]">
-              <dt className="text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                {tr(language, "पुस्तके", "पुस्तकें", "Books")}
+            <div>
+              <dt className="text-[11px] font-bold text-[#7A6858] dark:text-[#B8A699]">
+                {tr(language, "नोंदणीकृत पुस्तके", "दर्ज पुस्तकें", "Books")}
               </dt>
-              <dd className="mt-0.5 font-marathi-heading text-2xl font-black leading-none text-[#800020] dark:text-[#E5B869]">
+              <dd className={cn(headingFont, "mt-0.5 text-3xl font-bold leading-none tabular-nums text-[#1E1915] dark:text-[#FAF2E8]")}>
                 {formatDigits(totalBooks, language)}
               </dd>
             </div>
           </dl>
         </div>
 
-        {/* Toolbar */}
-        <div className="relative mt-6 flex flex-col gap-3 border-t border-[#E5DDD0] pt-5 dark:border-[#332228] lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative w-full lg:max-w-md">
+        {/* Calm inline filter bar */}
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative w-full sm:max-w-sm">
             <label htmlFor="author-search" className="sr-only">
               {tr(language, "लेखकाचे नाव शोधा", "लेखक का नाम खोजें", "Search authors")}
             </label>
             <Search
-              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400 dark:text-stone-500"
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A7868] dark:text-[#9E8B7E]"
               aria-hidden="true"
             />
             <input
@@ -495,21 +570,21 @@ function AuthorIndex({
               placeholder={tr(language, "लेखकाचे नाव शोधा…", "लेखक का नाम खोजें…", "Search authors…")}
               dir="auto"
               autoComplete="off"
-              className="h-11 w-full rounded-full border border-[#E5DDD0] bg-[#FAF8F5] pl-11 pr-11 text-base text-stone-900 outline-none transition-[border-color,box-shadow,background-color] placeholder:text-stone-400 focus:border-[#800020] focus:bg-white focus:ring-2 focus:ring-[#800020]/20 dark:border-[#332228] dark:bg-[#180E11] dark:text-[#FAF2E8] dark:placeholder:text-stone-500 dark:focus:border-[#E5B869] dark:focus:bg-[#1E1418] dark:focus:ring-[#E5B869]/20 sm:text-sm [&::-webkit-search-cancel-button]:appearance-none"
+              className="h-11 w-full rounded-full border border-[#DFD2BC] bg-[#FFFCF6] pl-11 pr-10 text-sm text-[#1E1915] outline-none transition-[border-color,box-shadow] placeholder:text-[#9A8B7C] focus:border-[#800020] focus:ring-2 focus:ring-[#800020]/15 dark:border-[#332228] dark:bg-[#1A1215] dark:text-[#FAF2E8] dark:placeholder:text-[#7D6C71] dark:focus:border-[#E5B869] dark:focus:ring-[#E5B869]/15 [&::-webkit-search-cancel-button]:appearance-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => onQueryChange("")}
                 aria-label={tr(language, "शोध साफ करा", "खोज साफ़ करें", "Clear search")}
-                className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-stone-500 transition-colors hover:bg-[#F3ECE3] hover:text-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] dark:text-stone-400 dark:hover:bg-[#2A1D22] dark:hover:text-[#FAF2E8] dark:focus-visible:ring-[#E5B869]"
+                className="absolute right-2 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[#7A6858] transition-colors hover:bg-[#EFE8DC] hover:text-[#1E1915] dark:hover:bg-[#2A1D22] dark:hover:text-[#FAF2E8]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               aria-pressed={followingOnly}
@@ -517,25 +592,25 @@ function AuthorIndex({
               className={cn(
                 "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-2 dark:focus-visible:ring-[#E5B869] dark:focus-visible:ring-offset-[#120B0D]",
                 followingOnly
-                  ? "border-[#800020] bg-[#800020] text-white shadow-xs hover:bg-[#66001A] dark:border-[#E5B869] dark:bg-[#E5B869] dark:text-[#18080A] dark:hover:bg-[#D9A94F]"
-                  : "border-[#E5DDD0] bg-white text-stone-700 hover:border-[#800020] hover:text-[#800020] dark:border-[#332228] dark:bg-[#1E1418] dark:text-stone-200 dark:hover:border-[#E5B869] dark:hover:text-[#E5B869]"
+                  ? "border-[#800020] bg-[#800020] text-white hover:bg-[#66001A] dark:border-[#E5B869] dark:bg-[#E5B869] dark:text-[#18080A] dark:hover:bg-[#D9A94F]"
+                  : "border-[#DFD2BC] bg-[#FFFCF6] text-[#4A3E34] hover:border-[#800020] hover:text-[#800020] dark:border-[#332228] dark:bg-[#1A1215] dark:text-[#D5C2B4] dark:hover:border-[#E5B869] dark:hover:text-[#E5B869]"
               )}
             >
               <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{tr(language, "फॉलो करत आहे", "फ़ॉलो कर रहे हैं", "Following")}</span>
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none",
+                  "rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none tabular-nums",
                   followingOnly
                     ? "bg-white/20"
-                    : "bg-[#F3ECE3] text-stone-600 dark:bg-[#2A1D22] dark:text-stone-300"
+                    : "bg-[#EFE8DC] text-[#5C4E42] dark:bg-[#2A1D22] dark:text-[#C4B4A6]"
                 )}
               >
                 {formatDigits(followedCount, language)}
               </span>
             </button>
 
-            <p role="status" className="text-xs font-semibold text-stone-500 dark:text-stone-400">
+            <p role="status" className="text-xs font-semibold text-[#7A6858] dark:text-[#B8A699]">
               {hasActiveFilter
                 ? tr(
                     language,
@@ -552,18 +627,18 @@ function AuthorIndex({
             </p>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Author grid */}
+      {/* Empty state */}
       {filtered.length === 0 ? (
-        <div className="mt-8 rounded-3xl border border-dashed border-[#E5DDD0] bg-white/70 px-6 py-14 text-center dark:border-[#332228] dark:bg-[#1E1418]/70">
-          <Search className="mx-auto h-8 w-8 text-stone-300 dark:text-stone-600" aria-hidden="true" />
-          <h3 className="mt-3 text-balance font-marathi-heading text-lg font-bold text-stone-800 dark:text-[#FAF2E8]">
+        <div className="mt-10 rounded-2xl border border-dashed border-[#DFD2BC] bg-[#FFFCF6]/70 px-6 py-16 text-center dark:border-[#332228] dark:bg-[#1A1215]/70">
+          <Search className="mx-auto h-8 w-8 text-[#B8A699] dark:text-[#5E4D52]" aria-hidden="true" />
+          <h2 className="mt-3 text-balance font-marathi-heading text-xl font-bold text-[#1E1915] dark:text-[#FAF2E8]">
             {followingOnly && followedCount === 0
               ? tr(language, "अजून कोणताही लेखक फॉलो केलेला नाही", "अभी तक कोई लेखक फ़ॉलो नहीं किया", "No followed authors yet")
               : tr(language, "एकही लेखक सापडला नाही", "कोई लेखक नहीं मिला", "No authors found")}
-          </h3>
-          <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+          </h2>
+          <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-[#6B5D51] dark:text-[#B8A699]">
             {followingOnly && followedCount === 0
               ? tr(
                   language,
@@ -584,27 +659,97 @@ function AuthorIndex({
               onQueryChange("");
               onFollowingOnlyChange(false);
             }}
-            className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#800020] px-5 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#66001A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-2 dark:bg-[#E5B869] dark:text-[#18080A] dark:hover:bg-[#D9A94F] dark:focus-visible:ring-[#E5B869] dark:focus-visible:ring-offset-[#120B0D]"
+            className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full bg-[#800020] px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#66001A] dark:bg-[#E5B869] dark:text-[#18080A] dark:hover:bg-[#D9A94F]"
           >
             {tr(language, "सर्व लेखक दाखवा", "सभी लेखक दिखाएँ", "Show all authors")}
           </button>
         </div>
       ) : (
-        <ul
-          role="list"
-          className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
-        >
-          {filtered.map((author) => (
-            <li key={author.slug}>
-              <AuthorCard
-                author={author}
-                language={language}
-                isFollowed={followed.includes(author.slug)}
-                onOpenAuthorClick={onOpenAuthorClick}
-              />
-            </li>
-          ))}
-        </ul>
+        <div className="space-y-14 pt-10">
+          {/* Section 1: Museum Portrait Gallery (all photographed authors in balanced rows of 5) */}
+          {withPhotos.length > 0 && (
+            <section aria-labelledby="authors-portraits-heading">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D8C9B0] pb-2.5 dark:border-[#3A282E]">
+                <h2
+                  id="authors-portraits-heading"
+                  className={cn(
+                    "flex items-center gap-2.5 font-marathi-body text-[17px] font-bold text-[#800020] dark:text-[#E5B869] sm:text-lg",
+                    language === "en" ? "uppercase tracking-[0.06em]" : "tracking-normal"
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-4 w-1 rounded-full bg-[#800020] dark:bg-[#E5B869]"
+                  />
+                  <span>
+                    {tr(language, "छायाचित्रांसह साहित्यिक", "चित्र सहित साहित्यकार", "Featured Portraits")}
+                  </span>
+                </h2>
+                <span className="text-xs font-semibold text-[#7A6858] dark:text-[#B8A699]">
+                  {formatDigits(withPhotos.length, language)}
+                </span>
+              </div>
+
+              <ul
+                role="list"
+                className="mt-7 grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-x-7"
+              >
+                {withPhotos.map((author) => (
+                  <li key={author.slug}>
+                    <AuthorCard
+                      author={author}
+                      language={language}
+                      isFollowed={followed.includes(author.slug)}
+                      onOpenAuthorClick={onOpenAuthorClick}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {/* Section 2: Dignified Library Author Index Ledger (no giant empty monogram rectangles) */}
+          {withoutPhotos.length > 0 && (
+            <section aria-labelledby="authors-directory-heading">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D8C9B0] pb-2.5 dark:border-[#3A282E]">
+                <h2
+                  id="authors-directory-heading"
+                  className={cn(
+                    "flex items-center gap-2.5 font-marathi-body text-[17px] font-bold text-[#800020] dark:text-[#E5B869] sm:text-lg",
+                    language === "en" ? "uppercase tracking-[0.06em]" : "tracking-normal"
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-4 w-1 rounded-full bg-[#800020] dark:bg-[#E5B869]"
+                  />
+                  <span>
+                    {tr(language, "इतर ग्रंथकार व संदर्भ लेखक", "अन्य लेखक एवं संदर्भ रचनाकार", "Complete Author Index")}
+                  </span>
+                </h2>
+                <span className="text-xs font-semibold text-[#7A6858] dark:text-[#B8A699]">
+                  {formatDigits(withoutPhotos.length, language)}
+                </span>
+              </div>
+
+              <ul
+                role="list"
+                className="mt-2 grid grid-cols-1 gap-x-10 md:grid-cols-2"
+              >
+                {withoutPhotos.map((author) => (
+                  <li key={author.slug}>
+                    <AuthorIndexRow
+                      author={author}
+                      language={language}
+                      isFollowed={followed.includes(author.slug)}
+                      onOpenAuthorClick={onOpenAuthorClick}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       )}
     </div>
   );
@@ -673,9 +818,7 @@ function AuthorDetail({
   }, []);
 
   const displayName = author.name[language];
-  const altName = language === "en" ? author.name.mr : author.name.en;
-  const showAltName =
-    Boolean(altName) && canonAuthorKey(altName) !== canonAuthorKey(displayName);
+  const headingFont = language === "en" ? "font-serif" : "font-marathi-heading";
 
   const languagesLabel = author.languages
     .map((code) => languageName(code, language))
@@ -691,11 +834,14 @@ function AuthorDetail({
 
   const activeGroup = author.groups.find((group) => group.category === activeCategory);
   const shownBooks = activeGroup ? activeGroup.books : author.books;
+  const showPopularList = author.books.length > 4;
 
+  // Show only photographed authors in the visual "More Authors" gallery
+  // so there are zero giant empty monogram boxes or half-clipped edges.
   const related = useMemo(() => {
     const currentCategories = new Set(author.groups.map((group) => group.category));
     return allAuthors
-      .filter((other) => other.slug !== author.slug)
+      .filter((other) => other.slug !== author.slug && Boolean(other.photo))
       .map((other) => ({
         author: other,
         shared: other.groups.filter((group) => currentCategories.has(group.category)).length,
@@ -706,7 +852,7 @@ function AuthorDetail({
           a.author.rank - b.author.rank ||
           b.author.books.length - a.author.books.length
       )
-      .slice(0, 8)
+      .slice(0, 6)
       .map((entry) => entry.author);
   }, [allAuthors, author]);
 
@@ -761,551 +907,381 @@ function AuthorDetail({
       "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-2 dark:focus-visible:ring-[#E5B869] dark:focus-visible:ring-offset-[#120B0D]",
       active
         ? "border-[#800020] bg-[#800020] text-white dark:border-[#E5B869] dark:bg-[#E5B869] dark:text-[#18080A]"
-        : "border-[#E5DDD0] bg-white text-stone-700 hover:border-[#800020] hover:text-[#800020] dark:border-[#332228] dark:bg-[#1E1418] dark:text-stone-200 dark:hover:border-[#E5B869] dark:hover:text-[#E5B869]"
+        : "border-[#DFD2BC] bg-[#FFFCF6] text-[#4A3E34] hover:border-[#800020] hover:text-[#800020] dark:border-[#332228] dark:bg-[#1A1215] dark:text-[#D5C2B4] dark:hover:border-[#E5B869] dark:hover:text-[#E5B869]"
     );
 
+  const sectionHeadingClass = cn(
+    "flex items-center gap-2.5 font-marathi-body text-[17px] font-bold text-[#800020] dark:text-[#E5B869] sm:text-lg",
+    language === "en" ? "uppercase tracking-[0.06em]" : "tracking-normal"
+  );
+
   return (
-    <article>
-      {/* ── Artist-style hero ─────────────────────────────────────── */}
+    <article className="pb-6">
+      {/* Top action bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link
+          href={AUTHOR_INDEX_HREF}
+          scroll={false}
+          onClick={onBackClick}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#DFD2BC] bg-[#FFFCF6] px-4 py-1.5 text-xs font-semibold text-[#5C4E42] transition-colors hover:border-[#800020] hover:text-[#800020] dark:border-[#332228] dark:bg-[#1A1215] dark:text-[#C4B4A6] dark:hover:border-[#E5B869] dark:hover:text-[#E5B869]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{tr(language, "सर्व लेखक", "सभी लेखक", "All authors")}</span>
+        </Link>
+
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onToggleFollow}
+            aria-pressed={isFollowed}
+            className={cn(
+              "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] dark:focus-visible:ring-[#E5B869]",
+              isFollowed
+                ? "border-[#800020] bg-[#800020] text-white hover:bg-[#66001A] dark:border-[#E5B869] dark:bg-[#E5B869] dark:text-[#18080A]"
+                : "border-[#800020] bg-[#FFFCF6] text-[#800020] hover:bg-[#800020] hover:text-white dark:border-[#E5B869] dark:bg-[#1A1215] dark:text-[#E5B869] dark:hover:bg-[#E5B869] dark:hover:text-[#18080A]"
+            )}
+          >
+            {isFollowed ? (
+              <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span>
+              {isFollowed
+                ? tr(language, "फॉलो करत आहे", "फ़ॉलो कर रहे हैं", "Following")
+                : tr(language, "फॉलो करा", "फ़ॉलो करें", "Follow")}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleShare}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-[#DFD2BC] bg-[#FFFCF6] px-4 py-1.5 text-xs font-semibold text-[#5C4E42] transition-colors hover:border-[#800020] hover:text-[#800020] dark:border-[#332228] dark:bg-[#1A1215] dark:text-[#C4B4A6] dark:hover:border-[#E5B869] dark:hover:text-[#E5B869]"
+          >
+            {shareCopied ? (
+              <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            ) : (
+              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span>
+              {shareCopied
+                ? tr(language, "कॉपी झाले", "कॉपी हो गया", "Copied")
+                : tr(language, "शेअर करा", "शेअर करें", "Share")}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* ── Clean Open Editorial Monograph Hero (compact side-by-side on mobile; untouched asymmetric 12-col on desktop) ── */}
       <section
         id="author-hero"
         aria-labelledby="author-name"
-        className="relative scroll-mt-24 overflow-hidden rounded-[1.75rem] border border-white/10 shadow-[0_24px_60px_-28px_rgba(26,10,14,0.6)] sm:rounded-[2rem]"
-        style={{
-          backgroundColor: author.accent[0],
-          backgroundImage: `linear-gradient(135deg, ${author.accent[0]} 0%, ${author.accent[1]} 100%)`,
-        }}
+        className="mt-6 grid grid-cols-[104px_minmax(0,1fr)] items-start gap-x-4 gap-y-5 sm:mt-8 sm:grid-cols-[136px_minmax(0,1fr)] sm:gap-x-6 md:mt-10 md:grid-cols-12 md:gap-x-12 md:gap-y-0"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl sm:h-96 sm:w-96" />
-          <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-black/25 blur-3xl" />
-          <div
-            className="absolute inset-0 opacity-[0.08]"
-            style={{
-              backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
-              backgroundSize: "22px 22px",
-            }}
-          />
-          <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+        {/* Left: Compact portrait on mobile; full 4:5 monograph matte on desktop */}
+        <div className="col-start-1 row-start-1 md:col-span-4 md:row-span-2">
+          <div className="group relative aspect-[4/5] w-full">
+            <AuthorAvatar
+              photo={author.photo}
+              initialName={displayName}
+              alt={displayName}
+              priority
+              archivalTone={Boolean(author.photo)}
+              sizes="(max-width: 639px) 104px, (max-width: 767px) 136px, 340px"
+              className="rounded-xl shadow-[0_14px_34px_-22px_rgba(45,18,12,0.35)] md:rounded-2xl md:shadow-[0_18px_42px_-26px_rgba(45,18,12,0.35)]"
+            />
+          </div>
+          {author.photo && author.photoCredit && (
+            <p className="mt-2.5 hidden text-[11px] text-[#8A7868] dark:text-[#9E8B7E] md:block">
+              {tr(language, "सौजन्य:", "सौजन्य:", "Credit:")} {author.photoCredit}
+            </p>
+          )}
         </div>
 
-        <div className="relative px-4 pb-7 pt-4 sm:px-7 sm:pb-9 sm:pt-5 lg:px-9 lg:pb-11">
-          {/* Top bar */}
-          <div className="flex items-center justify-between gap-3">
-            <Link
-              href={AUTHOR_INDEX_HREF}
-              scroll={false}
-              onClick={onBackClick}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 bg-black/20 px-3.5 py-2 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-black/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{tr(language, "सर्व लेखक", "सभी लेखक", "All authors")}</span>
-            </Link>
-
-            <button
-              type="button"
-              onClick={handleShare}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 bg-black/20 px-3.5 py-2 text-xs font-bold text-white backdrop-blur-md transition-colors hover:bg-black/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-            >
-              {shareCopied ? (
-                <Check className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
-              ) : (
-                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              <span>
-                {shareCopied
-                  ? tr(language, "लिंक कॉपी झाली!", "लिंक कॉपी हो गया!", "Link copied!")
-                  : tr(language, "शेअर करा", "शेअर करें", "Share")}
-              </span>
-            </button>
-          </div>
-
-          {/* Portrait + identity */}
-          <div className="mt-7 flex flex-col items-center gap-6 text-center md:mt-8 md:flex-row md:items-end md:gap-8 md:text-left lg:gap-10">
-            <div className="relative h-36 w-36 shrink-0 sm:h-44 sm:w-44 md:h-52 md:w-52 lg:h-60 lg:w-60 xl:h-64 xl:w-64">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 rounded-full bg-white/10 blur-xl"
-              />
-              <AuthorAvatar
-                photo={author.photo}
-                accent={author.accent}
-                initialName={displayName}
-                alt={tr(
-                  language,
-                  `${displayName} यांचे छायाचित्र`,
-                  `${displayName} का चित्र`,
-                  `Portrait of ${displayName}`
-                )}
-                priority
-                sizes="(min-width: 1280px) 256px, (min-width: 1024px) 240px, (min-width: 768px) 208px, (min-width: 640px) 176px, 144px"
-                className="shadow-2xl ring-4 ring-white/25"
-              />
-            </div>
-
-            <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/70">
-                {author.isFallback
-                  ? tr(language, "ग्रंथसूची लेखक", "ग्रंथसूची लेखक", "Catalogue author")
-                  : tr(language, "लेखक प्रोफाइल", "लेखक प्रोफ़ाइल", "Author profile")}
-              </p>
-
-              {/* Stats line — our "monthly listeners" */}
-              <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-bold text-white/90 sm:text-[13px] md:justify-start">
-                <span className="inline-flex items-center gap-1.5">
-                  <Library className="h-3.5 w-3.5 text-white/70" aria-hidden="true" />
-                  {formatBookCount(author.books.length, language)}
-                </span>
-                <span aria-hidden="true" className="text-white/35">
-                  •
-                </span>
-                <span>{formatCategoryCount(author.groups.length, language)}</span>
-                {author.avgRating > 0 && (
-                  <>
-                    <span aria-hidden="true" className="text-white/35">
-                      •
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Star
-                        className="h-3.5 w-3.5 fill-[#F5C76B] text-[#F5C76B]"
-                        aria-hidden="true"
-                      />
-                      {formatRating(author.avgRating, language)}{" "}
-                      {tr(language, "सरासरी रेटिंग", "औसत रेटिंग", "avg. rating")}
-                    </span>
-                  </>
-                )}
-                {author.totalRatings > 0 && (
-                  <>
-                    <span aria-hidden="true" className="text-white/35">
-                      •
-                    </span>
-                    <span>
-                      {formatDigits(author.totalRatings, language)}{" "}
-                      {tr(language, "वाचक रेटिंग", "पाठक रेटिंग", "reader ratings")}
-                    </span>
-                  </>
-                )}
-              </p>
-
-              <h2
-                id="author-name"
-                lang={language}
-                className={cn(
-                  "mt-1.5 text-balance font-marathi-heading font-black text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.35)]",
-                  language === "en"
-                    ? "text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl"
-                    : "text-4xl leading-[1.28] sm:text-5xl lg:text-6xl xl:text-7xl"
-                )}
-                style={language === "en" ? undefined : { letterSpacing: 0 }}
-              >
-                {displayName}
-              </h2>
-
-              {showAltName && (
-                <p
-                  lang={language === "en" ? "mr" : "en"}
-                  className="mt-1.5 text-sm font-semibold text-white/70 sm:text-base"
-                >
-                  {altName}
-                </p>
-              )}
-
-              {/* Meta chips */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-                {author.period && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold text-white/95 backdrop-blur-sm">
-                    <Calendar className="h-3 w-3" aria-hidden="true" />
-                    {author.period[language]}
-                  </span>
-                )}
-                {author.genres && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold text-white/95 backdrop-blur-sm">
-                    <Feather className="h-3 w-3" aria-hidden="true" />
-                    {author.genres[language]}
-                  </span>
-                )}
-                {languagesLabel && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold text-white/95 backdrop-blur-sm">
-                    <Globe className="h-3 w-3" aria-hidden="true" />
-                    {languagesLabel}
-                  </span>
-                )}
-              </div>
-
-              {/* Actions */}
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-                <FollowButton
-                  following={isFollowed}
-                  onClick={onToggleFollow}
-                  language={language}
-                />
-                <a
-                  href="#author-discography"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    document
-                      .getElementById("author-discography")
-                      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/25 bg-black/15 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-md transition-colors hover:bg-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
-                >
-                  <BookOpen className="h-4 w-4" aria-hidden="true" />
-                  <span>{tr(language, "पुस्तके पहा", "पुस्तकें देखें", "Browse books")}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Popular books + discography + biography ──────────────── */}
-      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10">
-        <div className="space-y-10 lg:col-span-8">
-          {/* Popular books */}
-          <section aria-labelledby="author-popular-heading">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <h2
-                  id="author-popular-heading"
-                  className="flex items-center gap-2 font-marathi-heading text-xl font-black text-stone-900 dark:text-[#FAF2E8] sm:text-2xl"
-                >
-                  <TrendingUp
-                    className="h-5 w-5 text-[#800020] dark:text-[#E5B869]"
-                    aria-hidden="true"
-                  />
-                  {tr(language, "लोकप्रिय पुस्तके", "लोकप्रिय पुस्तकें", "Popular books")}
-                </h2>
-                <p className="mt-1 text-xs text-stone-500 dark:text-stone-400 sm:text-[13px]">
-                  {tr(
-                    language,
-                    "वाचकांमध्ये सर्वाधिक आवडलेल्या कृती",
-                    "पाठकों को सबसे पसंदीदा कृतियाँ",
-                    "The most loved works by this author"
-                  )}
-                </p>
-              </div>
-              <span className="shrink-0 rounded-full border border-[#E5DDD0] bg-white px-2.5 py-1 text-[10px] font-bold text-[#800020] dark:border-[#332228] dark:bg-[#1E1418] dark:text-[#E5B869]">
-                {tr(language, "शीर्ष", "शीर्ष", "Top")}{" "}
-                {formatDigits(author.popular.length, language)}
-              </span>
-            </div>
-
-            <div className="mt-4 rounded-3xl border border-[#E5DDD0] bg-white p-1.5 shadow-2xs dark:border-[#332228] dark:bg-[#1E1418] sm:p-2">
-              <ol className="space-y-0.5">
-                {author.popular.map((book, index) => {
-                  const year = bookYear(book, language);
-                  return (
-                    <li key={book.id}>
-                      <Link
-                        href={`/catalogue/${book.id}`}
-                        className="group flex items-center gap-3 rounded-2xl px-2.5 py-2.5 transition-colors hover:bg-[#FAF8F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] dark:hover:bg-[#25181C] dark:focus-visible:ring-[#E5B869] sm:gap-4 sm:px-3.5"
-                      >
-                        <span className="w-5 shrink-0 text-center font-mono text-sm font-bold text-stone-400 dark:text-stone-500">
-                          {formatDigits(index + 1, language)}
-                        </span>
-                        <span className="relative block h-[66px] w-11 shrink-0 overflow-hidden rounded-lg bg-[#F3ECE3] shadow-md ring-1 ring-black/10 dark:bg-[#25181C] sm:h-[78px] sm:w-[52px]">
-                          <BookCover
-                            book={book}
-                            language={language}
-                            sizes="56px"
-                          />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span
-                            lang={bookTitleLang(book, language)}
-                            className="block truncate font-marathi-heading text-sm font-bold text-stone-900 transition-colors group-hover:text-[#800020] dark:text-[#FAF2E8] dark:group-hover:text-[#E5B869] sm:text-[15px]"
-                          >
-                            {bookTitle(book, language)}
-                          </span>
-                          <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium text-stone-500 dark:text-stone-400">
-                            <span>{bookCategory(book, language)}</span>
-                            {year && (
-                              <>
-                                <span aria-hidden="true">·</span>
-                                <span className="font-mono">{year}</span>
-                              </>
-                            )}
-                            <span aria-hidden="true">·</span>
-                            <span>{languageName(book.language, language)}</span>
-                          </span>
-                        </span>
-                        {book.rating > 0 && (
-                          <span className="hidden shrink-0 items-center gap-1 rounded-full border border-amber-200/70 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700 dark:border-amber-500/20 dark:bg-amber-950/30 dark:text-[#E5B869] sm:inline-flex">
-                            <Star className="h-3 w-3 fill-current" aria-hidden="true" />
-                            {formatRating(book.rating, language)}
-                          </span>
-                        )}
-                        <span
-                          aria-hidden="true"
-                          className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5DDD0] text-stone-500 transition-colors group-hover:border-[#800020] group-hover:bg-[#800020] group-hover:text-white dark:border-[#332228] dark:text-stone-300 dark:group-hover:border-[#E5B869] dark:group-hover:bg-[#E5B869] dark:group-hover:text-[#18080A] sm:inline-flex"
-                        >
-                          <ArrowUpRight className="h-4 w-4" />
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </section>
-
-          {/* Discography — every book */}
-          <section
-            id="author-discography"
-            aria-labelledby="author-discography-heading"
-            className="scroll-mt-24"
+        {/* Right Top: Author identity header (sits beside portrait on mobile, above rule on desktop) */}
+        <header className="col-start-2 row-start-1 self-center border-0 pb-0 md:col-span-8 md:col-start-5 md:self-start md:border-b-2 md:border-[#800020] md:pb-6 dark:md:border-[#E5B869]">
+          <p
+            className={cn(
+              "text-[11px] font-bold text-[#800020] dark:text-[#E5B869] sm:text-xs md:text-[13px]",
+              language === "en" ? "uppercase tracking-[0.08em]" : "tracking-normal"
+            )}
           >
-            <div>
-              <h2
-                id="author-discography-heading"
-                className="flex items-center gap-2 font-marathi-heading text-xl font-black text-stone-900 dark:text-[#FAF2E8] sm:text-2xl"
-              >
-                <Library
-                  className="h-5 w-5 text-[#800020] dark:text-[#E5B869]"
-                  aria-hidden="true"
-                />
-                {tr(language, "सर्व पुस्तके", "सभी पुस्तकें", "Discography")}
-              </h2>
-              <p className="mt-1 text-xs text-stone-500 dark:text-stone-400 sm:text-[13px]">
-                {tr(
-                  language,
-                  `${formatDigits(author.books.length, language)} पुस्तकांचा संपूर्ण संग्रह — कोणतेही पुस्तक निवडून त्याचा तपशील पहा.`,
-                  `${formatDigits(author.books.length, language)} पुस्तकों का संपूर्ण संग्रह — कोई भी पुस्तक चुनकर उसका विवरण देखें।`,
-                  `Every book by ${displayName} in the catalogue — open any title for the full record.`
-                )}
-              </p>
-            </div>
+            {author.isFallback
+              ? tr(language, "ग्रंथसूची लेखक", "ग्रंथसूची लेखक", "Catalogue Author")
+              : tr(language, "लेखक परिचय", "लेखक परिचय", "Author Profile")}
+            {author.period ? ` · ${author.period[language]}` : ""}
+          </p>
 
-            {author.groups.length > 1 && (
-              <div
-                role="group"
-                aria-label={tr(language, "श्रेणीनुसार गाळणी", "श्रेणी से फ़िल्टर करें", "Filter by genre")}
-                className="no-scrollbar mt-4 flex gap-2 overflow-x-auto pb-1"
-              >
-                <button
-                  type="button"
-                  aria-pressed={!activeGroup}
-                  onClick={() => setActiveCategory("all")}
-                  className={chipClass(!activeGroup)}
-                >
-                  <span>{tr(language, "सर्व", "सभी", "All")}</span>
-                  <span className="opacity-70">{formatDigits(author.books.length, language)}</span>
-                </button>
-                {author.groups.map((group) => (
-                  <button
-                    key={group.category}
-                    type="button"
-                    aria-pressed={activeGroup?.category === group.category}
-                    onClick={() => setActiveCategory(group.category)}
-                    className={chipClass(activeGroup?.category === group.category)}
-                  >
-                    <span>{groupLabel(group, language)}</span>
-                    <span className="opacity-70">{formatDigits(group.books.length, language)}</span>
-                  </button>
-                ))}
+          <h1
+            id="author-name"
+            lang={language}
+            className={cn(
+              headingFont,
+              "mt-1.5 text-[24px] font-bold leading-[1.2] text-[#1E1915] dark:text-[#FAF2E8] sm:text-3xl md:mt-2.5 md:text-5xl"
+            )}
+            style={{ textWrap: "balance" }}
+          >
+            {displayName}
+          </h1>
+
+          {author.genres && (
+            <p className="mt-1.5 font-marathi-body text-[13.5px] font-semibold leading-snug text-[#5C4E42] dark:text-[#D5C2B4] sm:text-base md:mt-2 md:text-lg">
+              {author.genres[language]}
+            </p>
+          )}
+        </header>
+
+        {/* Right Bottom: Facts + Biography (full-width under header on mobile; stays inside col 5..12 on desktop) */}
+        <div className="col-span-2 row-start-2 border-t-2 border-[#800020] pt-5 dark:border-[#E5B869] md:col-span-8 md:col-start-5 md:row-start-2 md:border-t-0 md:pt-0">
+          {/* Compact non-cluttered facts strip */}
+          <dl className="grid grid-cols-3 gap-x-3 gap-y-3 border-b border-[#E5DAC6] pb-5 dark:border-[#2C1E23] sm:gap-x-6 md:mt-6 md:pb-6">
+            <div>
+              <dt className="text-[11px] font-bold text-[#8C6508] dark:text-[#E5B869]">
+                {tr(language, "भाषा", "भाषा", "Language")}
+              </dt>
+              <dd className="mt-1 text-[13px] font-semibold text-[#1E1915] dark:text-[#FAF2E8] sm:text-sm">
+                {languagesLabel}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] font-bold text-[#8C6508] dark:text-[#E5B869]">
+                {tr(language, "ग्रंथसंग्रह", "ग्रंथ संग्रह", "Books")}
+              </dt>
+              <dd className="mt-1 text-[13px] font-semibold text-[#1E1915] dark:text-[#FAF2E8] sm:text-sm">
+                {formatBookCount(author.books.length, language)}
+              </dd>
+            </div>
+            {author.avgRating > 0 && (
+              <div>
+                <dt className="text-[11px] font-bold text-[#8C6508] dark:text-[#E5B869]">
+                  {tr(language, "वाचक रेटिंग", "पाठक रेटिंग", "Rating")}
+                </dt>
+                <dd className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-[#1E1915] dark:text-[#FAF2E8] sm:text-sm">
+                  <Star className="h-3.5 w-3.5 fill-[#C5A059] text-[#C5A059]" aria-hidden="true" />
+                  <span>
+                    {formatRating(author.avgRating, language)} / {formatDigits(5, language)}
+                  </span>
+                </dd>
               </div>
             )}
+          </dl>
 
-            <ul
-              role="list"
-              className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4"
-            >
-              {shownBooks.map((book) => {
-                const year = bookYear(book, language);
-                return (
-                  <li key={book.id}>
-                    <Link
-                      href={`/catalogue/${book.id}`}
-                      className="group flex h-full flex-col rounded-2xl p-2 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#800020] dark:focus-visible:ring-[#E5B869]"
-                    >
-                      <div className="relative aspect-[2/3] w-full overflow-hidden rounded-xl bg-[#F3ECE3] shadow-md ring-1 ring-black/10 transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1 group-hover:shadow-xl dark:bg-[#25181C]">
-                        <BookCover
-                          book={book}
-                          language={language}
-                          sizes="(min-width: 1280px) 230px, (min-width: 1024px) 240px, (min-width: 640px) 30vw, 44vw"
-                        />
-                        <span
-                          aria-hidden="true"
-                          className="absolute bottom-2.5 right-2.5 inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-[#800020] text-white opacity-0 shadow-lg transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 dark:bg-[#E5B869] dark:text-[#18080A]"
-                        >
-                          <BookOpen className="h-4 w-4" />
-                        </span>
-                      </div>
-                      <div className="mt-2.5 px-0.5">
-                        <h3
-                          lang={bookTitleLang(book, language)}
-                          className="line-clamp-2 text-balance font-marathi-heading text-[13px] font-bold leading-snug text-stone-900 transition-colors group-hover:text-[#800020] dark:text-[#FAF2E8] dark:group-hover:text-[#E5B869] sm:text-sm"
-                        >
-                          {bookTitle(book, language)}
-                        </h3>
-                        <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-medium text-stone-500 dark:text-stone-400">
-                          <span>{bookCategory(book, language)}</span>
-                          {year && (
-                            <>
-                              <span aria-hidden="true">·</span>
-                              <span className="font-mono">{year}</span>
-                            </>
-                          )}
-                          {book.rating > 0 && (
-                            <>
-                              <span aria-hidden="true">·</span>
-                              <span className="inline-flex items-center gap-0.5 text-amber-600 dark:text-[#E5B869]">
-                                <Star className="h-3 w-3 fill-current" aria-hidden="true" />
-                                {formatRating(book.rating, language)}
-                              </span>
-                            </>
-                          )}
-                        </p>
-                      </div>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        </div>
-
-        {/* Biography / about */}
-        <aside className="lg:col-span-4">
-          <section
-            aria-labelledby="author-about-heading"
-            className="rounded-3xl border border-[#E5DDD0] bg-white p-5 shadow-2xs dark:border-[#332228] dark:bg-[#1E1418] sm:p-6"
-          >
-            <h2
-              id="author-about-heading"
-              className="flex items-center gap-2 font-marathi-heading text-xl font-black text-stone-900 dark:text-[#FAF2E8]"
-            >
-              <Quote
-                className="h-5 w-5 text-[#800020] dark:text-[#E5B869]"
+          {/* Biography with resume-style bold heading */}
+          <section aria-labelledby="author-about-heading" className="mt-6 md:mt-8">
+            <h2 id="author-about-heading" className={cn(sectionHeadingClass, "border-b border-[#D8C9B0] pb-2 dark:border-[#3A282E]")}>
+              <span
                 aria-hidden="true"
+                className="inline-block h-4 w-1 rounded-full bg-[#800020] dark:bg-[#E5B869]"
               />
-              {tr(language, "परिचय", "परिचय", "Biography")}
+              <span>{tr(language, "परिचय", "परिचय", "Biography")}</span>
             </h2>
             <p
               lang={language}
-              className="mt-4 text-sm leading-relaxed text-stone-700 dark:text-stone-300 sm:text-[15px]"
+              className="mt-3.5 max-w-2xl text-[15px] leading-[1.82] text-[#3B3027] dark:text-[#E2D6C8] md:mt-4 md:text-[16.5px] md:leading-[1.85]"
             >
               {bioText}
             </p>
-
-            <dl className="mt-5 divide-y divide-[#E5DDD0] border-t border-[#E5DDD0] text-xs dark:divide-[#332228] dark:border-[#332228]">
-              {author.period && (
-                <FactRow
-                  icon={Calendar}
-                  label={tr(language, "कालावधी", "कालावधी", "Period")}
-                >
-                  {author.period[language]}
-                </FactRow>
-              )}
-              {author.genres && (
-                <FactRow
-                  icon={Feather}
-                  label={tr(language, "साहित्य प्रकार", "साहित्य विधा", "Genres")}
-                >
-                  {author.genres[language]}
-                </FactRow>
-              )}
-              {languagesLabel && (
-                <FactRow icon={Globe} label={tr(language, "भाषा", "भाषाएँ", "Languages")}>
-                  {languagesLabel}
-                </FactRow>
-              )}
-              <FactRow
-                icon={Library}
-                label={tr(language, "पुस्तके", "पुस्तकें", "Books in catalogue")}
-              >
-                {formatBookCount(author.books.length, language)}
-              </FactRow>
-              {author.avgRating > 0 && (
-                <FactRow
-                  icon={Star}
-                  label={tr(language, "सरासरी रेटिंग", "औसत रेटिंग", "Average rating")}
-                >
-                  {formatRating(author.avgRating, language)} / {formatDigits(5, language)}
-                </FactRow>
-              )}
-            </dl>
-
             {author.photo && author.photoCredit && (
-              <p className="mt-4 border-t border-dashed border-[#E5DDD0] pt-3 text-[10px] leading-relaxed text-stone-400 dark:border-[#332228] dark:text-stone-500">
-                {tr(language, "छायाचित्र सौजन्य:", "चित्र सौजन्य:", "Photo credit:")}{" "}
-                {author.photoCredit}
+              <p className="mt-3 text-[11px] text-[#8A7868] dark:text-[#9E8B7E] md:hidden">
+                {tr(language, "सौजन्य:", "सौजन्य:", "Credit:")} {author.photoCredit}
               </p>
             )}
           </section>
-        </aside>
-      </div>
+        </div>
+      </section>
 
-      {/* ── More authors ─────────────────────────────────────────── */}
-      {related.length > 0 && (
-        <section
-          aria-labelledby="related-authors-heading"
-          className="mt-12 border-t border-[#E5DDD0] pt-8 dark:border-[#332228]"
-        >
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2
-                id="related-authors-heading"
-                className="flex items-center gap-2 font-marathi-heading text-xl font-black text-stone-900 dark:text-[#FAF2E8]"
+      {/* ── Published Works (shows Popular list separately only when > 4 books, avoiding duplicates!) ── */}
+      <section
+        id="author-discography"
+        aria-labelledby="author-discography-heading"
+        className="mt-16 scroll-mt-24"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D8C9B0] pb-2.5 dark:border-[#3A282E]">
+          <h2 id="author-discography-heading" className={sectionHeadingClass}>
+            <span
+              aria-hidden="true"
+              className="inline-block h-4 w-1 rounded-full bg-[#800020] dark:bg-[#E5B869]"
+            />
+            <span>
+              {tr(language, "प्रकाशित व उपलब्ध पुस्तके", "उपलब्ध पुस्तकें", "Published Works")}
+            </span>
+          </h2>
+          <span className="text-xs font-semibold text-[#7A6858] dark:text-[#B8A699]">
+            {formatBookCount(author.books.length, language)}
+          </span>
+        </div>
+
+        {/* Popular ranked strip ONLY when the author has enough books to make it distinct */}
+        {showPopularList && (
+          <ol className="mt-6 divide-y divide-[#E5DAC6] border-b border-[#E5DAC6] dark:divide-[#2C1E23] dark:border-[#2C1E23]">
+            {author.popular.slice(0, 3).map((book, index) => {
+              const year = bookYear(book, language);
+              return (
+                <li key={`pop-${book.id}`}>
+                  <Link
+                    href={`/catalogue/${book.id}`}
+                    className="group flex items-center gap-4 px-2 py-3 transition-colors hover:bg-[#F3ECE0]/80 dark:hover:bg-[#1E1418]"
+                  >
+                    <span className="w-6 shrink-0 text-center font-marathi-heading text-sm font-bold text-[#8C6508] dark:text-[#E5B869]">
+                      {formatDigits(index + 1, language)}
+                    </span>
+                    <span className="relative h-14 w-10 shrink-0 overflow-hidden rounded-md bg-[#EFE8DC] ring-1 ring-black/10">
+                      <BookCover book={book} language={language} sizes="48px" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span
+                        lang={bookTitleLang(book, language)}
+                        className="block truncate font-marathi-heading text-[16px] font-bold text-[#1E1915] group-hover:text-[#800020] dark:text-[#FAF2E8] dark:group-hover:text-[#E5B869]"
+                      >
+                        {bookTitle(book, language)}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-[#6B5D51] dark:text-[#B8A699]">
+                        {bookCategory(book, language)}
+                        {year ? ` · ${year}` : ""}
+                      </span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-[#A89682] transition-transform group-hover:translate-x-1 group-hover:text-[#800020] dark:group-hover:text-[#E5B869]" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+
+        {author.groups.length > 1 && (
+          <div
+            role="group"
+            aria-label={tr(language, "श्रेणीनुसार गाळणी", "श्रेणी से फ़िल्टर करें", "Filter by genre")}
+            className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1"
+          >
+            <button
+              type="button"
+              aria-pressed={!activeGroup}
+              onClick={() => setActiveCategory("all")}
+              className={chipClass(!activeGroup)}
+            >
+              <span>{tr(language, "सर्व", "सभी", "All")}</span>
+              <span className="opacity-70">{formatDigits(author.books.length, language)}</span>
+            </button>
+            {author.groups.map((group) => (
+              <button
+                key={group.category}
+                type="button"
+                aria-pressed={activeGroup?.category === group.category}
+                onClick={() => setActiveCategory(group.category)}
+                className={chipClass(activeGroup?.category === group.category)}
               >
-                <Users
-                  className="h-5 w-5 text-[#800020] dark:text-[#E5B869]"
-                  aria-hidden="true"
-                />
-                {tr(language, "इतर लेखक", "अन्य लेखक", "More authors")}
-              </h2>
-              <p className="mt-1 text-xs text-stone-500 dark:text-stone-400 sm:text-[13px]">
-                {tr(
-                  language,
-                  "आणखी साहित्यिकांचे संग्रह पहा",
-                  "और साहित्यकारों के संग्रह देखें",
-                  "Explore collections by more writers"
-                )}
-              </p>
-            </div>
+                <span>{groupLabel(group, language)}</span>
+                <span className="opacity-70">{formatDigits(group.books.length, language)}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        <ul
+          role="list"
+          className="mt-7 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
+        >
+          {shownBooks.map((book) => {
+            const year = bookYear(book, language);
+            return (
+              <li key={book.id}>
+                <Link
+                  href={`/catalogue/${book.id}`}
+                  className="group flex h-full flex-col rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-4 dark:focus-visible:ring-[#E5B869] dark:focus-visible:ring-offset-[#120B0D]"
+                >
+                  <div className="relative aspect-[2/3] w-full overflow-hidden rounded-xl border border-[#DFD2BC] bg-[#EFE8DC] shadow-[0_14px_30px_-18px_rgba(45,18,12,0.4)] transition-[transform,box-shadow] duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_22px_38px_-18px_rgba(45,18,12,0.45)] dark:border-[#3A282E] dark:bg-[#23181C]">
+                    <BookCover
+                      book={book}
+                      language={language}
+                      sizes="(min-width: 1024px) 210px, (min-width: 640px) 30vw, 45vw"
+                    />
+                  </div>
+                  <div className="mt-3">
+                    <h3
+                      lang={bookTitleLang(book, language)}
+                      className="line-clamp-2 font-marathi-heading text-[16px] font-bold leading-snug text-[#1E1915] transition-colors group-hover:text-[#800020] dark:text-[#FAF2E8] dark:group-hover:text-[#E5B869]"
+                    >
+                      {bookTitle(book, language)}
+                    </h3>
+                    <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-xs font-medium text-[#6B5D51] dark:text-[#B8A699]">
+                      <span>{bookCategory(book, language)}</span>
+                      {year && (
+                        <>
+                          <span aria-hidden="true" className="text-[#C8B9A6] dark:text-[#523E44]">·</span>
+                          <span>{year}</span>
+                        </>
+                      )}
+                      {book.rating > 0 && (
+                        <>
+                          <span aria-hidden="true" className="text-[#C8B9A6] dark:text-[#523E44]">·</span>
+                          <span className="inline-flex items-center gap-0.5 font-semibold text-[#8C6508] dark:text-[#E5B869]">
+                            <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                            {formatRating(book.rating, language)}
+                          </span>
+                        </>
+                      )}
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* ── Symmetrical More Authors Gallery (photographed writers only, matching archival matte) ── */}
+      {related.length > 0 && (
+        <section aria-labelledby="related-authors-heading" className="mt-16">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#D8C9B0] pb-2.5 dark:border-[#3A282E]">
+            <h2 id="related-authors-heading" className={sectionHeadingClass}>
+              <span
+                aria-hidden="true"
+                className="inline-block h-4 w-1 rounded-full bg-[#800020] dark:bg-[#E5B869]"
+              />
+              <span>{tr(language, "इतर साहित्यिक", "अन्य साहित्यकार", "More Authors")}</span>
+            </h2>
             <Link
               href={AUTHOR_INDEX_HREF}
               scroll={false}
               onClick={onBackClick}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#800020] transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] dark:text-[#E5B869] dark:focus-visible:ring-[#E5B869]"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#800020] transition-colors hover:underline dark:text-[#E5B869]"
             >
-              <span>{tr(language, "सर्व लेखक", "सभी लेखक", "All authors")}</span>
+              <span>{tr(language, "सर्व लेखक पहा", "सभी लेखक देखें", "View all")}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
 
           <ul
             role="list"
-            className="no-scrollbar mt-5 flex snap-x gap-4 overflow-x-auto pb-2 sm:gap-5"
+            className="mt-7 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 md:grid-cols-6"
           >
             {related.map((other) => {
               const otherName = other.name[language];
               return (
-                <li key={other.slug} className="w-28 shrink-0 snap-start sm:w-36">
+                <li key={other.slug}>
                   <Link
                     href={authorHref(other.slug)}
                     scroll={false}
                     onClick={onOpenAuthorClick}
-                    className="group flex flex-col items-center rounded-2xl p-2 text-center outline-none transition-transform duration-200 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-[#800020] dark:focus-visible:ring-[#E5B869]"
+                    className="group flex flex-col rounded-xl outline-none transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-4 dark:focus-visible:ring-[#E5B869] dark:focus-visible:ring-offset-[#120B0D]"
                   >
-                    <div className="relative aspect-square w-full max-w-[112px] sm:max-w-[132px]">
+                    <div className="relative aspect-[4/5] w-full">
                       <AuthorAvatar
                         photo={other.photo}
-                        accent={other.accent}
                         initialName={otherName}
-                        alt=""
-                        sizes="132px"
-                        className="shadow-md ring-2 ring-white dark:ring-[#120B0D]"
+                        alt={otherName}
+                        archivalTone
+                        sizes="(min-width: 768px) 16vw, 44vw"
                       />
                     </div>
                     <h3
                       lang={language}
-                      className="mt-2.5 line-clamp-2 text-balance font-marathi-heading text-xs font-bold leading-snug text-stone-900 transition-colors group-hover:text-[#800020] dark:text-[#FAF2E8] dark:group-hover:text-[#E5B869] sm:text-sm"
+                      className="mt-2.5 line-clamp-2 font-marathi-heading text-[14.5px] font-bold leading-snug text-[#1E1915] transition-colors group-hover:text-[#800020] dark:text-[#FAF2E8] dark:group-hover:text-[#E5B869]"
                     >
                       {otherName}
                     </h3>
-                    <p className="mt-0.5 text-[10px] font-semibold text-stone-500 dark:text-stone-400 sm:text-[11px]">
+                    <p className="mt-0.5 text-[11.5px] font-medium text-[#6B5D51] dark:text-[#B8A699]">
                       {formatBookCount(other.books.length, language)}
                     </p>
                   </Link>
@@ -1315,19 +1291,6 @@ function AuthorDetail({
           </ul>
         </section>
       )}
-
-      {/* Bottom back link */}
-      <div className="mt-10 flex justify-center">
-        <Link
-          href={AUTHOR_INDEX_HREF}
-          scroll={false}
-          onClick={onBackClick}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E5DDD0] bg-white px-5 py-2.5 text-xs font-bold text-stone-700 shadow-2xs transition-colors hover:border-[#800020] hover:text-[#800020] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#800020] focus-visible:ring-offset-2 dark:border-[#332228] dark:bg-[#1E1418] dark:text-stone-200 dark:hover:border-[#E5B869] dark:hover:text-[#E5B869] dark:focus-visible:ring-[#E5B869] dark:focus-visible:ring-offset-[#120B0D]"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>{tr(language, "सर्व लेखक पहा", "सभी लेखक देखें", "Back to all authors")}</span>
-        </Link>
-      </div>
     </article>
   );
 }
