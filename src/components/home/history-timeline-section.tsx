@@ -34,7 +34,7 @@ export function HistoryTimelineSection() {
     : "हैदराबाद मुक्ती संग्रामाच्या काळात १ ऑगस्ट १९४५ रोजी स्थापन झालेले ग्रंथालय आणि पुढील आठ दशकांतील संस्थात्मक वाटचाल.";
 
   return (
-    <section className="relative py-12 sm:py-16 md:py-20 bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800 font-marathi-body transition-colors overflow-hidden">
+    <section className="relative py-12 sm:py-16 md:py-20 bg-[#FAF6EE] dark:bg-[#120B0D] border-b border-[#E5DAC6] dark:border-[#2C1E23] font-marathi-body transition-colors overflow-hidden">
       {/* Subtle edge progressive blurs */}
       <ProgressiveBlur position="top" height="50px" blurAmount="4px" className="opacity-25" />
       <ProgressiveBlur position="bottom" height="50px" blurAmount="4px" className="opacity-25" />
@@ -42,10 +42,10 @@ export function HistoryTimelineSection() {
       <div className="section">
         {/* Section Header: Pure Headings, NO Eyebrow Badge */}
         <div ref={headerRef} className="max-w-3xl mb-6 sm:mb-8 text-left">
-          <h2 className="font-marathi-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-900 dark:text-zinc-100 leading-tight">
+          <h2 className="font-marathi-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1E1915] dark:text-[#FAF2E8] leading-tight">
             {title}
           </h2>
-          <p className="font-marathi-body text-sm sm:text-base text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
+          <p className="font-marathi-body text-sm sm:text-base text-[#5C4E42] dark:text-[#C4B4A6] mt-2 leading-relaxed">
             {subtitle}
           </p>
         </div>
@@ -56,7 +56,7 @@ export function HistoryTimelineSection() {
         </div>
 
         {/* Bottom Editorial Callout to Full Archive */}
-        <div ref={ctaRef} className="mt-12 text-center pt-8 border-t border-zinc-200 dark:border-zinc-800">
+        <div ref={ctaRef} className="mt-12 text-center pt-8 border-t border-[#E5DAC6] dark:border-[#2C1E23]">
           <Link
             href="/history"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#800020] hover:bg-[#66001A] text-[#FFF9F0] ring-1 ring-[#E5B869]/40 text-xs sm:text-sm font-bold shadow-[0_14px_34px_-16px_rgba(128,0,32,0.75)] hover:shadow-[0_18px_40px_-16px_rgba(128,0,32,0.85)] transition-all active:scale-95 font-marathi-body"

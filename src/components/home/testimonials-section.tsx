@@ -1,278 +1,163 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
-import { TestimonialPostPro, PostcardNote } from "@/components/ui/testimonial-post-pro";
+import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/language-context";
-import { MessageSquareQuote } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const FALLBACK_POSTCARDS: PostcardNote[] = [
-  {
-    id: "test-1",
-    name: "ज्येष्ठ साहित्य संशोधक",
-    role: "ज्येष्ठ साहित्यिक व संशोधक",
-    company: "महाराष्ट्र राज्य साहित्य व संस्कृती मंडळ",
-    quote:
-      "साहित्य निकेतन ग्रंथालयातील दुर्मीळ हस्तलिखितांचे दालन आणि आद्यकवी मुकुंदराजकालीन संदर्भ मराठवाड्याचा ऐतिहासिक ठेवा आहेत. संशोधकांसाठी हे ग्रंथालय अनमोल ज्ञानतीर्थ आहे.",
-    caption: "दुर्मीळ हस्तलिखित दालन व संदर्भ कक्ष",
-    postmark: "15 AUG 1945",
-    imageUrl: "/images/real/marathi_books_display.png",
-    cardColor: "#FFFDF5",
-    stampTint: "#800020",
-  },
-  {
-    id: "test-2",
-    name: "स्पर्धा परीक्षा उत्तीर्ण वाचक",
-    role: "तहसीलदार (महाराष्ट्र शासन महसूल)",
-    company: "महाराष्ट्र शासन महसूल विभाग",
-    quote:
-      "साहित्य निकेतनच्या अभ्यासिका दालनात बसून मी सलग दोन वर्षे स्पर्धा परीक्षेचा अभ्यास केला. ग्रंथालयातील शांत वातावरण, संदर्भ ग्रंथांची उपलब्धता आणि अभ्यासकांची शिस्त यश मिळवून देण्यासाठी निर्णायक ठरली.",
-    caption: "वातानुकूलित अभ्यासिका दालन",
-    postmark: "26 JAN 1962",
-    imageUrl: "/images/real/library_window.png",
-    cardColor: "#FBF4EA",
-    stampTint: "#6B0F1A",
-  },
-  {
-    id: "test-3",
-    name: "मराठी भाषा अभ्यासक",
-    role: "मराठी भाषा अभ्यासक व लेखिका",
-    company: "साहित्य निकेतन वाचक समिती",
-    quote:
-      "स्वातंत्र्यपूर्व काळापासून अविरत ज्ञानसेवा देणारे हे वर्ग 'अ' ग्रंथालय आहे. ३९ हजारांहून अधिक पुस्तकांचे समृद्ध दालन आणि वर्तमानपत्र वाचक कक्ष अंबाजोगाईच्या सांस्कृतिक जीवनाचा प्राण आहे.",
-    caption: "३९,९५३+ मुद्रित ग्रंथ संपदा",
-    postmark: "01 MAY 1975",
-    imageUrl: "/images/real/library_vintage_books.png",
-    cardColor: "#FBF1E6",
-    stampTint: "#8A3A1E",
-  },
-  {
-    id: "test-4",
-    name: "आजीवन सभासद (४० वर्षे)",
-    role: "ज्येष्ठ आजीवन सभासद (४० वर्षे वाचक)",
-    company: "अंबाजोगाई विधी व सांस्कृतिक परिषद",
-    quote:
-      "मी गेल्या चाळीस वर्षांपासून या ग्रंथालयाचा नियमित वाचक आहे. १९४५ पासूनची ग्रंथालयाची परंपरा नव्या पिढीने डिजिटल स्वरूपात जतन केली हे पाहून अत्यंत अभिमान वाटतो.",
-    caption: "८१ वर्षांची अखंड ज्ञानसेवा",
-    postmark: "01 AUG 2020",
-    imageUrl: "/images/real/library_cupboards.png",
-    cardColor: "#F7EFE2",
-    stampTint: "#8A5A16",
-  },
-];
-
-const FALLBACK_POSTCARDS_EN: PostcardNote[] = [
-  {
-    id: "test-1",
-    name: "Senior Literary Scholar",
-    role: "Senior Scholar & Historian",
-    company: "Maharashtra State Board for Literature & Culture",
-    quote:
-      "The rare manuscripts vault and the Adikavi Mukundraj archival collections in Sahitya Niketan are an invaluable heritage of Marathwada. For researchers, this library is an irreplaceable sanctuary of knowledge.",
-    caption: "Rare Manuscripts Wing & Reference Hall",
-    postmark: "15 AUG 1945",
-    imageUrl: "/images/real/marathi_books_display.png",
-    cardColor: "#FFFDF5",
-    stampTint: "#800020",
-  },
-  {
-    id: "test-2",
-    name: "Civil Services Aspirant",
-    role: "Tehsildar (Govt. of Maharashtra)",
-    company: "Maharashtra Revenue Service",
-    quote:
-      "I studied continuously in Sahitya Niketan's silent study hall for two years preparing for civil service exams. The quiet atmosphere, extensive reference stacks, and reader discipline were decisive factors in my success.",
-    caption: "Air-Conditioned Study Sanctuary",
-    postmark: "26 JAN 1962",
-    imageUrl: "/images/real/library_window.png",
-    cardColor: "#FBF4EA",
-    stampTint: "#6B0F1A",
-  },
-  {
-    id: "test-3",
-    name: "Marathi Language Scholar",
-    role: "Marathi Scholar & Author",
-    company: "Sahitya Niketan Readers Committee",
-    quote:
-      "A Class 'A' public library that has served readers uninterrupted since pre-independence times. Its rich collection of over 39,000 volumes and periodicals room is the very pulse of Ambajogai's intellectual life.",
-    caption: "39,953+ Registered Volumes",
-    postmark: "01 MAY 1975",
-    imageUrl: "/images/real/library_vintage_books.png",
-    cardColor: "#FBF1E6",
-    stampTint: "#8A3A1E",
-  },
-  {
-    id: "test-4",
-    name: "Life Member (40 Years)",
-    role: "Senior Life Member (40 Years Reader)",
-    company: "Ambajogai Bar & Cultural Association",
-    quote:
-      "I have been a regular reader at this library for forty years. Seeing the 1945 heritage preserved so respectfully in digital form by the new generation fills me with immense pride.",
-    caption: "81 Years of Continuous Service",
-    postmark: "01 AUG 2020",
-    imageUrl: "/images/real/library_cupboards.png",
-    cardColor: "#F7EFE2",
-    stampTint: "#8A5A16",
-  },
-];
-
-const FALLBACK_POSTCARDS_HI: PostcardNote[] = [
-  {
-    id: "test-1",
-    name: "ज्येष्ठ साहित्य संशोधक",
-    role: "वरिष्ठ साहित्यकार एवं शोधार्थी",
-    company: "महाराष्ट्र राज्य साहित्य एवं संस्कृति मंडल",
-    quote:
-      "साहित्य निकेतन ग्रन्थालय का दुर्लभ पाण्डुलिपि अनुभाग और आद्यकवि मुकुंदराज कालीन संदर्भ मराठवाड़ा की ऐतिहासिक धरोहर हैं। शोधार्थियों हेतु यह ग्रन्थालय ज्ञान का अनुपम तीर्थ है।",
-    caption: "दुर्लभ पाण्डुलिपि कक्ष एवं संदर्भ विभाग",
-    postmark: "15 AUG 1945",
-    imageUrl: "/images/real/marathi_books_display.png",
-    cardColor: "#FFFDF5",
-    stampTint: "#800020",
-  },
-  {
-    id: "test-2",
-    name: "स्पर्धा परीक्षा उत्तीर्ण वाचक",
-    role: "तहसीलदार (महाराष्ट्र शासन राजस्व)",
-    company: "महाराष्ट्र शासन राजस्व विभाग",
-    quote:
-      "साहित्य निकेतन के अध्ययन कक्ष में बैठकर मैंने लगातार दो वर्ष प्रतियोगी परीक्षा की तैयारी की। शांत वातावरण, समृद्ध संदर्भ ग्रन्थ और पाठकों का अनुशासन मेरी सफलता में निर्णायक सिद्ध हुए।",
-    caption: "वातानुकूलित अध्ययन कक्ष",
-    postmark: "26 JAN 1962",
-    imageUrl: "/images/real/library_window.png",
-    cardColor: "#FBF4EA",
-    stampTint: "#6B0F1A",
-  },
-  {
-    id: "test-3",
-    name: "मराठी भाषा अभ्यासक",
-    role: "भाषाविद् एवं लेखिका",
-    company: "साहित्य निकेतन वाचक समिति",
-    quote:
-      "स्वाधीनता पूर्व काल से अविरत ज्ञान सेवा प्रदान करने वाला यह वर्ग 'अ' ग्रन्थालय है। ३९ हजार से अधिक पुस्तकों का समृद्ध संकलन अंबाजोगाई के सांस्कृतिक जीवन का प्राण है।",
-    caption: "३९,९५३+ मुद्रित ग्रन्थ संपदा",
-    postmark: "01 MAY 1975",
-    imageUrl: "/images/real/library_vintage_books.png",
-    cardColor: "#FBF1E6",
-    stampTint: "#8A3A1E",
-  },
-  {
-    id: "test-4",
-    name: "आजीवन सभासद (४० वर्षे)",
-    role: "वरिष्ठ आजीवन सदस्य (४० वर्ष वाचक)",
-    company: "अंबाजोगाई विधि एवं सांस्कृतिक परिषद",
-    quote:
-      "मैं पिछले चालीस वर्षों से इस ग्रन्थालय का नियमित वाचक हूँ। १९४५ से चली आ रही इस महान परम्परा को युवा पीढ़ी द्वारा डिजिटल स्वरूप में संजोते देख अत्यंत गौरव की अनुभूति होती है।",
-    caption: "८१ वर्षों की अविरत ज्ञान सेवा",
-    postmark: "01 AUG 2020",
-    imageUrl: "/images/real/library_cupboards.png",
-    cardColor: "#F7EFE2",
-    stampTint: "#8A5A16",
-  },
-];
-
-interface TestimonialsSectionProps {
-  initialTestimonials?: PostcardNote[];
+export interface EditorialQuote {
+  id: string;
+  name: string;
+  role: string;
+  content: string;
 }
 
+/**
+ * Known seeded placeholder labels from an earlier prototype.
+ * Filtered out on the public homepage so visitors never see fabricated quotes;
+ * real entries added via /admin/testimonials appear automatically.
+ */
+const PLACEHOLDER_IDS = new Set(["test-1", "test-2", "test-3", "test-4"]);
+const PLACEHOLDER_NAMES = new Set([
+  "ज्येष्ठ साहित्य संशोधक",
+  "स्पर्धा परीक्षा उत्तीर्ण वाचक",
+  "मराठी भाषा अभ्यासक",
+  "आजीवन सभासद (४० वर्षे)",
+  "Senior Literary Scholar",
+  "Civil Services Aspirant",
+  "Marathi Language Scholar",
+  "Life Member (40 Years)",
+]);
+
+function isRealQuote(item: { id?: string; name?: string; content?: string; quote?: string; is_active?: boolean }): boolean {
+  if (item.is_active === false) return false;
+  const text = (item.content || item.quote || "").trim();
+  const name = (item.name || "").trim();
+  if (!text || !name) return false;
+  if (item.id && PLACEHOLDER_IDS.has(item.id)) return false;
+  if (PLACEHOLDER_NAMES.has(name)) return false;
+  return true;
+}
+
+interface TestimonialsSectionProps {
+  initialTestimonials?: EditorialQuote[];
+}
+
+/**
+ * Calm editorial pull-quote section for real reader testimonials.
+ * Automatically stays hidden (`return null`) until real quotes are added via
+ * /admin/testimonials — zero fake names, zero postcard gimmicks, zero doodles.
+ */
 export function TestimonialsSection({
   initialTestimonials,
 }: TestimonialsSectionProps) {
   const { language } = useLanguage();
   const isEn = language === "en";
   const isHi = language === "hi";
+  const headingFont = isEn ? "font-serif" : "font-marathi-heading";
 
-  const defaultPostcards = useMemo(() => {
-    return isEn ? FALLBACK_POSTCARDS_EN : isHi ? FALLBACK_POSTCARDS_HI : FALLBACK_POSTCARDS;
-  }, [isEn, isHi]);
-
-  const [notes, setNotes] = useState<PostcardNote[]>(
-    initialTestimonials && initialTestimonials.length > 0
-      ? initialTestimonials
-      : defaultPostcards
+  const [quotes, setQuotes] = useState<EditorialQuote[]>(() =>
+    (initialTestimonials || []).filter(isRealQuote)
   );
 
   useEffect(() => {
-    if (!initialTestimonials || initialTestimonials.length === 0) {
-      setNotes(defaultPostcards);
-    }
-  }, [defaultPostcards, initialTestimonials]);
-
-  useEffect(() => {
-    async function loadDynamic() {
-      try {
-        const res = await fetch("/api/testimonials", { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (
-          data.success &&
-          Array.isArray(data.testimonials) &&
-          data.testimonials.length > 0
-        ) {
-          const mapped: PostcardNote[] = data.testimonials.map((t: any, i: number) => ({
-            id: t.id || `dyn-${i}`,
-            name: t.name,
-            role: t.role || t.designation || "वाचक",
-            company: t.company || t.badge || "साहित्य निकेतन",
-            quote: t.content || t.quote,
-            caption: t.caption || t.name,
-            postmark: t.postmark || `01 AUG ${1945 + i * 15}`,
-            imageUrl: t.avatar || t.photo_url || FALLBACK_POSTCARDS[i % FALLBACK_POSTCARDS.length].imageUrl,
-            cardColor: FALLBACK_POSTCARDS[i % FALLBACK_POSTCARDS.length].cardColor,
-            stampTint: FALLBACK_POSTCARDS[i % FALLBACK_POSTCARDS.length].stampTint,
+    let cancelled = false;
+    fetch("/api/testimonials", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.success || !Array.isArray(data.testimonials)) return;
+        const verified: EditorialQuote[] = data.testimonials
+          .filter(isRealQuote)
+          .map((t: Record<string, unknown>, i: number) => ({
+            id: String(t.id || `quote-${i}`),
+            name: String(t.name || "").trim(),
+            role: String(t.role || t.designation || "").trim(),
+            content: String(t.content || t.quote || "").trim(),
           }));
-          setNotes(mapped);
-        }
-      } catch (err) {
-        console.error("Failed to fetch dynamic testimonials:", err);
-      }
-    }
-    loadDynamic();
+        setQuotes(verified);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
+  // Stay completely hidden when there are no real verified quotes yet.
+  if (quotes.length === 0) {
+    return null;
+  }
+
+  const isSingle = quotes.length === 1;
+
   return (
-    <section className="relative py-16 sm:py-20 bg-zinc-50 dark:bg-zinc-950 border-t border-b border-zinc-200 dark:border-zinc-800 transition-colors overflow-hidden select-none">
-      <div className="section max-w-5xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-2">
-          <p className="text-xs sm:text-sm font-semibold tracking-wider text-[#800020] dark:text-amber-400 uppercase">
-            {isEn ? "Community Testimonials" : isHi ? "पाठक विचार" : "वाचक व मान्यवर प्रतिक्रिया"}
+    <section
+      aria-labelledby="reader-voices-heading"
+      className="border-b border-[#E5DAC6] bg-[#FAF6EE] py-16 transition-colors dark:border-[#2C1E23] dark:bg-[#120B0D] sm:py-24"
+    >
+      <div className="section max-w-6xl">
+        {/* Open editorial header */}
+        <header className="max-w-2xl">
+          <p
+            className={cn(
+              "text-xs font-bold text-[#800020] dark:text-[#E5B869] sm:text-sm",
+              isEn ? "uppercase tracking-[0.08em]" : "tracking-normal"
+            )}
+          >
+            {isEn ? "Reader Voices" : isHi ? "पाठक विचार" : "वाचक मनोगत"}
           </p>
-
-          <h2 className="font-marathi-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 dark:text-white leading-tight">
+          <h2
+            id="reader-voices-heading"
+            className={cn(
+              headingFont,
+              "mt-2 text-2xl font-bold leading-[1.25] text-[#1E1915] dark:text-[#FAF2E8] sm:text-4xl"
+            )}
+            style={{ textWrap: "balance" }}
+          >
             {isEn
-              ? "Voices of Our Community"
+              ? "What Our Readers Say"
               : isHi
-              ? "साहित्य निकेतन के बारे में पाठकों के विचार"
-              : "साहित्य निकेतनविषयी वाचकांचे मनोगत"}
+                ? "साहित्य निकेतन के बारे में पाठकों के अनुभव"
+                : "साहित्य निकेतनविषयी वाचकांचे अनुभव"}
           </h2>
+        </header>
 
-          <p className="font-marathi-body text-xs sm:text-sm md:text-base text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-lg mx-auto">
-            {isEn
-              ? "What scholars, competitive aspirants, and lifelong members say about their experience at Sahitya Niketan."
-              : isHi
-              ? "संशोधक, स्पर्धा परीक्षा अभ्यर्थी और आजीवन सदस्यों के अनुभव।"
-              : "संशोधक, स्पर्धा परीक्षा अभ्यासक आणि ८१ वर्षांच्या परंपरेतील आजीवन सभासदांचे वाचन अनुभव."}
-          </p>
-        </div>
+        {/* Clean editorial pull-quotes (zero stamps, zero flip gimmicks, zero fake signatures) */}
+        <div
+          className={cn(
+            "mt-10 sm:mt-12",
+            isSingle
+              ? "max-w-3xl"
+              : quotes.length === 2
+                ? "grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12"
+                : "grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-10"
+          )}
+        >
+          {quotes.map((item) => (
+            <figure
+              key={item.id}
+              className="flex h-full flex-col justify-between border-t-2 border-[#800020] pt-6 dark:border-[#E5B869]"
+            >
+              <blockquote
+                className={cn(
+                  headingFont,
+                  "font-normal leading-[1.68] text-[#1E1915] dark:text-[#FAF2E8]",
+                  isSingle ? "text-xl sm:text-[26px]" : "text-lg sm:text-[20px]"
+                )}
+              >
+                {`“${item.content.replace(/^[“"']+|[”"']+$/g, "").trim()}”`}
+              </blockquote>
 
-        {/* ── TESTIMONIAL POST PRO COMPONENT (EXACT FRAMER POSTCARD REPLICA) ── */}
-        <div className="flex justify-center w-full py-2">
-          <TestimonialPostPro
-            notes={notes}
-            eyebrow={isEn ? "MEMBERS & SCHOLARS" : isHi ? "मान्यवर एवं पाठक" : "मान्यवर व वाचक"}
-            heading={isEn ? "Archival Postcards" : isHi ? "ऐतिहासिक पत्र" : "वाचक अनुभव पत्र"}
-            showHeading={false}
-            showLedger={true}
-            cardWidth={520}
-            cardHeight={310}
-            ledgerWidth={340}
-            columnGap={44}
-            accentColor="#713B4A"
-            inkColor="#2B2118"
-            paperColor="#FFFDF9"
-            groundColor="transparent"
-            flipLabel={isEn ? "Flip Card" : isHi ? "पत्र उलटें" : "पत्र उलटा"}
-          />
+              <figcaption className="mt-6 border-t border-[#E5DAC6] pt-4 dark:border-[#2C1E23]">
+                <span className="block font-marathi-body text-[15px] font-bold text-[#1E1915] dark:text-[#FAF2E8]">
+                  — {item.name}
+                </span>
+                {item.role && item.role !== item.name && (
+                  <span className="mt-0.5 block font-marathi-body text-xs font-medium text-[#6B5D51] dark:text-[#B8A699] sm:text-[13px]">
+                    {item.role}
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

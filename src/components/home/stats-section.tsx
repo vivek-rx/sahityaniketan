@@ -77,10 +77,10 @@ export function StatsSection() {
       <div className="section max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Archival Showcase Card */}
-        <div className="bg-white dark:bg-zinc-900/90 rounded-2xl sm:rounded-3xl border border-stone-300/80 dark:border-zinc-800 shadow-[0_12px_40px_-15px_rgba(40,24,12,0.12)] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7)] overflow-hidden p-6 sm:p-8 lg:p-10 mb-10 sm:mb-12">
+        <div className="bg-white dark:bg-[#1C1216] rounded-2xl sm:rounded-3xl border border-[#E5DAC6] dark:border-[#2C1E23] shadow-[0_12px_40px_-15px_rgba(40,24,12,0.12)] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.7)] overflow-hidden p-6 sm:p-8 lg:p-10 mb-10 sm:mb-12">
           
           {/* Top Seal & Accredited Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-stone-200 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-[#E5DAC6] dark:border-[#2C1E23]">
             <div className="inline-flex items-center gap-2 text-[#800020] dark:text-amber-300 text-xs sm:text-sm font-bold tracking-wide">
               <ShieldCheck className="w-4 h-4 text-[#800020] dark:text-amber-400 shrink-0" />
               <span>{badgeText}</span>
@@ -97,7 +97,7 @@ export function StatsSection() {
             
             {/* Left Column: Authentic 1945 Foundation Plaque Photo */}
             <div className="lg:col-span-5 relative group">
-              <div className="relative rounded-2xl overflow-hidden border-2 border-stone-200 dark:border-zinc-700 shadow-md aspect-4/3 bg-stone-100 dark:bg-zinc-800">
+              <div className="relative rounded-2xl overflow-hidden border border-[#E5DAC6] dark:border-[#3A2A2F] shadow-md aspect-4/3 bg-[#F3ECE3] dark:bg-[#24171C]">
                 <Image
                   src="/images/real/library_inauguration_plaque.webp"
                   alt={isEn ? "Sahitya Niketan Original Founding Inscription - 1 August 1945" : isHi ? "साहित्य निकेतन मूल स्थापना शिलालेख - १ अगस्त १९४५" : "साहित्य निकेतन मूळ स्थापना शिलालेख - १ ऑगस्ट १९४५"}
@@ -135,7 +135,7 @@ export function StatsSection() {
                 <span>{isEn ? "1945 — 2026: 81 Glorious Years" : isHi ? "१९४५ — २०२६ : गौरवशाली ८१ वर्ष" : "१९४५ — २०२६ : गौरवशाली ८१ वर्षे"}</span>
               </div>
 
-              <h2 className="font-marathi-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-stone-900 dark:text-stone-50 leading-tight mb-4">
+              <h2 className="font-marathi-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1E1915] dark:text-[#FAF2E8] leading-tight mb-4">
                 {headline}
               </h2>
 
@@ -145,13 +145,13 @@ export function StatsSection() {
 
               {/* Credential Badges */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-stone-50 dark:bg-zinc-800/80 border border-stone-200 dark:border-zinc-700/80">
+                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF6EE] dark:bg-[#24171C] border border-[#E5DAC6] dark:border-[#3A2A2F]">
                   <BookOpen className="w-4 h-4 text-[#800020] dark:text-amber-400 shrink-0" />
                   <span className="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-200">
                     {isEn ? "39,953+ Printed Volumes" : isHi ? "३९,९५३+ मुद्रित ग्रन्थ संग्रह" : "३९,९५३+ मुद्रित ग्रंथसंग्रह"}
                   </span>
                 </div>
-                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-stone-50 dark:bg-zinc-800/80 border border-stone-200 dark:border-zinc-700/80">
+                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#FAF6EE] dark:bg-[#24171C] border border-[#E5DAC6] dark:border-[#3A2A2F]">
                   <Award className="w-4 h-4 text-[#800020] dark:text-amber-400 shrink-0" />
                   <span className="text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-200">
                     {isEn ? "12th Century Ancient Manuscripts" : isHi ? "१२वीं सदी के आद्यग्रन्थ व मोडी सनदें" : "१२व्या शतकातील आद्यग्रंथ व मोडी सनदा"}
@@ -181,9 +181,9 @@ export function StatsSection() {
           {libraryStats.map((stat, i) => (
             <div
               key={i}
-              className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shadow-xs hover:shadow-md hover:border-amber-900/30 dark:hover:border-amber-500/30 transition-all text-center flex flex-col items-center justify-center group"
+              className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#1C1216] border border-[#E5DAC6] dark:border-[#2C1E23] shadow-xs hover:shadow-md hover:border-[#C5A059]/60 transition-all text-center flex flex-col items-center justify-center group"
             >
-              <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#800020] dark:text-amber-400 tracking-tight mb-2 group-hover:scale-105 transition-transform">
+              <div className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#800020] dark:text-[#E5B869] tracking-tight mb-2 group-hover:scale-105 transition-transform">
                 {stat.prefix || ""}
                 {language === "en"
                   ? stat.value.toLocaleString("en-IN")

@@ -50,31 +50,31 @@ export function CTASection() {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-14 sm:py-20 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800 font-marathi-body transition-colors">
+    <section ref={sectionRef} className="relative py-14 sm:py-20 bg-[#FAF6EE] dark:bg-[#120B0D] font-marathi-body transition-colors">
       <div className="section max-w-4xl mx-auto px-4 sm:px-6">
         
         {/* Clean Pavilion Card */}
-        <div className="relative rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-7 sm:p-12 shadow-sm text-center">
+        <div className="relative rounded-3xl border border-[#E5DAC6] dark:border-[#2C1E23] bg-white dark:bg-[#1C1216] p-7 sm:p-12 shadow-sm text-center">
           
           {/* Main Headline */}
-          <h2 className="font-marathi-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-900 dark:text-zinc-100 leading-tight mb-4">
+          <h2 className="font-marathi-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1E1915] dark:text-[#FAF2E8] leading-tight mb-4">
             {content.headline[lang]}
           </h2>
 
           {/* Supporting Description */}
-          <p className="text-xs sm:text-sm md:text-base text-zinc-600 dark:text-zinc-400 font-medium leading-relaxed max-w-2xl mx-auto mb-8">
+          <p className="text-xs sm:text-sm md:text-base text-[#5C4E42] dark:text-[#C4B4A6] font-normal leading-relaxed max-w-2xl mx-auto mb-8">
             {content.description[lang]}
           </p>
 
           {/* Office Hours & Physical Address */}
-          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-500 dark:text-zinc-400 font-medium mb-8">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-[#6B5A4D] dark:text-[#B8A699] font-medium mb-8">
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500" />
+              <Clock className="w-3.5 h-3.5 text-[#800020] dark:text-[#E5B869]" />
               <span>{content.timing[lang]}</span>
             </span>
-            <span className="text-zinc-300 dark:text-zinc-700">|</span>
+            <span className="text-[#D8CCB8] dark:text-[#3A2A2F]">|</span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500" />
+              <MapPin className="w-3.5 h-3.5 text-[#800020] dark:text-[#E5B869]" />
               <span>{content.location[lang]}</span>
             </span>
           </div>

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { BLUR_PLACEHOLDER } from "@/lib/image-utils";
 import { useLanguage } from "@/context/language-context";
+import { hapticTap } from "@/lib/haptics";
 
 interface Framer3DBookProps {
   title: string;
@@ -147,7 +148,8 @@ export function Framer3DBook({
 
   return (
     <div
-      onClick={(e) => {
+      onClick={() => {
+        hapticTap();
         setIsHovered((prev) => !prev);
         onClick?.();
       }}
@@ -171,9 +173,10 @@ export function Framer3DBook({
             : "0px 2px 8px rgba(0, 0, 0, 0.14)",
         }}
         animate={{
-          scale: isHovered ? 1.04 : 1,
+          scale: isHovered ? 1.035 : 1,
+          y: isHovered ? -2 : 0,
         }}
-        transition={{ type: "spring", bounce: 0.1, duration: 0.5 }}
+        transition={{ type: "spring", stiffness: 260, damping: 28, mass: 0.85 }}
       >
         {/* Stacked Paper Fore-Edge (visible thickness on the right edge) */}
         <div
@@ -320,7 +323,7 @@ export function Framer3DBook({
           animate={{
             rotateY: isHovered ? -68 : 0,
           }}
-          transition={{ type: "spring", bounce: 0, duration: 0.6 }}
+          transition={{ type: "spring", stiffness: 220, damping: 26, mass: 0.9 }}
         >
           {/* Inside Front Endpaper (visible on the back of the opened cover) */}
           <div

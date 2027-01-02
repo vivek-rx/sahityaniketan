@@ -250,7 +250,7 @@ export function HeroCarousel() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-5">
           <div className="flex items-center gap-3">
             <span className="hidden sm:block h-6 w-1.5 rounded-full bg-gradient-to-b from-[#800020] to-[#E5B869]" />
-            <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-[#FAF2E8] font-marathi-heading">
+            <h2 className="text-base sm:text-lg font-bold text-[#1E1915] dark:text-[#FAF2E8] font-marathi-heading">
               {language === "mr"
                 ? "साहित्य निकेतनची झलक"
                 : language === "hi"
@@ -277,7 +277,7 @@ export function HeroCarousel() {
         </div>
 
         {/* Untitled UI Carousel Card Container */}
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-sm bg-white dark:bg-zinc-900">
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E5DAC6] dark:border-[#2C1E23] shadow-sm bg-white dark:bg-[#1C1216]">
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex transform-gpu will-change-transform">
               {slides.map((slide, idx) => {
@@ -322,22 +322,22 @@ export function HeroCarousel() {
                             {tagText}
                           </span>
 
-                          <span className="flex items-center gap-1 text-[11px] text-gray-200 font-marathi-body bg-black/50 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-white/10">
+                          <span className="flex items-center gap-1 text-[11px] text-[#EFE5D9] font-marathi-body bg-black/50 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-white/10">
                             <Calendar className="h-3 w-3 text-[#E5B869]" />
                             <span>{dateText}</span>
                           </span>
 
-                          <span className="flex items-center gap-1 text-[11px] text-gray-200 font-marathi-body bg-black/50 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-white/10 hidden md:flex">
+                          <span className="flex items-center gap-1 text-[11px] text-[#EFE5D9] font-marathi-body bg-black/50 backdrop-blur-xs px-2.5 py-0.5 rounded-full border border-white/10 hidden md:flex">
                             <MapPin className="h-3 w-3 text-[#F4D98C]" />
                             <span>{locationText}</span>
                           </span>
                         </div>
 
-                        <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-white leading-tight font-marathi-heading drop-shadow-md">
+                        <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#FFF9F0] leading-tight font-marathi-heading drop-shadow-md">
                           {titleText}
                         </h3>
 
-                        <p className="text-xs sm:text-sm text-gray-200 line-clamp-2 leading-relaxed font-marathi-body">
+                        <p className="text-xs sm:text-sm text-[#EFE5D9] line-clamp-2 leading-relaxed font-marathi-body">
                           {subtitleText}
                         </p>
                       </motion.div>
@@ -431,7 +431,7 @@ export function HeroCarousel() {
       {/* YouTube / Adaptive Video Modal Player */}
       {activeVideoUrl && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden shadow-2xl border border-gray-800">
+          <div className="relative w-full max-w-4xl bg-black rounded-2xl overflow-hidden shadow-2xl border border-[#3A2A2F]">
             <button
               onClick={() => setActiveVideoUrl(null)}
               className="absolute top-3 right-3 z-20 h-9 w-9 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center text-sm font-bold cursor-pointer"
