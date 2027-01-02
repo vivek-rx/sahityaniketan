@@ -31,10 +31,28 @@ export async function getAlbumWithItems(albumId: string) {
   return data;
 }
 
+const ALBUM_COLUMNS = new Set([
+  "title",
+  "description",
+  "cover_url",
+  "event_id",
+  "is_archived",
+  "display_order",
+]);
+
+function pickAlbumPayload(input: Record<string, unknown>) {
+  const clean: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(input)) {
+    if (ALBUM_COLUMNS.has(key)) clean[key] = value;
+  }
+  return clean;
+}
+
 export async function createAlbum(input: Omit<GalleryAlbum, "id" | "created_at" | "updated_at">) {
   await requireAdmin();
   const supabase = createAdminClient() as any;
-  const { data, error } = await supabase.from("gallery_albums").insert(input).select().maybeSingle();
+  const payload = pickAlbumPayload(input as Record<string, unknown>);
+  const { data, error } = await supabase.from("gallery_albums").insert(payload).select().maybeSingle();
   if (error) throw new Error(error.message);
   let row = data as any;
   if (!row) {
@@ -48,7 +66,8 @@ export async function createAlbum(input: Omit<GalleryAlbum, "id" | "created_at" 
 export async function updateAlbum(id: string, input: Partial<GalleryAlbum>) {
   await requireAdmin();
   const supabase = createAdminClient() as any;
-  const { data, error } = await supabase.from("gallery_albums").update(input).eq("id", id).select().maybeSingle();
+  const payload = pickAlbumPayload(input as Record<string, unknown>);
+  const { data, error } = await supabase.from("gallery_albums").update(payload).eq("id", id).select().maybeSingle();
   if (error) throw new Error(error.message);
   let row = data as any;
   if (!row) {

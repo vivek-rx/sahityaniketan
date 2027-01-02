@@ -1,218 +1,24 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  IconCalendarStats,
-  IconDeviceDesktopAnalytics,
-  IconFingerprint,
-  IconGauge,
-  IconHome2,
-  IconSettings,
-  IconUser,
-  IconLogout,
-  IconExternalLink,
-  IconChevronLeft,
-  IconChevronRight,
-} from "@tabler/icons-react";
+import { ExternalLink, Languages, LogOut } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useAdminLanguage } from "@/context/admin-language-context";
+import { ADMIN_NAV_GROUPS } from "@/components/admin/admin-nav-config";
 import { cn } from "@/lib/utils";
-import classes from "./DoubleNavbar.module.css";
 
-// ── Mantine Compatible UI Primitives ──
-
-export function UnstyledButton({
-  children,
-  className,
-  onClick,
-  "data-active": dataActive,
-  "aria-label": ariaLabel,
-  ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  "data-active"?: boolean | string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={className}
-      data-active={dataActive}
-      aria-label={ariaLabel}
-      {...props}
-    >
-      {children}
-    </button>
-  );
-}
-
-export function Tooltip({
-  label,
-  children,
-}: {
-  label: string;
-  position?: "right" | "top" | "bottom" | "left";
-  withArrow?: boolean;
-  transitionProps?: Record<string, unknown>;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="relative group flex items-center justify-center">
-      {children}
-      <span className={classes.tooltip}>{label}</span>
-    </div>
-  );
-}
-
-export function Title({
-  order = 4,
-  className,
-  children,
-}: {
-  order?: 1 | 2 | 3 | 4 | 5 | 6;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  const Component = `h${order}` as React.ElementType;
-  return <Component className={className}>{children}</Component>;
-}
-
-export function MantineLogo({
-  type = "mark",
-  size = 30,
-}: {
-  type?: "mark" | "full";
-  size?: number;
-}) {
-  return (
-    <div
-      style={{ width: size, height: size }}
-      className="rounded-xl bg-gradient-to-br from-[#800020] to-[#4A050E] dark:from-[#E5B869] dark:to-[#B8860B] flex items-center justify-center shadow-sm text-white"
-      title="साहित्य निकेतन ग्रंथालय"
-    >
-      <svg
-        width={size * 0.65}
-        height={size * 0.65}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
-        <path d="M6 6h10" />
-        <path d="M6 10h10" />
-      </svg>
-    </div>
-  );
-}
-
-// ── Navigation Mockdata & Real Routing ──
-
-export interface NavSectionItem {
-  icon: React.ElementType;
-  label: string;
-}
-
-export const mainLinksMockdata: NavSectionItem[] = [
-  { icon: IconGauge, label: "Dashboard" },
-  { icon: IconCalendarStats, label: "Content" },
-  { icon: IconUser, label: "Community" },
-  { icon: IconHome2, label: "Website" },
-];
-
-interface SubLinkItem {
-  label: string;
-  href?: string;
-  badge?: string;
-}
-
-export const CATEGORY_LINKS: Record<string, SubLinkItem[]> = {
-  Dashboard: [
-    { label: "Overview", href: "/admin" },
-    { label: "Notice Board", href: "/admin/noticeboard" },
-    { label: "Carousel Slides", href: "/admin/carousel" },
-    { label: "Photo Gallery", href: "/admin/gallery" },
-    { label: "Committee Photos", href: "/admin/committee" },
-    { label: "Stories (साहित्य संचित)", href: "/admin/stories" },
-    { label: "Testimonials (अभिप्राय)", href: "/admin/testimonials" },
-  ],
-  Content: [
-    { label: "Notice Board", href: "/admin/noticeboard", badge: "Live" },
-    { label: "Carousel Manager", href: "/admin/carousel" },
-    { label: "Gallery Albums", href: "/admin/gallery" },
-    { label: "Books (पुस्तके)", href: "/admin/books" },
-    { label: "Authors (लेखक)", href: "/admin/authors" },
-    { label: "Sahitya Sanchit Stories", href: "/admin/stories" },
-    { label: "Choice Awards (पुरस्कार)", href: "/admin/awards" },
-  ],
-  Community: [
-    { label: "Testimonials", href: "/admin/testimonials" },
-    { label: "Trustees & Staff", href: "/about/trustees" },
-  ],
-  Website: [
-    { label: "Public Website", href: "/" },
-    { label: "Library Catalogue", href: "/catalogue" },
-    { label: "Events & News", href: "/events" },
-    { label: "Choice Awards (मतदान)", href: "/awards" },
-    { label: "Member Portal", href: "/login" },
-  ],
-};
-
+/**
+ * Single, always-labeled, warm heritage sidebar for Sahitya Niketan Admin.
+ * Replaces the confusing icon-only DoubleNavbar and removes every duplicate link.
+ */
 export function DoubleNavbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { lang, toggleLang } = useAdminLanguage();
-
-  // Determine active section based on current pathname
-  const getInitialActive = () => {
-    if (pathname.includes("carousel") || pathname.includes("gallery") || pathname.includes("noticeboard") || pathname.includes("stories") || pathname.includes("awards") || pathname.includes("committee") || pathname.includes("books") || pathname.includes("authors")) {
-      return "Content";
-    }
-    if (pathname.includes("testimonials")) return "Community";
-    return "Dashboard";
-  };
-
-  const [active, setActive] = useState<string>(getInitialActive);
-  const [activeLink, setActiveLink] = useState<string>("Overview");
-  const [isCollapsed, setIsCollapsed] = useState(false);
-
-  // Sync active states when pathname changes
-  useEffect(() => {
-    if (pathname === "/admin") {
-      setActive("Dashboard");
-      setActiveLink("Overview");
-    } else if (pathname === "/admin/noticeboard") {
-      setActive("Content");
-      setActiveLink("Notice Board");
-    } else if (pathname === "/admin/carousel") {
-      setActive("Content");
-      setActiveLink("Carousel Manager");
-    } else if (pathname === "/admin/gallery") {
-      setActive("Content");
-      setActiveLink("Gallery Albums");
-    } else if (pathname === "/admin/stories") {
-      setActive("Content");
-      setActiveLink("Sahitya Sanchit Stories");
-    } else if (pathname === "/admin/awards") {
-      setActive("Content");
-      setActiveLink("Choice Awards (पुरस्कार)");
-    } else if (pathname === "/admin/books") {
-      setActive("Content");
-      setActiveLink("Books (पुस्तके)");
-    } else if (pathname === "/admin/authors") {
-      setActive("Content");
-      setActiveLink("Authors (लेखक)");
-    } else if (pathname === "/admin/committee") {
-      setActive("Content");
-      setActiveLink("Committee Photos");
-    } else if (pathname === "/admin/testimonials") {
-      setActive("Community");
-      setActiveLink("Testimonials");
-    }
-  }, [pathname]);
+  const isMr = lang === "mr";
 
   const handleSignOut = async () => {
     const supabase = createClient();
@@ -221,143 +27,119 @@ export function DoubleNavbar() {
     router.refresh();
   };
 
-  const handleLinkClick = (event: React.MouseEvent, item: SubLinkItem) => {
-    setActiveLink(item.label);
-  };
-
-  // Render left icon buttons
-  const mainLinks = mainLinksMockdata.map((link) => (
-    <Tooltip
-      label={link.label}
-      position="right"
-      withArrow
-      transitionProps={{ duration: 0 }}
-      key={link.label}
-    >
-      <UnstyledButton
-        onClick={() => {
-          setIsCollapsed(false);
-          setActive(link.label);
-          const firstSub = CATEGORY_LINKS[link.label]?.[0]?.label;
-          if (firstSub) setActiveLink(firstSub);
-        }}
-        className={classes.mainLink}
-        data-active={link.label === active || undefined}
-        aria-label={link.label}
-      >
-        <link.icon size={22} stroke={1.5} />
-      </UnstyledButton>
-    </Tooltip>
-  ));
-
-  // Determine which sub-links to display for the active section
-  const currentSubLinks: SubLinkItem[] = CATEGORY_LINKS[active] || CATEGORY_LINKS.Dashboard;
-
-  const links = currentSubLinks.map((item) => {
-    const isCurrentActive =
-      activeLink === item.label ||
-      (item.href && item.href !== "/admin" && pathname === item.href) ||
-      (item.href === "/admin" && pathname === "/admin" && activeLink === item.label);
-
-    return (
-      <Link
-        key={item.label}
-        href={item.href || "/admin"}
-        className={classes.link}
-        data-active={isCurrentActive || undefined}
-        onClick={(e) => handleLinkClick(e, item)}
-      >
-        <span className="truncate">{item.label}</span>
-        {item.badge && (
-          <span className="ml-2 px-1.5 py-0.5 text-[10px] font-extrabold rounded-md bg-[#800020] text-white">
-            {item.badge}
-          </span>
-        )}
-      </Link>
-    );
-  });
-
   return (
-    <nav className={cn(classes.navbar, "hidden md:flex")}>
-      <div className={classes.wrapper}>
-        {/* Left Column: Icons & Brand Mark */}
-        <div className={classes.aside}>
-          <div className={classes.logo}>
-            <Link href="/admin" aria-label="Sahitya Niketan Admin">
-              <MantineLogo type="mark" size={36} />
-            </Link>
+    <aside className="hidden w-64 shrink-0 flex-col border-r border-[#E5DDD0] bg-[#FFFCF6] dark:border-[#2C1E23] dark:bg-[#170F12] lg:flex sticky top-0 h-screen">
+      {/* Brand Header */}
+      <div className="flex items-center gap-3 border-b border-[#EFE7D8] px-5 py-4 dark:border-[#2C1E23]">
+        <Link href="/admin" className="flex items-center gap-3 min-w-0">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A059]/45 bg-[#FAF4E8] p-1 shadow-2xs">
+            <Image
+              src="/images/logo.png"
+              alt="Sahitya Niketan"
+              width={32}
+              height={32}
+              className="h-full w-full object-contain"
+            />
           </div>
-
-          <div className="flex-1 flex flex-col items-center">{mainLinks}</div>
-
-          {/* Bottom Aside Actions: Language toggle & Quick Public Exit */}
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col items-center gap-1">
-            <Tooltip label={lang === "mr" ? "English Admin" : "मराठी अ‍ॅडमिन"}>
-              <button
-                type="button"
-                onClick={toggleLang}
-                className={classes.mainLink}
-                aria-label="Language"
-              >
-                <span className="text-[11px] font-black">{lang.toUpperCase()}</span>
-              </button>
-            </Tooltip>
-
-            <Tooltip label="Public Website">
-              <Link
-                href="/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={classes.mainLink}
-                aria-label="Public Website"
-              >
-                <IconExternalLink size={20} stroke={1.5} />
-              </Link>
-            </Tooltip>
-
-            <Tooltip label="Sign Out">
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className={cn(classes.mainLink, "hover:text-red-500! dark:hover:text-red-400!")}
-                aria-label="Sign Out"
-              >
-                <IconLogout size={20} stroke={1.5} />
-              </button>
-            </Tooltip>
+          <div className="min-w-0">
+            <p className="truncate font-marathi-heading text-sm font-extrabold text-[#5A0A1A] dark:text-[#FAF2E8]">
+              {isMr ? "साहित्य निकेतन" : "Sahitya Niketan"}
+            </p>
+            <p className="truncate text-[11px] font-medium text-[#7A6858] dark:text-[#B8A699]">
+              {isMr ? "ग्रंथालय व्यवस्थापन" : "Library Admin"}
+            </p>
           </div>
-        </div>
-
-        {/* Right Column: Section Header & Sub-links */}
-        <div className={cn(classes.main, isCollapsed && classes.mainCollapsed)}>
-          <Title order={4} className={classes.title}>
-            <span>{active}</span>
-            <div className="flex items-center gap-1">
-              <span className="text-[10px] lowercase text-slate-400 font-mono tracking-normal">
-                {currentSubLinks.length} items
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsCollapsed(true)}
-                title="Collapse Panel"
-                className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors ml-1 cursor-pointer"
-                aria-label="Collapse panel"
-              >
-                <IconChevronLeft size={14} />
-              </button>
-            </div>
-          </Title>
-
-          <div className="flex-1 space-y-0.5">{links}</div>
-
-          {/* Footer note in secondary column */}
-          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-400 dark:text-slate-500 font-medium flex items-center justify-between">
-            <span>साहित्य निकेतन</span>
-            <span className="text-[10px] font-mono">v1.2</span>
-          </div>
-        </div>
+        </Link>
       </div>
-    </nav>
+
+      {/* Grouped Navigation — every page appears once, clearly labeled */}
+      <nav
+        aria-label={isMr ? "प्रशासक विभाग" : "Admin sections"}
+        className="flex-1 space-y-6 overflow-y-auto px-3 py-5"
+      >
+        {ADMIN_NAV_GROUPS.map((group) => (
+          <div key={group.id}>
+            <p
+              className={cn(
+                "mb-2 px-3 font-bold text-[#8A7968] dark:text-[#A99888]",
+                isMr ? "text-xs" : "text-[11px] uppercase tracking-[0.14em]"
+              )}
+            >
+              {isMr ? group.titleMr : group.titleEn}
+            </p>
+            <ul className="space-y-0.5">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const active = item.exact
+                  ? pathname === item.href
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className={cn(
+                        "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors",
+                        active
+                          ? "bg-[#800020] text-[#FFF9F0] shadow-xs"
+                          : "text-[#3A2D24] hover:bg-[#F3ECE3] hover:text-[#800020] dark:text-[#E5D7C8] dark:hover:bg-[#24171C] dark:hover:text-[#E5B869]"
+                      )}
+                    >
+                      <Icon
+                        className={cn(
+                          "h-4 w-4 shrink-0",
+                          active
+                            ? "text-[#F4D98C]"
+                            : "text-[#8A7968] dark:text-[#A99888]"
+                        )}
+                      />
+                      <span className="truncate">
+                        {isMr ? item.labelMr : item.labelEn}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      {/* Bottom Controls — ONE Language Toggle, ONE View Website, ONE Sign Out */}
+      <div className="space-y-1.5 border-t border-[#EFE7D8] p-3 dark:border-[#2C1E23]">
+        <button
+          type="button"
+          onClick={toggleLang}
+          className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs font-bold text-[#3A2D24] transition-colors hover:bg-[#F3ECE3] dark:text-[#E5D7C8] dark:hover:bg-[#24171C]"
+        >
+          <span className="flex items-center gap-2.5">
+            <Languages className="h-4 w-4 text-[#800020] dark:text-[#E5B869]" />
+            <span>{isMr ? "भाषा बदला" : "Language"}</span>
+          </span>
+          <span className="rounded-md bg-[#F3ECE3] px-2 py-0.5 text-[11px] font-bold text-[#800020] dark:bg-[#2C1E23] dark:text-[#E5B869]">
+            {isMr ? "English" : "मराठी"}
+          </span>
+        </button>
+
+        <Link
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-[#3A2D24] transition-colors hover:bg-[#F3ECE3] hover:text-[#800020] dark:text-[#E5D7C8] dark:hover:bg-[#24171C] dark:hover:text-[#E5B869]"
+        >
+          <ExternalLink className="h-4 w-4 text-[#8A7968] dark:text-[#A99888]" />
+          <span>{isMr ? "मुख्य संकेतस्थळ पहा" : "View Website"}</span>
+        </Link>
+
+        <button
+          type="button"
+          onClick={handleSignOut}
+          className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-bold text-red-700 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
+        >
+          <LogOut className="h-4 w-4" />
+          <span>{isMr ? "बाहेर पडा" : "Sign Out"}</span>
+        </button>
+      </div>
+    </aside>
   );
 }
 

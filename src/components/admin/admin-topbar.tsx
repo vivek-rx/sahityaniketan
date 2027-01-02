@@ -1,66 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  LogOut,
-  Menu,
-  UserCheck,
-  BookOpen,
-  LayoutDashboard,
-  Layers,
-  Megaphone,
-  ExternalLink,
-  Globe,
-  UploadCloud,
-  Languages,
-} from "lucide-react";
+import { useState } from "react";
+import { ExternalLink, Languages, LogOut, Menu } from "lucide-react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
+import { ADMIN_NAV_GROUPS } from "@/components/admin/admin-nav-config";
 import { cn } from "@/lib/utils";
 import { useAdminLanguage } from "@/context/admin-language-context";
-import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { SITE_EMAIL } from "@/lib/site";
 
 interface AdminTopbarProps {
   title?: string;
   subtitle?: string;
+  actions?: React.ReactNode;
 }
 
-export function AdminTopbar({ title, subtitle }: AdminTopbarProps) {
+/**
+ * Slim, calm AdminTopbar.
+ * Desktop keeps only page title + subtitle (+ optional page actions);
+ * all global actions live ONCE in the sidebar.
+ * Mobile uses the exact same ADMIN_NAV_GROUPS drawer — zero missing pages.
+ */
+export function AdminTopbar({ title, subtitle, actions }: AdminTopbarProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const [adminEmail, setAdminEmail] = useState(SITE_EMAIL);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { lang, toggleLang, t } = useAdminLanguage();
-
-  const NAV_ITEMS = [
-    { href: "/admin", label: t.navDashboard, sublabel: t.navDashboardSub, icon: LayoutDashboard },
-    { href: "/admin/noticeboard", label: t.navNotices, sublabel: t.navNoticesSub, icon: Megaphone },
-    { href: "/admin/gallery", label: t.navGallery, sublabel: t.navGallerySub, icon: UploadCloud },
-    { href: "/admin/carousel", label: t.navCarousel, sublabel: t.navCarouselSub, icon: Layers },
-    {
-      href: "/admin/books",
-      label: lang === "mr" ? "पुस्तके व ग्रंथ" : "Books",
-      sublabel: lang === "mr" ? "ग्रंथ जोडा / दुरुस्त करा" : "Add & Edit Books",
-      icon: BookOpen,
-    },
-    {
-      href: "/admin/authors",
-      label: lang === "mr" ? "लेखक" : "Authors",
-      sublabel: lang === "mr" ? "लेखक जोडा / फोटो" : "Add Authors & Photos",
-      icon: UserCheck,
-    },
-    { href: "/catalogue", label: t.navCatalogue, sublabel: t.navCatalogueSub, icon: BookOpen, external: true },
-  ];
-
-  useEffect(() => {
-    createClient().auth.getUser().then(({ data }) => {
-      if (data.user?.email) setAdminEmail(data.user.email);
-    });
-  }, []);
+  const { lang, toggleLang } = useAdminLanguage();
+  const isMr = lang === "mr";
 
   const handleSignOut = async () => {
     const supabase = createClient();
@@ -70,170 +38,139 @@ export function AdminTopbar({ title, subtitle }: AdminTopbarProps) {
   };
 
   return (
-    <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-xs shrink-0 sticky top-0 z-30 font-sans">
-      {/* Upper Bar: Brand + Language Switcher + User Info + Website Link */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
-        {/* Left: Mobile trigger & Library Title */}
-        <div className="flex items-center gap-3 min-w-0">
+    <header className="sticky top-0 z-30 shrink-0 border-b border-[#E5DDD0] bg-[#FFFCF6]/95 backdrop-blur-md dark:border-[#2C1E23] dark:bg-[#170F12]/95">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-3">
+          {/* Mobile Navigation Drawer */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
-              aria-label={t.menuOpen}
-              className="lg:hidden p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-800 dark:text-slate-200 cursor-pointer"
+              aria-label={isMr ? "मेनू उघडा" : "Open menu"}
+              className="cursor-pointer rounded-xl border border-[#DFD4C4] bg-white p-2 text-[#3A2D24] transition-colors hover:bg-[#F3ECE3] dark:border-[#3A2A2F] dark:bg-[#22161B] dark:text-[#FAF2E8] lg:hidden"
             >
-              <Menu className="h-6 w-6" />
+              <Menu className="h-5 w-5" />
             </SheetTrigger>
-            <SheetContent side="left" className="w-80 bg-slate-950 text-white border-r border-slate-800 p-0 flex flex-col">
-              <SheetTitle className="sr-only">Admin Navigation Menu</SheetTitle>
-              <div className="flex items-center gap-3 px-6 py-5 border-b border-slate-800">
-                <Image
-                  src="/images/logo.png"
-                  alt="Sahitya Niketan Logo"
-                  width={42}
-                  height={42}
-                  className="h-10 w-10 object-contain shrink-0 drop-shadow-sm rounded-full"
-                />
+            <SheetContent
+              side="left"
+              className="flex w-72 flex-col border-r border-[#E5DDD0] bg-[#FFFCF6] p-0 text-[#1E1915] dark:border-[#2C1E23] dark:bg-[#170F12] dark:text-[#FAF2E8]"
+            >
+              <SheetTitle className="sr-only">
+                {isMr ? "प्रशासक मेनू" : "Admin Menu"}
+              </SheetTitle>
+
+              <div className="flex items-center gap-3 border-b border-[#EFE7D8] px-5 py-4 dark:border-[#2C1E23]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A059]/45 bg-[#FAF4E8] p-1">
+                  <Image
+                    src="/images/logo.png"
+                    alt="Sahitya Niketan"
+                    width={32}
+                    height={32}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
                 <div>
-                  <p className="font-extrabold text-base text-white leading-tight">{t.adminTitle}</p>
-                  <p className="text-xs text-slate-400 font-medium">{t.cmsPortal}</p>
+                  <p className="font-marathi-heading text-sm font-extrabold text-[#5A0A1A] dark:text-[#FAF2E8]">
+                    {isMr ? "साहित्य निकेतन" : "Sahitya Niketan"}
+                  </p>
+                  <p className="text-[11px] font-medium text-[#7A6858] dark:text-[#B8A699]">
+                    {isMr ? "ग्रंथालय व्यवस्थापन" : "Library Admin"}
+                  </p>
                 </div>
               </div>
 
-              {/* Mobile Language Toggle */}
-              <div className="p-4 border-b border-slate-800">
-                <button
-                  onClick={toggleLang}
-                  className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm cursor-pointer transition-colors"
-                >
-                  <span className="flex items-center gap-2">
-                    <Languages className="h-4 w-4 text-[#E5B869]" />
-                    <span>{lang === "mr" ? "भाषा" : "Language"}</span>
-                  </span>
-                  <span className="bg-[#800020] px-2.5 py-0.5 rounded-md text-xs font-black">
-                    {lang === "mr" ? "मराठी" : "English"}
-                  </span>
-                </button>
-              </div>
-
-              <nav className="flex-1 overflow-y-auto p-4 space-y-2">
-                {NAV_ITEMS.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      target={item.external ? "_blank" : undefined}
-                      onClick={() => setMobileOpen(false)}
+              <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+                {ADMIN_NAV_GROUPS.map((group) => (
+                  <div key={group.id}>
+                    <p
                       className={cn(
-                        "flex items-center gap-3 rounded-xl px-4 py-3 text-base font-bold transition-all",
-                        isActive
-                          ? "bg-[#800020] text-white shadow-sm"
-                          : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                        "mb-1.5 px-3 font-bold text-[#8A7968] dark:text-[#A99888]",
+                        isMr ? "text-xs" : "text-[11px] uppercase tracking-[0.14em]"
                       )}
                     >
-                      <Icon className="h-5 w-5 shrink-0" />
-                      <div>
-                        <div>{item.label}</div>
-                        <div className="text-xs opacity-75 font-normal">{item.sublabel}</div>
-                      </div>
-                    </Link>
-                  );
-                })}
+                      {isMr ? group.titleMr : group.titleEn}
+                    </p>
+                    <ul className="space-y-0.5">
+                      {group.items.map((item) => {
+                        const Icon = item.icon;
+                        const active = item.exact
+                          ? pathname === item.href
+                          : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                        return (
+                          <li key={item.href}>
+                            <Link
+                              href={item.href}
+                              onClick={() => setMobileOpen(false)}
+                              className={cn(
+                                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors",
+                                active
+                                  ? "bg-[#800020] text-[#FFF9F0]"
+                                  : "text-[#3A2D24] hover:bg-[#F3ECE3] dark:text-[#E5D7C8] dark:hover:bg-[#24171C]"
+                              )}
+                            >
+                              <Icon
+                                className={cn(
+                                  "h-4 w-4 shrink-0",
+                                  active ? "text-[#F4D98C]" : "text-[#8A7968]"
+                                )}
+                              />
+                              <span>{isMr ? item.labelMr : item.labelEn}</span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
               </nav>
 
-              <div className="border-t border-slate-800 p-4">
+              <div className="space-y-1.5 border-t border-[#EFE7D8] p-3 dark:border-[#2C1E23]">
                 <button
+                  type="button"
+                  onClick={toggleLang}
+                  className="flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-xs font-bold hover:bg-[#F3ECE3] dark:hover:bg-[#24171C]"
+                >
+                  <span className="flex items-center gap-2">
+                    <Languages className="h-4 w-4 text-[#800020] dark:text-[#E5B869]" />
+                    <span>{isMr ? "भाषा बदला" : "Language"}</span>
+                  </span>
+                  <span className="rounded bg-[#F3ECE3] px-2 py-0.5 text-[11px] text-[#800020] dark:bg-[#2C1E23] dark:text-[#E5B869]">
+                    {isMr ? "English" : "मराठी"}
+                  </span>
+                </button>
+                <Link
+                  href="/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold hover:bg-[#F3ECE3] dark:hover:bg-[#24171C]"
+                >
+                  <ExternalLink className="h-4 w-4 text-[#8A7968]" />
+                  <span>{isMr ? "मुख्य संकेतस्थळ पहा" : "View Website"}</span>
+                </Link>
+                <button
+                  type="button"
                   onClick={handleSignOut}
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-red-950/60 hover:bg-red-900 border border-red-800/60 py-3 text-red-200 text-sm font-bold transition-colors cursor-pointer"
+                  className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
                 >
                   <LogOut className="h-4 w-4" />
-                  <span>{t.signOut}</span>
+                  <span>{isMr ? "बाहेर पडा" : "Sign Out"}</span>
                 </button>
               </div>
             </SheetContent>
           </Sheet>
 
-          <div className="flex items-center gap-3">
-            <Link href="/admin" className="shrink-0 group">
-              <Image
-                src="/images/logo.png"
-                alt="Sahitya Niketan Logo"
-                width={40}
-                height={40}
-                className="h-10 w-10 object-contain drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
-              />
-            </Link>
-            <div>
-              <div className="flex items-center gap-2">
-                <Link href="/admin" className="font-black text-lg sm:text-xl text-[#800020] dark:text-rose-400 tracking-tight hover:opacity-90">
-                  {t.adminTitle}
-                </Link>
-                <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700">
-                  CMS
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 hidden sm:block">
-                {subtitle || (lang === "mr" ? "प्रशासक नियंत्रण कक्ष • ग्रंथालय व्यवस्थापन" : "Admin Control Panel • Library Management")}
+          <div className="min-w-0">
+            <h1 className="truncate font-marathi-heading text-lg font-extrabold text-[#1E1915] dark:text-[#FAF2E8] sm:text-xl">
+              {title || (isMr ? "ग्रंथालय व्यवस्थापन" : "Library Admin")}
+            </h1>
+            {subtitle && (
+              <p className="truncate text-xs text-[#6B5A4D] dark:text-[#B8A699]">
+                {subtitle}
               </p>
-            </div>
+            )}
           </div>
         </div>
 
-        {/* Right: Language Switcher + View Website Link + Admin User + Logout */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          {/* LANGUAGE TOGGLE PILL (MARATHI <-> ENGLISH) */}
-          <button
-            onClick={toggleLang}
-            title={t.switchLang}
-            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-black transition-all cursor-pointer shadow-2xs"
-          >
-            <Languages className="h-4 w-4 text-[#800020] dark:text-rose-400" />
-            <span className="hidden sm:inline font-bold">
-              {lang === "mr" ? "मराठी" : "English"}
-            </span>
-            <span className="text-[11px] bg-[#800020] text-white px-2 py-0.5 rounded-md font-bold">
-              {lang === "mr" ? "EN" : "MR"}
-            </span>
-          </button>
-
-
-          {/* View Website */}
-          <Link
-            href="/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-[#800020] transition-colors shadow-2xs"
-            title="मुख्य संकेतस्थळ नवीन टॅबमध्ये उघडा"
-          >
-            <Globe className="h-4 w-4 text-[#800020] dark:text-rose-400" />
-            <span className="hidden sm:inline">{t.viewWebsite}</span>
-            <ExternalLink className="h-3.5 w-3.5 opacity-60" />
-          </Link>
-
-          {/* User Info & Logout */}
-          <div className="flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 shadow-2xs">
-            <div className="h-8 w-8 rounded-lg bg-[#800020] flex items-center justify-center text-white shrink-0">
-              <UserCheck className="h-4.5 w-4.5" />
-            </div>
-            <div className="hidden md:block">
-              <p className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-tight truncate max-w-[150px]">
-                {adminEmail}
-              </p>
-              <p className="text-[11px] text-[#800020] dark:text-rose-400 font-bold">{t.adminBadge}</p>
-            </div>
-            <button
-              onClick={handleSignOut}
-              className="ml-1 p-2 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors cursor-pointer"
-              title={t.signOut}
-            >
-              <LogOut className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
+        {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
       </div>
-
-      {/* Lower bar removed: the DoubleNavbar sidebar is the single CMS menu
-          (mobile keeps the hamburger sheet above). */}
     </header>
   );
 }

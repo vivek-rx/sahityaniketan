@@ -2,6 +2,7 @@
 
 import { AdminAuthGuard } from "@/components/admin/admin-auth-guard";
 import { AdminLanguageProvider } from "@/context/admin-language-context";
+import { AdminToastProvider } from "@/components/admin/admin-toast";
 import { DoubleNavbar } from "@/components/admin/double-navbar";
 import { usePathname } from "next/navigation";
 
@@ -17,10 +18,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <AdminAuthGuard>
       <AdminLanguageProvider>
-        <div className="min-h-screen bg-[#F8F9FA] dark:bg-slate-950 font-sans text-slate-900 dark:text-slate-100 flex">
-          <DoubleNavbar />
-          <div className="flex-1 min-w-0 flex flex-col">{children}</div>
-        </div>
+        <AdminToastProvider>
+          <div className="flex min-h-screen bg-[#FAF8F5] font-marathi-body text-[#1E1915] dark:bg-[#120B0D] dark:text-[#FAF2E8]">
+            <DoubleNavbar />
+            <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+          </div>
+        </AdminToastProvider>
       </AdminLanguageProvider>
     </AdminAuthGuard>
   );

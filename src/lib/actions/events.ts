@@ -43,10 +43,34 @@ export async function getPastEvents(limit = 6) {
   return data ?? [];
 }
 
+const EVENT_COLUMNS = new Set([
+  "title",
+  "title_marathi",
+  "description",
+  "event_date",
+  "event_time",
+  "location",
+  "image_url",
+  "video_url",
+  "attendees_count",
+  "is_featured",
+  "is_archived",
+  "display_order",
+]);
+
+function pickEventPayload(input: Record<string, unknown>) {
+  const clean: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(input)) {
+    if (EVENT_COLUMNS.has(key)) clean[key] = value;
+  }
+  return clean;
+}
+
 export async function createEvent(input: Omit<Event, "id" | "created_at" | "updated_at">) {
   await requireAdmin();
   const supabase = createAdminClient() as any;
-  const { data, error } = await supabase.from("events").insert(input).select().single();
+  const payload = pickEventPayload(input as Record<string, unknown>);
+  const { data, error } = await supabase.from("events").insert(payload).select().single();
   if (error) throw new Error(error.message);
   const row = data as any;
   await logAction("create", "event", row.id, row.title);
@@ -56,7 +80,8 @@ export async function createEvent(input: Omit<Event, "id" | "created_at" | "upda
 export async function updateEvent(id: string, input: Partial<Event>) {
   await requireAdmin();
   const supabase = createAdminClient() as any;
-  const { data, error } = await supabase.from("events").update(input).eq("id", id).select().single();
+  const payload = pickEventPayload(input as Record<string, unknown>);
+  const { data, error } = await supabase.from("events").update(payload).eq("id", id).select().single();
   if (error) throw new Error(error.message);
   const row = data as any;
   await logAction("update", "event", id, row.title);

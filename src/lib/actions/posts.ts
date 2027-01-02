@@ -44,6 +44,22 @@ export async function getPublishedPosts(limit = 20) {
   return data ?? [];
 }
 
+/** Read-only metadata fetch (does NOT increment view counter). */
+export async function getPostMetaBySlug(slug: string) {
+  const supabase = createPublicClient() as any;
+  const { data, error } = await supabase
+    .from("posts")
+    .select("id, title, slug, excerpt, thumbnail_url, category, published_at")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+  if (error || !data) return null;
+  return data as Pick<
+    Post,
+    "id" | "title" | "slug" | "excerpt" | "thumbnail_url" | "category" | "published_at"
+  >;
+}
+
 export async function getPostBySlug(slug: string) {
   const supabase = createPublicClient() as any;
   // maybeSingle() — a missing/unpublished slug is a normal 404, not a server
