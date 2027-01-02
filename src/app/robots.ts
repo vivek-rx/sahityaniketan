@@ -8,8 +8,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // admin & form-success areas aren't for search engines
-        disallow: ["/admin", "/admin/*", "/api/*"],
+        // Admin pages use `noindex` meta + X-Robots-Tag headers directly, so
+        // robots.txt doesn't advertise private paths.
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { verifyCloudflareAccessHeaders } from "@/lib/auth/cloudflare-access";
 
 export class UnauthorizedError extends Error {
   statusCode: number;
@@ -32,6 +33,15 @@ export async function requireAdmin(): Promise<{
   user: { id: string; email?: string };
   admin: VerifiedAdmin;
 }> {
+  // Layer 1: Cloudflare Zero Trust Access JWT (no-op until CF_ACCESS_* vars are set).
+  const cfResult = await verifyCloudflareAccessHeaders();
+  if (cfResult.enabled && !cfResult.ok) {
+    throw new UnauthorizedError(
+      `403 Forbidden: ${cfResult.reason || "Cloudflare Access verification failed."}`,
+      403
+    );
+  }
+
   let userId: string;
   let userEmail: string | undefined;
 
@@ -100,4 +110,32 @@ export async function requireAdmin(): Promise<{
       role: admin.role as AdminRole,
     },
   };
+}
+
+/**
+ * Enforces that the signed-in admin holds one of the allowed roles.
+ * Defaults to checking active admin membership first.
+ */
+export async function requireRole(allowedRoles: AdminRole[]) {
+  const result = await requireAdmin();
+  if (!allowedRoles.includes(result.admin.role)) {
+    throw new UnauthorizedError(
+      `403 Forbidden: Requires role ${allowedRoles.join(" or ")}.`,
+      403
+    );
+  }
+  return result;
+}
+
+/**
+ * Non-throwing helper for public pages / layout to detect whether the visitor
+ * is an active admin (returns null for normal public readers).
+ */
+export async function getCurrentAdminOptional(): Promise<VerifiedAdmin | null> {
+  try {
+    const { admin } = await requireAdmin();
+    return admin;
+  } catch {
+    return null;
+  }
 }
