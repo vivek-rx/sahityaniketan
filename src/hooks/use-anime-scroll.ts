@@ -47,8 +47,8 @@ export function useAnimeScroll<T extends HTMLElement = HTMLDivElement>(
     threshold = 0.12,
     delay = 0,
     repeat = false,
-    staggerDelay = 80,
-    duration = 700,
+    staggerDelay = 60,
+    duration = 620,
     childrenSelector = ":scope > *",
   } = options;
 
@@ -112,26 +112,26 @@ function applyInitialState(targets: HTMLElement[], preset: AnimePreset): void {
     switch (preset) {
       case "fade-up":
         t.style.opacity = "0";
-        t.style.transform = "translateY(24px)";
+        t.style.transform = "translateY(18px)";
         break;
       case "fade-in":
         t.style.opacity = "0";
         break;
       case "fade-left":
         t.style.opacity = "0";
-        t.style.transform = "translateX(-24px)";
+        t.style.transform = "translateX(-18px)";
         break;
       case "fade-right":
         t.style.opacity = "0";
-        t.style.transform = "translateX(24px)";
+        t.style.transform = "translateX(18px)";
         break;
       case "scale-up":
         t.style.opacity = "0";
-        t.style.transform = "scale(0.96)";
+        t.style.transform = "scale(0.97)";
         break;
       case "stagger":
         t.style.opacity = "0";
-        t.style.transform = "translateY(16px)";
+        t.style.transform = "translateY(14px)";
         break;
     }
   });
@@ -159,7 +159,7 @@ function playAnimation(
     case "fade-up":
       animate(targets, {
         opacity: [0, 1],
-        translateY: [24, 0],
+        translateY: [18, 0],
         duration: opts.duration,
         ease: easing,
         delay: delayVal,
@@ -169,7 +169,7 @@ function playAnimation(
     case "stagger":
       animate(targets, {
         opacity: [0, 1],
-        translateY: [16, 0],
+        translateY: [14, 0],
         duration: opts.duration,
         ease: easing,
         delay: delayVal,
@@ -188,7 +188,7 @@ function playAnimation(
     case "fade-left":
       animate(targets, {
         opacity: [0, 1],
-        translateX: [-24, 0],
+        translateX: [-18, 0],
         duration: opts.duration,
         ease: easing,
         delay: delayVal,
@@ -198,7 +198,7 @@ function playAnimation(
     case "fade-right":
       animate(targets, {
         opacity: [0, 1],
-        translateX: [24, 0],
+        translateX: [18, 0],
         duration: opts.duration,
         ease: easing,
         delay: delayVal,
@@ -208,7 +208,7 @@ function playAnimation(
     case "scale-up":
       animate(targets, {
         opacity: [0, 1],
-        scale: [0.96, 1],
+        scale: [0.97, 1],
         duration: opts.duration,
         ease: easing,
         delay: delayVal,

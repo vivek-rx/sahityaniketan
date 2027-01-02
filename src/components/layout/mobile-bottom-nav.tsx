@@ -52,7 +52,7 @@ export function MobileBottomNav() {
     },
     {
       icon: History,
-      label: language === "en" ? "History" : language === "hi" ? "इतिहास" : "इतिहास",
+      label: language === "en" ? "Intro" : language === "hi" ? "परिचय" : "परिचय",
       href: "/history",
       isActive: pathname.startsWith("/history"),
     },

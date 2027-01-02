@@ -2,7 +2,7 @@
 
 import React, { type FC, type ReactNode } from "react";
 import Link from "next/link";
-import { Library, UserPlus } from "lucide-react";
+import { Library, MapPin, UserPlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { WHATSAPP_URL } from "@/lib/constants";
 import {
@@ -13,16 +13,14 @@ import {
   YouTubeIcon,
 } from "@/components/ui/social-buttons";
 
-/**
- * Props for the Footer component.
- */
 export interface FooterStrings {
   linksTitle?: string;
   socialTitle?: string;
+  addressLabel?: string;
+  estLabel?: string;
   emailPlaceholder?: string;
   subscribeCta?: string;
   submittingCta?: string;
-  /** Text before the privacy-policy link inside the consent checkbox. */
   consentPrefix?: string;
   privacyLink?: string;
   successMsg?: string;
@@ -35,27 +33,21 @@ export interface FooterStrings {
 }
 
 export interface FooterProps extends React.HTMLAttributes<HTMLElement> {
-  /** The source URL for the company logo. */
   logoSrc: string;
-  /** The name of the company, displayed next to the logo. */
   companyName?: string;
-  /** A short description / mission statement for the library. */
   description?: string;
-  /** An array of objects for generating useful links. */
   usefulLinks?: { label: string; href: string }[];
-  /** Kept for backwards compatibility with the old newsletter form API. */
   newsletterTitle?: string;
-  /** Kept for backwards compatibility with the old newsletter form API. */
   onSubscribe?: (email: string, consent: boolean) => Promise<boolean>;
-  /** Localized strings for every fixed label in the footer. */
   strings?: FooterStrings;
   children?: ReactNode;
 }
 
-/** Marathi defaults (the library's primary language). */
 const DEFAULT_STRINGS: Required<FooterStrings> = {
   linksTitle: "उपयुक्त दुवे",
   socialTitle: "सोशल माध्यमे",
+  addressLabel: "मंडई बाजार रोड, अंबाजोगाई, जि. बीड — ४३१५१७",
+  estLabel: "स्थापना १ ऑगस्ट १९४५",
   emailPlaceholder: "ईमेल पत्ता प्रविष्ट करा...",
   subscribeCta: "सदस्य व्हा",
   submittingCta: "नोंदणी...",
@@ -100,12 +92,9 @@ const SOCIAL_LINKS = [
 ];
 
 /**
- * Editorial floating footer card.
- *
- * Layout follows the reference composition: brand mark + action badges on the
- * top row, a concise mission line, a single row of site links, then a hairline
- * divider with copyright and social icons. Colours are pulled from the site's
- * maroon / gold heritage palette so it belongs to the same design system.
+ * Full-bleed editorial heritage footer matching the Literary Spotlight banner:
+ * deep maroon/slate painterly canvas, subtle linen grain, antique-gold top rule,
+ * balanced brand/links columns, and clean bottom legal row.
  */
 export const Footer: FC<FooterProps> = ({
   logoSrc,
@@ -122,117 +111,146 @@ export const Footer: FC<FooterProps> = ({
   ...props
 }) => {
   const t = { ...DEFAULT_STRINGS, ...strings };
+  const rawYear = String(new Date().getFullYear());
+  const isDeva = /[\u0900-\u097F]/.test(t.copyright);
+  const year = isDeva
+    ? rawYear.replace(/\d/g, (d) => "०१२३४५६७८९"[Number(d)])
+    : rawYear;
 
   return (
     <footer
       className={cn(
-        "relative bg-[#FAF8F5] px-4 pb-28 pt-6 font-marathi-body transition-colors select-none dark:bg-[#120B0D] sm:px-6 lg:px-8 lg:pb-12",
+        "relative w-full overflow-hidden border-t border-[#E5B869]/35 bg-[#2A1519] text-[#FAF2E8] font-marathi-body select-none",
         className
       )}
       {...props}
     >
-      <div className="mx-auto max-w-[1320px]">
-        <div className="relative overflow-hidden rounded-[28px] border border-[#E5B869]/25 bg-gradient-to-br from-[#5A0A1A] via-[#450710] to-[#2B040A] px-6 py-9 text-[#FAF2E8] shadow-[0_28px_70px_-28px_rgba(70,10,20,0.65)] sm:rounded-[36px] sm:px-10 sm:py-11 lg:px-14 lg:py-12 dark:border-[#E5B869]/20 dark:from-[#2A0A10] dark:via-[#1B0609] dark:to-[#120406]">
-          {/* Warm gold ambient glow */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-24 -top-32 h-72 w-72 rounded-full bg-[#E5B869]/10 blur-3xl"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-32 -left-20 h-64 w-64 rounded-full bg-[#800020]/40 blur-3xl"
-          />
+      {/* Painterly atmospheric canvas — matches the Literary Spotlight banner */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 65% 85% at 82% 20%, rgba(164, 128, 86, 0.2) 0%, rgba(92, 46, 52, 0.36) 45%, rgba(30, 13, 16, 0.96) 100%), radial-gradient(ellipse 55% 70% at 15% 85%, rgba(112, 82, 84, 0.28) 0%, rgba(30, 13, 16, 0) 72%), linear-gradient(125deg, #2B1A1E 0%, #3E272C 45%, #2B161A 78%, #1A0B0E 100%)",
+        }}
+      />
+      {/* Subtle linen/canvas grain */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.055]"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(0deg, rgba(255,248,236,0.6) 0px, rgba(255,248,236,0.6) 1px, transparent 1px, transparent 4px), repeating-linear-gradient(90deg, rgba(255,248,236,0.4) 0px, rgba(255,248,236,0.4) 1px, transparent 1px, transparent 5px)",
+        }}
+      />
 
-          <div className="relative z-10">
-            {/* ── Top row: brand + action badges ── */}
-            <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-[#E5B869]/40 bg-[#FAF2E8] shadow-sm">
-                  <img
-                    src={logoSrc}
-                    alt={`${companyName} Logo`}
-                    className="h-10 w-10 object-contain"
-                  />
-                </span>
-                <span className="font-marathi-heading text-lg font-bold tracking-tight text-[#FFF9F0] sm:text-xl">
+      <div className="section relative z-10 pb-20 pt-12 sm:pt-14 lg:pb-10 lg:pt-16">
+        {/* Main Editorial Grid */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Brand, Mission & Location */}
+          <div className="lg:col-span-6">
+            <Link href="/" className="inline-flex items-center gap-3.5 group">
+              <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-[#E5B869]/45 bg-[#FAF4E8] shadow-sm">
+                <img
+                  src={logoSrc}
+                  alt={`${companyName} Logo`}
+                  className="h-10 w-10 object-contain"
+                />
+              </span>
+              <div>
+                <span className="block font-marathi-heading text-lg font-bold tracking-tight text-[#FFF9F0] transition-colors group-hover:text-[#E5B869] sm:text-xl">
                   {companyName}
                 </span>
+                <span className="block text-[11px] font-medium tracking-wide text-[#E5B869]/85">
+                  {t.estLabel}
+                </span>
               </div>
+            </Link>
 
-              <div className="flex flex-wrap items-center gap-2.5">
-                <Link
-                  href="/membership"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#E5B869]/30 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-[#F5EBDD] transition-colors hover:border-[#E5B869] hover:bg-[#E5B869] hover:text-[#3A040B]"
-                >
-                  <UserPlus className="h-4 w-4 text-[#E5B869] transition-colors group-hover:text-inherit" />
-                  {t.memberCta}
-                </Link>
-                <Link
-                  href="/catalogue"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[#E5B869]/30 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-[#F5EBDD] transition-colors hover:border-[#E5B869] hover:bg-[#E5B869] hover:text-[#3A040B]"
-                >
-                  <Library className="h-4 w-4 text-[#E5B869]" />
-                  {t.catalogueCta}
-                </Link>
-              </div>
-            </div>
-
-            {/* ── Mission line ── */}
-            <p className="mt-7 max-w-2xl text-sm leading-relaxed text-[#EADFD5]/85 sm:text-[15px]">
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#EADFD5]/85 sm:text-[15px]">
               {description}
             </p>
 
-            {/* ── Site links row ── */}
-            <nav aria-label={t.linksTitle} className="mt-8">
-              <ul className="flex flex-wrap items-center gap-x-7 gap-y-3">
-                {usefulLinks.map((link) => (
-                  <li key={`${link.href}-${link.label}`}>
-                    <Link
-                      href={link.href}
-                      className="text-sm font-semibold text-[#F5EBDD]/90 transition-colors hover:text-[#E5B869]"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <p className="mt-4 inline-flex items-start gap-2 text-xs text-[#DFCFC2]/75 sm:text-[13px]">
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E5B869]/85" aria-hidden="true" />
+              <span>{t.addressLabel}</span>
+            </p>
+          </div>
 
-            {/* ── Divider + bottom row ── */}
-            <div className="mt-9 border-t border-[#FAF2E8]/10 pt-6">
-              <div className="flex flex-col-reverse items-start justify-between gap-5 sm:flex-row sm:items-center">
-                <p className="text-xs leading-relaxed text-[#D9C9BD]/70">
-                  © {new Date().getFullYear()} {t.copyright}
-                </p>
+          {/* Middle: Explore Links */}
+          <nav aria-label={t.linksTitle} className="lg:col-span-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#E5B869]">
+              {t.linksTitle}
+            </h3>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 lg:grid-cols-1">
+              {usefulLinks.map((link) => (
+                <li key={`${link.href}-${link.label}`}>
+                  <Link
+                    href={link.href}
+                    className="text-sm font-medium text-[#F5EBDD]/88 transition-colors hover:text-[#E5B869]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-                <nav aria-label={t.socialTitle} className="flex items-center gap-2.5">
-                  {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-[#FAF2E8]/15 text-[#EADFD5]/80 transition-all hover:border-[#E5B869] hover:bg-[#E5B869] hover:text-[#3A040B]"
-                    >
-                      <Icon size={16} color="currentColor" />
-                    </a>
-                  ))}
-                </nav>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-[#D9C9BD]/55">
-                <Link href="/privacy" className="transition-colors hover:text-[#E5B869]">
-                  {t.privacyLink}
-                </Link>
-                <Link href="/terms" className="transition-colors hover:text-[#E5B869]">
-                  {t.termsLink}
-                </Link>
-                <Link href="/contact" className="transition-colors hover:text-[#E5B869]">
-                  {t.grievanceLink}
-                </Link>
-              </div>
+          {/* Right: Actions & Social */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#E5B869]">
+              {t.socialTitle}
+            </h3>
+            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row lg:flex-col">
+              <Link
+                href="/membership"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#FAF4E8] px-4 py-2.5 text-xs font-bold text-[#3A0A12] shadow-sm transition-colors hover:bg-[#E5B869]"
+              >
+                <UserPlus className="h-4 w-4 text-[#800020] transition-colors group-hover:text-[#3A0A12]" />
+                {t.memberCta}
+              </Link>
+              <Link
+                href="/catalogue"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl border border-[#FAF2E8]/25 bg-white/[0.05] px-4 py-2.5 text-xs font-semibold text-[#FAF2E8] transition-colors hover:border-[#E5B869] hover:bg-[#E5B869] hover:text-[#3A0A12]"
+              >
+                <Library className="h-4 w-4 text-[#E5B869] transition-colors group-hover:text-[#3A0A12]" />
+                {t.catalogueCta}
+              </Link>
             </div>
+
+            <nav aria-label={t.socialTitle} className="mt-5 flex items-center gap-2">
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#FAF2E8]/20 bg-white/[0.03] text-[#EADFD5]/85 transition-colors hover:border-[#E5B869] hover:bg-[#E5B869] hover:text-[#3A0A12]"
+                >
+                  <Icon size={15} color="currentColor" />
+                </a>
+              ))}
+            </nav>
+          </div>
+        </div>
+
+        {/* Bottom Hairline & Legal Row */}
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#FAF2E8]/12 pt-6 sm:flex-row sm:items-center">
+          <p className="text-xs leading-relaxed text-[#D9C9BD]/70">
+            © {year} {t.copyright}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#D9C9BD]/65">
+            <Link href="/privacy" className="transition-colors hover:text-[#E5B869]">
+              {t.privacyLink}
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-[#E5B869]">
+              {t.termsLink}
+            </Link>
+            <Link href="/contact" className="transition-colors hover:text-[#E5B869]">
+              {t.grievanceLink}
+            </Link>
           </div>
         </div>
       </div>

@@ -8,6 +8,7 @@ import { Trophy, Vote, CheckCircle2, Loader2, ArrowLeft, ChevronRight, BookOpen 
 import { Navbar, Footer } from "@/components/layout";
 import { useLanguage } from "@/context/language-context";
 import { categoryToSlug, slugToCategory, CATEGORY_EN_LABELS } from "@/lib/awards-slugs";
+import { hapticSuccess, hapticTap } from "@/lib/haptics";
 
 type Nominee = {
   id: string;
@@ -103,6 +104,7 @@ export default function CategoryClient({ slug }: { slug: string }) {
 
   async function castVote(nomineeId: string) {
     if (!category || !data?.votingOpen || voted[category]) return;
+    hapticTap();
     setVotingNominee(nomineeId);
     setError(null);
     try {
@@ -124,6 +126,7 @@ export default function CategoryClient({ slug }: { slug: string }) {
         return;
       }
       // Update tally from server truth, then re-read payload for counts
+      hapticSuccess();
       const next = { ...voted, [category]: nomineeId };
       setVoted(next);
       localStorage.setItem(VOTED_STORE, JSON.stringify(next));

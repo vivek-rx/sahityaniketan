@@ -1,478 +1,454 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Navbar, 
-  Footer,
-  PageHeader
-} from "@/components/layout";
-import { 
-  Landmark, 
-  Camera, 
-  BookOpen, 
-  Newspaper, 
-  GraduationCap, 
-  Flame, 
-  Search, 
-  X, 
-  MapPin, 
-  Calendar, 
-  ArrowLeft, 
-  HeartHandshake, 
-  Share2, 
-  Sparkles,
-  Layers,
-  FileText
-} from "lucide-react";
-import { 
-  AMBAJOGAI_CATEGORIES, 
-  AMBAJOGAI_MEMORY_ITEMS, 
-  AmbajogaiMemoryItem 
-} from "@/lib/data/remembering-ambajogai";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import { Navbar, Footer } from "@/components/layout";
+import { EditableImage, EditableText } from "@/components/cms/editable";
 import { useLanguage } from "@/context/language-context";
-import { PhoneticInput } from "@/components/ui/phonetic-input";
-import { devaNormalize } from "@/lib/transliterate";
 
-/** In-page Hindi titles for data-layer category names (filter-pill chrome labels) */
-const CATEGORY_TITLE_HI: Record<string, string> = {
-  photographs: "पुरानी तस्वीरें",
-  buildings: "पुरानी इमारतें एवं वास्तु",
-  writers: "साहित्यकार एवं विचारक",
-  newspapers: "पुराने समाचार पत्र एवं दस्तावेज़",
-  education: "शिक्षा एवं ज्ञान परंपरा",
-  movements: "सांस्कृतिक आंदोलन एवं मुक्ति संग्राम",
-  artists: "कलाकार एवं नाट्य संगीत",
-  social_workers: "समाज सुधारक",
-  festivals: "उत्सव एवं लोक संस्कृति",
-};
+type L3 = [string, string, string];
 
-export default function RememberingAmbajogaiPage() {
+interface HeritageChapter {
+  id: string;
+  eyebrow: L3;
+  title: L3;
+  body: L3[];
+  image?: string;
+  imageAlt?: L3;
+  imageCaption?: L3;
+  imageAspect?: string;
+}
+
+const CHAPTERS: HeritageChapter[] = [
+  {
+    id: "amrapura",
+    eyebrow: [
+      "ऐतिहासिक पार्श्वभूमी",
+      "ऐतिहासिक पृष्ठभूमि",
+      "Historical Background",
+    ],
+    title: [
+      "आम्रपूर ते अंबाजोगाई: हजार वर्षांचा सांस्कृतिक प्रवास",
+      "आम्रपुर से अंबाजोगाई: सहस्र वर्षीय सांस्कृतिक यात्रा",
+      "From Amrapura to Ambajogai: A Thousand-Year Legacy",
+    ],
+    body: [
+      [
+        "बीड जिल्ह्यातील अंबाजोगाई हे केवळ एक शहर नसून मराठवाड्याच्या साहित्य, शिल्पकला आणि आध्यात्मिक परंपरेचे प्राचीन केंद्र आहे. मध्ययुगीन संस्कृत शिलालेखांमध्ये या नगरीचा उल्लेख ‘आम्रपूर’, ‘अंबा’ किंवा ‘आंबे’ असा आढळतो.",
+        "बीड जिले में स्थित अंबाजोगाई केवल एक नगर नहीं, बल्कि मराठवाड़ा की साहित्यिक, स्थापत्य और आध्यात्मिक परंपरा का प्राचीन केंद्र है। मध्ययुगीन संस्कृत शिलालेखों में इसका उल्लेख ‘आम्रपुर’, ‘अंबा’ अथवा ‘आंबे’ के रूप में मिलता है।",
+        "Set on the Balaghat plateau in Maharashtra’s Beed district, Ambajogai is one of Marathwada’s oldest centres of literature, stone architecture, and sacred tradition. Medieval Sanskrit inscriptions refer to the town as Amrapura, Amba, or Ambe — describing a fortified, garden-lined settlement that prospered from the tenth century onward.",
+      ],
+      [
+        "योगेश्वरी व सकलेश्वर मंदिरातील शिलालेखांवरून या नगरीचे वैभव, तटबंदी, खंदक, उपवने आणि देवगिरीच्या यादव काळातील समृद्ध कलापरंपरा यांचे सविस्तर दर्शन घडते.",
+        "योगेश्वरी एवं सकलेश्वर मंदिरों के शिलालेखों से इस नगर के वैभव, प्राचीरों, उद्यानों तथा देवगिरि के यादव काल की समृद्ध कला परंपरा का परिचय मिलता है।",
+        "Local epigraphs at the Yogeshwari and Sakaleshwara temples evoke a thriving medieval city adorned with ramparts, moats, orchards, and sculpted stone shrines flourishing under the Yadavas of Devagiri.",
+      ],
+    ],
+    image: "/images/ambajogai/ambajogai-temple-tank.webp",
+    imageAlt: [
+      "अंबाजोगाईतील प्राचीन मंदिर अवशेष आणि पाण्याचे कुंड",
+      "अंबाजोगाई के प्राचीन मंदिर अवशेष और जलाशय",
+      "Ancient stone temple ruins beside the water tank in Ambajogai",
+    ],
+    imageCaption: [
+      "अंबाजोगाई परिसरातील प्राचीन दगडी मंदिर अवशेष आणि कुंड",
+      "अंबाजोगाई क्षेत्र में स्थित प्राचीन पाषाण मंदिर अवशेष एवं कुंड",
+      "Ancient stone temple ruins and water tank in Ambajogai",
+    ],
+    imageAspect: "aspect-[3/2]",
+  },
+  {
+    id: "yogeshwari",
+    eyebrow: [
+      "श्रद्धा व कुलदैवत परंपरा",
+      "श्रद्धा एवं कुलदेवी परंपरा",
+      "Sacred Heritage",
+    ],
+    title: [
+      "श्री योगेश्वरी देवी — चित्पावन ब्राह्मणांचे कुलदैवत",
+      "श्री योगेश्वरी देवी — चित्पावन ब्राह्मणों की कुलदेवी",
+      "Yogeshwari Temple — Kuladevi of the Chitpavan Brahmins",
+    ],
+    body: [
+      [
+        "अंबाजोगाईची अधिष्ठात्री श्री योगेश्वरी (जोगेश्वरी) देवी ही महाराष्ट्रातील साडेतीन शक्तिपीठांपैकी एक मानली जाते. विशेष म्हणजे, मुख्यतः कोकण किनारपट्टीशी निगडित असलेला चित्पावन (कोकणस्थ) ब्राह्मण समाज परंपरेने अंबाजोगाईच्या योगेश्वरी देवीला आपले कुलदैवत मानतो.",
+        "अंबाजोगाई की अधिष्ठात्री श्री योगेश्वरी (जोगेश्वरी) देवी को महाराष्ट्र के साढ़े तीन शक्तिपीठों की परंपरा में विशेष सम्मान प्राप्त है। विशेष रूप से, मुख्यतः कोंकण क्षेत्र से संबंधित चित्पावन (कोकणस्थ) ब्राह्मण समाज परंपरा से अंबाजोगाई की योगेश्वरी देवी को अपनी कुलदेवी मानता है।",
+        "Ambajogai is revered across Maharashtra for the ancient temple of Goddess Yogeshwari (Jogeshwari), honoured within the sacred Shakti tradition. Remarkably, although the Chitpavan (Konkanastha) Brahmin community historically hails from coastal Konkan, generations of families revere Ambajogai’s Yogeshwari Devi as their Kuladevi — a living cultural bridge between the coast and the Deccan plateau.",
+      ],
+      [
+        "नवरात्र आणि मार्गशीर्ष पौर्णिमेच्या काळात देशभरातून असंख्य भाविक, अभ्यासक आणि वारसा प्रेमी येथे दर्शनासाठी व ऐतिहासिक वास्तू पाहण्यासाठी येतात.",
+        "नवरात्रि एवं मार्गशीर्ष पूर्णिमा के अवसर पर देशभर से श्रद्धालु, शोधार्थी और धरोहर प्रेमी यहाँ दर्शन और ऐतिहासिक अध्ययन के लिए आते हैं।",
+        "During Navratri and Margashirsha Purnima, pilgrims, families, and heritage travellers gather in Ambajogai to honour this centuries-old bond.",
+      ],
+    ],
+  },
+  {
+    id: "shivleni",
+    eyebrow: [
+      "शैलगृह स्थापत्य",
+      "शैलकृत स्थापत्य",
+      "Rock-Cut Architecture",
+    ],
+    title: [
+      "शिवलेणी लेणी (जोगी सभा मंडप व हत्तीखाना)",
+      "शिवलेणी गुफाएं (जोगी सभा मंडप एवं हाथीखाना)",
+      "Shivleni Caves — Jogi Sabha Mandapa & Hattikhana",
+    ],
+    body: [
+      [
+        "जयंती नदीच्या तीरावरील शिवलेणी ही एक भव्य कातळकोरीव लेणी रचना आहे. खुले प्रांगण, मधोमध असलेला नंदी मंडप आणि कोरीव हत्तींच्या शिल्पांमुळे तिला ‘हत्तीखाना’ असेही ओळखले जाते.",
+        "जयंती नदी के तट पर स्थित शिवलेणी एक भव्य शैलकृत गुफा परिसर है। खुले प्रांगण, मध्य में स्थित नंदी मंडप और चट्टान से तराशे गए हाथियों के शिल्पों के कारण इसे ‘हाथीखाना’ भी कहा जाता है।",
+        "Carved directly into dark Deccan basalt near the Jayanti river, the Shivleni complex — traditionally known as Jogi Sabha Mandapa and Hattikhana — features an open sunken courtyard, a freestanding central Nandi pavilion, and monumental rock-cut elephant sculptures.",
+      ],
+    ],
+    image: "/images/ambajogai/shivleni-caves.webp",
+    imageAlt: [
+      "शिवलेणी लेणीतील कातळकोरीव हत्ती शिल्प, अंबाजोगाई",
+      "शिवलेणी गुफा में शैलकृत हाथी शिल्प, अंबाजोगाई",
+      "Rock-cut elephant sculpture at Shivleni Caves, Ambajogai",
+    ],
+    imageCaption: [
+      "शिवलेणी (हत्तीखाना) येथील कातळकोरीव हत्ती शिल्प · छायाचित्र: विकिमीडिया कॉमन्स (CC BY-SA 4.0)",
+      "शिवलेणी (हाथीखाना) स्थित शैलकृत हाथी शिल्प · चित्र: विकिमीडिया कॉमन्स (CC BY-SA 4.0)",
+      "Rock-cut elephant sculpture inside Shivleni (Hattikhana) · Photo: Wikimedia Commons (CC BY-SA 4.0)",
+    ],
+    imageAspect: "aspect-[3/2]",
+  },
+  {
+    id: "shivleni-courtyard",
+    eyebrow: [
+      "खुले प्रांगण व नंदी मंडप",
+      "खुला प्रांगण एवं नंदी मंडप",
+      "Central Courtyard",
+    ],
+    title: [
+      "जोगी सभा मंडपाची शांत कातळ रचना",
+      "जोगी सभा मंडप की शांत शैल संरचना",
+      "Inside the Sunken Rock-Cut Courtyard",
+    ],
+    body: [
+      [
+        "वरपासून खालपर्यंत संपूर्ण दगड तासून उभारलेला हा मंडप मराठवाड्यातील शिल्पकलेचे दुर्मीळ उदाहरण आहे. आजूबाजूच्या शांत प्रांगणात शेकडो वर्षांपूर्वीच्या कारागिरीची अचूकता स्पष्टपणे जाणवते.",
+        "ऊपर से नीचे तक एक ही चट्टान को तराशकर बनाया गया यह मंडप मराठवाड़ा की शिल्पकला का दुर्लभ उदाहरण है। प्रांगण में खड़े होकर सदियों पुरानी कारीगरी की सूक्ष्मता का अनुभव होता है।",
+        "Hewn top-down from a single stretch of volcanic rock, the flat-roofed central pavilion stands quietly within the open court — offering a rare glimpse into medieval Deccan stone engineering.",
+      ],
+    ],
+    image: "/images/ambajogai/shivleni-wide.webp",
+    imageAlt: [
+      "शिवलेणी लेणीचे खुले प्रांगण आणि मध्यवर्ती मंडप, अंबाजोगाई",
+      "शिवलेणी गुफा का खुला प्रांगण और केंद्रीय मंडप, अंबाजोगाई",
+      "Open rock-cut courtyard and central mandapa at Shivleni Caves",
+    ],
+    imageCaption: [
+      "शिवलेणी (हत्तीखाना) लेणीचे खुले प्रांगण, कोरीव हत्ती आणि मध्यवर्ती नंदी मंडप",
+      "शिवलेणी (हाथीखाना) गुफा का खुला प्रांगण, शैलकृत हाथी एवं केंद्रीय नंदी मंडप",
+      "Open rock-cut courtyard, sculpted elephants, and central Nandi mandapa at Shivleni (Hattikhana)",
+    ],
+    imageAspect: "aspect-[3/2]",
+  },
+  {
+    id: "temples",
+    eyebrow: [
+      "मध्ययुगीन मंदिर स्थापत्य",
+      "मध्ययुगीन मंदिर स्थापत्य",
+      "Medieval Temples",
+    ],
+    title: [
+      "सकलेश्वर, बारखांबी आणि कोरीव शिल्पसमृद्धी",
+      "सकलेश्वर, बारखांबी एवं शिल्प समृद्धि",
+      "Sakaleshwara, Barakhambi & Stone Sculptures",
+    ],
+    body: [
+      [
+        "अंबाजोगाई व परिसरात सकलेश्वर, बारखांबी, केदारेश्वर, अमरेश्वर आणि माणिकेश्वर यांसारखी अनेक मध्ययुगीन मंदिरे आहेत. खांबांवरील, भिंतींवरील आणि देवकोष्टांतील शिल्पकला त्या काळातील समृद्ध सांस्कृतिक जीवनाची साक्ष देते.",
+        "अंबाजोगाई और आसपास सकलेश्वर, बारखांबी, केदारेश्वर, अमरेश्वर और माणिकेश्वर जैसे अनेक मध्ययुगीन मंदिर स्थित हैं। स्तंभों और दीवारों पर उकेरी गई मूर्तियाँ उस युग के समृद्ध सांस्कृतिक जीवन की साक्षी हैं।",
+        "Beyond Yogeshwari, Ambajogai preserves a dense cluster of medieval stone shrines — including Sakaleshwara, Barakhambi, Kedareshwara, Ambareshwara, and Manikyeshwara — adorned with expressive figures, lotus ceilings, and carved pillars.",
+      ],
+      [
+        "याच परिसरात प्राचीन जैन लेणीही असून तेथे ध्यानमुद्रेतील पार्श्वनाथांच्या शांत व देखण्या मूर्ती पाहायला मिळतात.",
+        "इसी क्षेत्र में प्राचीन जैन गुफाएँ भी हैं, जहाँ ध्यानमुद्रा में पार्श्वनाथ की शांत एवं आकर्षक प्रतिमाएँ विराजमान हैं।",
+        "Nearby rock-cut Jain caves add another layer to the town’s plural history, housing serene shrines of Parshvanatha seated in dhyana-mudra.",
+      ],
+    ],
+    image: "/images/ambajogai/barakhambi-temple.webp",
+    imageAlt: [
+      "बारखांबी मंदिरातील प्राचीन कोरीव शिल्प, अंबाजोगाई",
+      "बारखांबी मंदिर की प्राचीन पाषाण मूर्ति, अंबाजोगाई",
+      "Carved stone sculpture at Barakhambi Temple, Ambajogai",
+    ],
+    imageCaption: [
+      "बारखांबी मंदिरातील प्राचीन दगडी शिल्प · छायाचित्र: विकिमीडिया कॉमन्स (CC BY-SA 4.0)",
+      "बारखांबी मंदिर की प्राचीन पाषाण प्रतिमा · चित्र: विकिमीडिया कॉमन्स (CC BY-SA 4.0)",
+      "Ancient stone relief at Barakhambi Temple · Photo: Wikimedia Commons (CC BY-SA 4.0)",
+    ],
+    imageAspect: "aspect-[4/5]",
+  },
+  {
+    id: "buruj",
+    eyebrow: [
+      "टेहळणी बुरुज व स्वातंत्र्यलढा",
+      "निगरानी बुर्ज एवं मुक्ति संग्राम",
+      "Fortification & Liberation History",
+    ],
+    title: [
+      "अंबाजोगाईचा ऐतिहासिक बुरुज (खोल्याचा बुरुज)",
+      "अंबाजोगाई का ऐतिहासिक बुर्ज (खोलेश्वर प्रांगण)",
+      "The Historic Ambajogai Buruj (Watchtower)",
+    ],
+    body: [
+      [
+        "खोल्याचा (खोलेश्वर) मंदिरासमोर उभा असलेला सुमारे ३५ फूट उंचीचा हा गोलाकार दगडी बुरुज १३ व्या शतकात देवगिरीच्या सिंघण राजाच्या काळात टेहळणीसाठी उभारण्यात आला. बुरुजाच्या आत वर जाण्यासाठी दगडी जिना आहे.",
+        "खोलेश्वर मंदिर के सामने खड़ा लगभग ३५ फुट ऊँचा यह गोलाकार पाषाण बुर्ज १३वीं शताब्दी में देवगिरि के राजा सिंघण के शासनकाल में निगरानी के लिए बनवाया गया था। इसके भीतर ऊपर जाने के लिए सीढ़ियाँ बनी हैं।",
+        "Standing opposite the Kholeshwar Temple, this circular stone watchtower rises roughly 35 feet high and contains an internal staircase. Built during the 13th-century reign of King Singhana of Devagiri, it served as a strategic lookout point over the surrounding plateau.",
+      ],
+      [
+        "निजामशाहीच्या काळात (जेव्हा शहर ‘मोमीनाबाद’ म्हणून ओळखले जात असे) या बुरुजावर रेडिओ ट्रान्समीटर बसवण्यात आला होता. हैदराबाद मुक्ती संग्रामातील स्वातंत्र्यसैनिकांनी तो ताब्यात घेण्यासाठी धाडसी प्रयत्न केला; त्या कारवाईत तो रेडिओ केंद्र कायमचे बंद पडले. काळाच्या ओघात बुरुजाचा पाया झिजल्यामुळे त्यावर चढणे सध्या असुरक्षित आहे.",
+        "निज़ाम शासन के दौरान (जब यह नगर ‘मोमीनाबाद’ नाम से जाना जाता था) इस बुर्ज पर एक रेडियो ट्रांसमीटर लगाया गया था। हैदराबाद मुक्ति संग्राम के सेनानियों ने इस पर अधिकार करने का साहसी प्रयास किया, जिसके परिणामस्वरूप वह ट्रांसमीटर स्थायी रूप से बंद हो गया। समय के साथ आधार कमजोर होने से इस पर चढ़ना वर्तमान में असुरक्षित है।",
+        "During Nizam rule — when Ambajogai was known as Mominabad — the bastion housed a radio transmitter. Freedom fighters of the Hyderabad liberation struggle launched a daring attempt to seize it; although they did not capture the tower, the action permanently put the transmitter out of operation. Because its masonry base has weathered over centuries, climbing the bastion today is unsafe.",
+      ],
+    ],
+  },
+  {
+    id: "literary",
+    eyebrow: [
+      "मराठी साहित्याची जन्मभूमी",
+      "मराठी साहित्य की जन्मभूमि",
+      "Literary Cradle",
+    ],
+    title: [
+      "आद्यकवी मुकुंदराज समाधी व संत दासोपंत",
+      "आद्यकवि मुकुंदराज समाधि एवं संत दासोपंत",
+      "Adyakavi Mukundraj & Sant Dasopant",
+    ],
+    body: [
+      [
+        "अंबाजोगाईला मराठी भाषेच्या आद्यपरंपरेचा गौरव लाभला आहे. ‘विवेकसिंधू’ या मराठीतील आद्य तत्त्वज्ञान ग्रंथाचे रचनाकार आद्यकवी मुकुंदराज यांची समाधी याच नगरीत आहे. तसेच संत दासोपंतांची विपुल हस्तलिखिते व ‘पासोडी’ या ग्रंथपरंपरेमुळे अंबाजोगाईचे नाव भारतीय साहित्य इतिहासात अजरामर झाले आहे.",
+        "अंबाजोगाई को मराठी भाषा की आद्य परंपरा का गौरव प्राप्त है। ‘विवेकसिंधु’ के रचयिता आद्यकवि मुकुंदराज की समाधि यहीं स्थित है। साथ ही संत दासोपंत की विशाल साहित्य संपदा एवं ‘पासोडी’ परंपरा ने इस नगर को भारतीय साहित्य इतिहास में अमर स्थान दिया है।",
+        "Ambajogai holds a foundational place in Marathi literature as the resting place of Adyakavi Mukundraj, author of Vivekasindhu — widely regarded as the earliest extant literary work in Marathi. Alongside the extraordinary manuscript legacy of Sant Dasopant and his famed Pasodi tradition, this heritage directly inspired the founding of Sahitya Niketan Library in 1945.",
+      ],
+    ],
+  },
+];
+
+export default function AmbajogaiSmrutiPage() {
   const { language } = useLanguage();
   const isEn = language === "en";
   const isHi = language === "hi";
-
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [activeItem, setActiveItem] = useState<AmbajogaiMemoryItem | null>(null);
-
-  const launchedCategories = AMBAJOGAI_CATEGORIES.filter((c) => c.isLaunched);
-  const plannedCategories = AMBAJOGAI_CATEGORIES.filter((c) => !c.isLaunched);
-
-  // Filter items
-  const filteredItems = AMBAJOGAI_MEMORY_ITEMS.filter((item) => {
-    const matchesCategory = selectedCategory === "all" || item.categoryId === selectedCategory;
-    // Fuzzy match: normalize Devanagari on both sides so a phonetic-typed
-    // query ("swami" → स्वमि) still finds "स्वामी"-spelled titles.
-    const raw = searchQuery.trim();
-    if (!raw) return matchesCategory;
-    const query = devaNormalize(raw);
-
-    const matchesSearch =
-      devaNormalize(item.titleMarathi).includes(query) ||
-      (item.titleEnglish && devaNormalize(item.titleEnglish).includes(query)) ||
-      devaNormalize(item.summaryMarathi).includes(query) ||
-      (item.summaryEnglish && devaNormalize(item.summaryEnglish).includes(query)) ||
-      devaNormalize(item.locationMarathi).includes(query) ||
-      (item.locationEnglish && devaNormalize(item.locationEnglish).includes(query)) ||
-      devaNormalize(item.era).includes(query) ||
-      item.tags.some((t) => devaNormalize(t).includes(query));
-
-    return matchesCategory && matchesSearch;
-  });
+  const idx = isEn ? 2 : isHi ? 1 : 0;
+  const headingFont = isEn ? "font-serif" : "font-marathi-heading";
 
   return (
     <>
       <Navbar />
-      <main id="main-content" className="min-h-screen bg-[#FAF8F5] dark:bg-[#120B0D] text-stone-900 dark:text-[#FAF2E8] font-marathi-body transition-colors">
-        
-        <PageHeader
-          title={
-            isEn
-              ? "Historic Memories of Ambajogai"
-              : isHi
-              ? "अंबाजोगाई की ऐतिहासिक स्मृतियाँ"
-              : "अंबाजोगाईच्या ऐतिहासिक स्मृती"
-          }
-          subtitle={
-            isEn
-              ? "Vintage photographs, historic periodicals, heritage monuments, literature, and living community archives preserved by Sahitya Niketan."
-              : isHi
-              ? "पुरानी तस्वीरें, ऐतिहासिक समाचार पत्र, प्राचीन इमारतें एवं सांस्कृतिक आंदोलनों की समृद्ध डिजिटल ज्ञान धरोहर।"
-              : "जुनी छायाचित्रे, ऐतिहासिक वृत्तपत्रे, प्राचीन वास्तू, साहित्यिक आणि लोकचळवळींचा जिवंत वारसा. केवळ ग्रंथालयापुरते मर्यादित न राहता संपूर्ण अंबाजोगाईचा डिजिटल ज्ञानवारसा."
-          }
-          categoryBadge={
-            isEn ? "Ambajogai Digital Archive" : isHi ? "अंबाजोगाई डिजिटल अभिलेख" : "अंबाजोगाई डिजिटल अभिलेख"
-          }
-          backgroundImage="/images/real/library_vintage_books.png"
-        >
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 rounded-full border border-[#E5B869]/25 bg-[#2A060C]/55 px-5 py-2.5 text-xs font-medium text-[#F5EBDD]/90 backdrop-blur-sm">
-            <span className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#E5B869]" />
-              <span>
-                {isEn
-                  ? `${AMBAJOGAI_MEMORY_ITEMS.length}+ Archival Records`
+      <main
+        id="main-content"
+        className="min-h-screen bg-[#FAF6EE] font-marathi-body text-[#1E1915] transition-colors dark:bg-[#120B0D] dark:text-[#FAF2E8]"
+      >
+        {/* Editorial Article Header */}
+        <header className="border-b border-[#E5DAC6] bg-gradient-to-b from-[#F4ECE0] to-[#FAF6EE] dark:border-[#2C1E23] dark:from-[#1A1014] dark:to-[#120B0D]">
+          <div className="section max-w-4xl py-14 text-center sm:py-20">
+            <EditableText
+              id="ambajogai.eyebrow"
+              value={
+                isEn
+                  ? "Ambajogai Heritage Guide • Beed, Maharashtra"
                   : isHi
-                  ? `${AMBAJOGAI_MEMORY_ITEMS.length}+ ऐतिहासिक अभिलेख`
-                  : `${AMBAJOGAI_MEMORY_ITEMS.length}+ ऐतिहासिक नोंदी`}
-              </span>
-            </span>
-            <span className="text-white/25">•</span>
-            <span>
-              {isEn ? "Est. 1 August 1945" : isHi ? "स्थापना १ अगस्त १९४५" : "स्थापना १ ऑगस्ट १९४५"}
-            </span>
-            <span className="text-white/25">•</span>
-            <span>
-              {isEn ? "Mandai Bazar Road, Ambajogai" : isHi ? "मंडई बाजार रोड, अंबाजोगाई" : "मंडई बाजार रोड, अंबाजोगाई"}
-            </span>
-          </div>
-        </PageHeader>
+                    ? "अंबाजोगाई धरोहर परिचय • बीड, महाराष्ट्र"
+                    : "अंबाजोगाई वारसा परिचय • बीड, महाराष्ट्र"
+              }
+              as="p"
+              rich={false}
+              className={`mx-auto max-w-none text-center text-xs font-semibold text-[#800020] dark:text-[#E5B869] sm:text-sm ${
+                isEn ? "uppercase tracking-wider" : "tracking-normal"
+              }`}
+            />
 
-        {/* =================================================================
-            2. FILTER BAR & SEARCH (Tactile, Crisp)
-           ================================================================= */}
-        <section className="sticky top-16 z-30 bg-[#FAF8F5]/95 dark:bg-[#120B0D]/95 backdrop-blur-md border-b border-[#E5DDD0] dark:border-[#332228] py-3 shadow-2xs">
-          <div className="section flex flex-col md:flex-row md:items-center justify-between gap-3">
-            
-            {/* Category Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-              <button
-                onClick={() => setSelectedCategory("all")}
-                className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                  selectedCategory === "all"
-                    ? "bg-[#800020] text-white shadow-xs"
-                    : "bg-white dark:bg-[#1E1418] text-stone-700 dark:text-stone-300 border border-[#E5DDD0] dark:border-[#332228] hover:border-[#800020]"
+            <EditableText
+              id="ambajogai.title"
+              value={
+                isEn
+                  ? "Ambajogai — Sacred City of Yogeshwari, Stone Shrines & Marathi Letters"
+                  : isHi
+                    ? "अंबाजोगाई — योगेश्वरी देवी, शैलगृह स्थापत्य एवं मराठी साहित्य की पावन नगरी"
+                    : "अंबाजोगाई — योगेश्वरी देवी, कातळकोरीव लेणी आणि मराठी साहित्याची पावन भूमी"
+              }
+              as="h1"
+              rich={false}
+              className={`${headingFont} mx-auto mt-3 text-3xl font-bold leading-[1.28] text-[#1E1915] dark:text-[#FAF2E8] sm:text-5xl`}
+              style={{ textWrap: "balance" }}
+            />
+
+            <EditableText
+              id="ambajogai.subtitle"
+              value={
+                isEn
+                  ? "An illustrated trilingual guide to Ambajogai’s temples, epigraphs, caves, and literary saints — editable directly by the Sahitya Niketan archive team."
+                  : isHi
+                    ? "अंबाजोगाई के प्राचीन मंदिरों, शिलालेखों, गुफाओं और संत साहित्यकारों का त्रिभाषी सचित्र परिचय।"
+                    : "अंबाजोगाईतील प्राचीन मंदिरे, शिलालेख, लेणी आणि साहित्यसंत परंपरेचा सचित्र व त्रिभाषी परिचय."
+              }
+              as="p"
+              className="mx-auto mt-5 max-w-2xl text-center text-sm leading-[1.8] text-[#5C4E42] dark:text-[#C4B4A6] sm:text-[17px]"
+            />
+
+            {/* Quick Section Anchors */}
+            <nav
+              aria-label={isEn ? "Article sections" : "विभाग सूची"}
+              className="mt-8 flex flex-wrap items-center justify-center gap-2"
+            >
+              {CHAPTERS.map((ch) => (
+                <a
+                  key={ch.id}
+                  href={`#${ch.id}`}
+                  className="rounded-full border border-[#E2D6C1] bg-[#FFFCF6] px-3.5 py-1.5 text-xs font-medium text-[#5C4E42] transition-colors hover:border-[#800020] hover:text-[#800020] dark:border-[#332228] dark:bg-[#1C1216] dark:text-[#C4B4A6] dark:hover:border-[#E5B869] dark:hover:text-[#E5B869]"
+                >
+                  {ch.eyebrow[idx]}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </header>
+
+        {/* Long-Read Illustrated Heritage Chapters */}
+        <article className="section max-w-4xl space-y-16 py-14 sm:space-y-24 sm:py-20">
+          {CHAPTERS.map((ch) => (
+            <section
+              key={ch.id}
+              id={ch.id}
+              className="scroll-mt-24 space-y-5"
+            >
+              <EditableText
+                id={`ambajogai.${ch.id}.eyebrow`}
+                value={ch.eyebrow[idx]}
+                as="p"
+                rich={false}
+                className={`text-xs font-semibold text-[#800020] dark:text-[#E5B869] ${
+                  isEn ? "uppercase tracking-wider" : "tracking-normal"
                 }`}
-              >
-                {isEn
-                  ? `All Categories (${AMBAJOGAI_MEMORY_ITEMS.length})`
-                  : isHi
-                  ? `सभी दालन (${AMBAJOGAI_MEMORY_ITEMS.length})`
-                  : `सर्व दालने (${AMBAJOGAI_MEMORY_ITEMS.length})`}
-              </button>
-
-              {launchedCategories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                    selectedCategory === cat.id
-                      ? "bg-[#800020] text-white shadow-xs"
-                      : "bg-white dark:bg-[#1E1418] text-stone-700 dark:text-stone-300 border border-[#E5DDD0] dark:border-[#332228] hover:border-[#800020]"
-                  }`}
-                >
-                  {isEn
-                    ? cat.titleEnglish
-                    : isHi
-                    ? (CATEGORY_TITLE_HI[cat.id] ?? cat.titleMarathi)
-                    : cat.titleMarathi}
-                </button>
-              ))}
-            </div>
-
-            {/* Quick Search */}
-            <div className="relative min-w-[220px]">
-              <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <PhoneticInput
-                value={searchQuery}
-                onValueChange={setSearchQuery}
-                placeholder={
-                  isEn
-                    ? "Search memories, places, era..."
-                    : isHi
-                    ? "स्मृतियों, स्थानों व कालखंड में खोजें..."
-                    : "स्मृतींमध्ये शोधा..."
-                }
-                className="w-full pl-8 pr-3 py-1.5 rounded-full bg-white dark:bg-[#1E1418] border border-[#E5DDD0] dark:border-[#332228] text-xs text-stone-800 dark:text-stone-200 focus:outline-hidden focus:border-[#800020] dark:focus:border-[#E5B869]"
               />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 cursor-pointer"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              )}
-            </div>
 
-          </div>
-        </section>
+              <EditableText
+                id={`ambajogai.${ch.id}.title`}
+                value={ch.title[idx]}
+                as="h2"
+                rich={false}
+                className={`${headingFont} text-2xl font-bold leading-[1.32] text-[#1E1915] dark:text-[#FAF2E8] sm:text-4xl`}
+                style={{ textWrap: "balance" }}
+              />
 
-        {/* =================================================================
-            3. MAIN ARCHIVAL GALLERY GRID (Strict Animation Rules)
-           ================================================================= */}
-        <section className="section py-10 sm:py-14">
-          {filteredItems.length === 0 ? (
-            <div className="text-center py-16 bg-white dark:bg-[#1E1418] rounded-3xl border border-[#E5DDD0] dark:border-[#332228] p-8">
-              <FileText className="w-12 h-12 text-stone-400 mx-auto mb-3" />
-              <h3 className="font-marathi-heading text-lg font-bold">
-                {isEn ? "No records found" : isHi ? "कोई अभिलेख नहीं मिला" : "कोणतीही नोंद सापडली नाही"}
-              </h3>
-              <p className="text-xs text-stone-500 mt-1">
-                {isEn
-                  ? "Try adjusting your search terms or select all categories."
-                  : isHi
-                  ? "कृपया खोज शब्द बदलें अथवा सभी दालन चुनें।"
-                  : "कृपया शोध शब्द बदलून पहा किंवा सर्व दालने निवडा."}
-              </p>
-              <button
-                onClick={() => {
-                  setSelectedCategory("all");
-                  setSearchQuery("");
-                }}
-                className="mt-4 px-4 py-2 rounded-xl bg-[#800020] hover:bg-[#66001A] text-white text-xs font-bold transition-colors cursor-pointer"
-              >
-                {isEn ? "View All Records" : isHi ? "सभी अभिलेख देखें" : "सर्व नोंदी पहा"}
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredItems.map((item) => (
-                <div
-                  key={item.id}
-                  onClick={() => setActiveItem(item)}
-                  className="group flex flex-col justify-between rounded-2xl bg-white dark:bg-[#1E1418] border border-[#E5DDD0] dark:border-[#332228] hover:border-[#800020] dark:hover:border-[#E5B869] overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer"
-                >
-                  <div>
-                    {/* Archival Image Frame */}
-                    <div className="relative h-56 w-full overflow-hidden bg-stone-100 dark:bg-stone-800">
-                      <Image
-                        src={item.image}
-                        alt={isEn ? item.titleEnglish : item.titleMarathi}
-                        fill
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                      />
-                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#800020]/90 text-white text-[11px] font-bold border border-white/20 backdrop-blur-2xs shadow-xs">
-                        {item.era}
-                      </div>
-
-                      <div className="absolute bottom-3 left-3 right-3 px-2.5 py-1 rounded-md bg-white/95 dark:bg-[#1E1418]/95 text-[10px] font-semibold text-stone-700 dark:text-stone-300 border border-[#E5DDD0] dark:border-[#332228] truncate shadow-xs">
-                        📍 {isEn ? item.locationEnglish : item.locationMarathi}
-                      </div>
-                    </div>
-
-                    {/* Metadata Content */}
-                    <div className="p-5 space-y-2.5">
-                      <div className="flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400 font-mono">
-                        <span>{item.archiveReference}</span>
-                        <span className="text-[#800020] dark:text-[#E5B869] font-sans font-bold">
-                          {isEn ? "View Details" : isHi ? "विवरण देखें" : "तपशील पहा"}
-                        </span>
-                      </div>
-
-                      <h3 className="font-marathi-heading text-lg font-bold text-stone-900 dark:text-[#FAF2E8] group-hover:text-[#800020] dark:group-hover:text-[#E5B869] transition-colors">
-                        {isEn ? item.titleEnglish : item.titleMarathi}
-                      </h3>
-
-                      <p className="text-xs text-stone-600 dark:text-stone-300 font-medium leading-relaxed line-clamp-3">
-                        {isEn ? item.summaryEnglish : item.summaryMarathi}
-                      </p>
-
-                      {/* Tag badges */}
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {item.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-[10px] font-medium text-stone-600 dark:text-stone-400"
-                          >
-                            #{tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card bottom bar */}
-                  <div className="p-4 pt-0 border-t border-transparent text-[11px] font-bold text-[#800020] dark:text-[#E5B869] flex items-center justify-end">
-                    <span>{isEn ? "Read Full Record" : isHi ? "सम्पूर्ण संदर्भ पढ़ें" : "संपूर्ण संदर्भ वाचा"}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-
-        {/* =================================================================
-            4. GROWING ARCHITECTURE: PLANNED SECTIONS & COMMUNITY INVITATION
-           ================================================================= */}
-        <section className="section pb-16">
-          <div className="rounded-3xl bg-[#F3ECE3]/80 dark:bg-[#1A1014] border border-[#E5DDD0] dark:border-[#332228] p-7 sm:p-10 shadow-xs">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              
-              <div className="lg:col-span-8 space-y-4">
-                <h2 className="font-marathi-heading text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white">
-                  {isEn
-                    ? "Preserving & Expanding the Heritage of Ambajogai"
-                    : isHi
-                    ? "अंबाजोगाई की ऐतिहासिक स्मृतियों का संरक्षण व विस्तार"
-                    : "अंबाजोगाईच्या ऐतिहासिक आठवणींचे जतन व विस्तार"}
-                </h2>
-
-                <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 font-medium leading-relaxed">
-                  {isEn
-                    ? "This archival initiative connects the history of Ambajogai with future generations. The following archives are currently being expanded:"
-                    : isHi
-                    ? "यह परियोजना सम्पूर्ण अंबाजोगाई की धरोहर को सहेजने का सामूहिक प्रयास है। आगामी दालन:"
-                    : "हा प्रकल्प केवळ ग्रंथालयापुरता मर्यादित नसून, अंबाजोगाईच्या प्रत्येक पैलूला एकत्र आणणारे व्यासपीठ आहे. खालील दालने पुढील टप्प्यात उपलब्ध करून दिली जात आहेत:"}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                  {plannedCategories.map((c) => (
-                    <div
-                      key={c.id}
-                      className="p-3.5 rounded-xl bg-white dark:bg-[#1E1418] border border-[#E5DDD0] dark:border-[#332228] flex items-start gap-2.5"
-                    >
-                      <span className="w-2 h-2 rounded-full bg-[#B8860B] mt-1.5 shrink-0" />
-                      <div>
-                        <h4 className="text-xs font-bold text-stone-900 dark:text-stone-100">
-                          {isEn
-                            ? c.titleEnglish
-                            : isHi
-                            ? (CATEGORY_TITLE_HI[c.id] ?? c.titleMarathi)
-                            : c.titleMarathi}
-                        </h4>
-                        <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5 leading-tight">
-                          {c.descriptionMarathi}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Citizen Contribution Box */}
-              <div className="lg:col-span-4 p-6 rounded-2xl bg-white dark:bg-[#1E1418] border border-[#E5DDD0] dark:border-[#332228] shadow-xs space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#800020] dark:text-[#E5B869]">
-                  <HeartHandshake className="w-4 h-4" />
-                  <span>
-                    {isEn ? "Contribute Your Memories" : isHi ? "अपनी स्मृतियों का योगदान दें" : "आपल्या आठवणींचे योगदान द्या"}
-                  </span>
-                </div>
-                <h3 className="font-marathi-heading text-base font-bold text-stone-900 dark:text-white">
-                  {isEn
-                    ? "Do you have vintage photos or historical letters?"
-                    : isHi
-                    ? "क्या आपके पास पुरानी तस्वीरें अथवा पत्र हैं?"
-                    : "आपल्याकडे जुनी छायाचित्रे अथवा पत्रे आहेत का?"}
-                </h3>
-                <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
-                  {isEn
-                    ? "Help us safeguard Ambajogai's collective memory. Bring your family albums or documents to the library for free high-resolution scanning."
-                    : isHi
-                    ? "अंबाजोगाई के ऐतिहासिक गौरव के संरक्षण हेतु अपने पुराने पारिवारिक एल्बम या दस्तावेज पुस्तकालय में सुरक्षित स्कैन करवाएं।"
-                    : "अंबाजोगाईच्या ऐतिहासिक वारशाचे रक्षण करण्यासाठी आपले जुने कौटुंबिक अल्बम किंवा दस्तऐवज ग्रंथालयात स्कॅन करून परत मिळवा."}
-                </p>
-                <Link
-                  href="/contact?subject=ambajogai-heritage-donation"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#800020] hover:bg-[#66001A] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
-                >
-                  <span>
-                    {isEn ? "Contact Library Archives" : isHi ? "पुस्तकालय से संपर्क करें" : "ग्रंथालयाशी संपर्क साधा"}
-                  </span>
-                </Link>
-              </div>
-
-            </div>
-          </div>
-        </section>
-
-        {/* =================================================================
-            5. ARCHIVAL DETAIL INSPECTION MODAL
-           ================================================================= */}
-        <AnimatePresence>
-          {activeItem && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-xs">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.25 }}
-                className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#1E1418] border border-[#E5DDD0] dark:border-[#332228] shadow-2xl p-6 sm:p-8"
-              >
-                {/* Close Button */}
-                <button
-                  onClick={() => setActiveItem(null)}
-                  className="absolute top-5 right-5 p-2 rounded-full bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 cursor-pointer"
-                  aria-label={isEn ? "Close dialog" : isHi ? "संवाद बंद करें" : "बंद करा"}
-                >
-                  <X className="w-4 h-4" />
-                </button>
-
-                {/* Modal Header */}
-                <div className="flex items-center gap-2 text-xs font-bold text-[#800020] dark:text-[#E5B869] mb-2">
-                  <Landmark className="w-3.5 h-3.5" />
-                  <span>
-                    {activeItem.era} • {isEn ? activeItem.locationEnglish : activeItem.locationMarathi}
-                  </span>
-                </div>
-
-                <h2 className="font-marathi-heading text-xl sm:text-2xl font-bold text-stone-900 dark:text-white mb-4">
-                  {isEn ? activeItem.titleEnglish : activeItem.titleMarathi}
-                </h2>
-
-                {/* Plate View */}
-                <div className="relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden bg-stone-100 dark:bg-stone-800 border border-[#E5DDD0] dark:border-[#332228] mb-5">
-                  <Image
-                    src={activeItem.image}
-                    alt={isEn ? activeItem.titleEnglish : activeItem.titleMarathi}
-                    fill
-                    className="object-cover"
+              <div className="space-y-4">
+                {ch.body.map((para, pIdx) => (
+                  <EditableText
+                    key={pIdx}
+                    id={`ambajogai.${ch.id}.p${pIdx + 1}`}
+                    value={para[idx]}
+                    as="p"
+                    className="max-w-3xl text-[15.5px] leading-[1.9] text-[#3B3027] dark:text-[#E2D6C8] sm:text-[17.5px]"
                   />
-                  <div className="absolute bottom-3 left-3 px-3 py-1 rounded-md bg-black/80 text-white text-xs font-mono">
-                    {activeItem.archiveReference}
-                  </div>
-                </div>
+                ))}
+              </div>
 
-                {/* Detailed Summary */}
-                <div className="space-y-3.5 text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed font-marathi-body">
-                  <p className="font-semibold text-stone-900 dark:text-white">
-                    {isEn ? activeItem.summaryEnglish : activeItem.summaryMarathi}
-                  </p>
-
-                  {activeItem.historicalContextMarathi && (
-                    <div className="p-4 rounded-xl bg-[#FAF8F5] dark:bg-[#160E11] border-l-4 border-[#800020] dark:border-[#E5B869]">
-                      <span className="font-bold text-[#800020] dark:text-[#E5B869] block mb-1">
-                        {isEn ? "Historical Context:" : isHi ? "ऐतिहासिक संदर्भ:" : "ऐतिहासिक संदर्भ:"}
-                      </span>
-                      {activeItem.historicalContextMarathi}
-                    </div>
-                  )}
-
-                  {activeItem.curatorNoteMarathi && (
-                    <p className="text-stone-600 dark:text-stone-400 italic">
-                      <span className="font-bold not-italic">
-                        {isEn ? "Archival Record Note: " : isHi ? "अभिलेखागार टिप्पणी: " : "अभिलेखागार नोंद: "}
-                      </span>
-                      {activeItem.curatorNoteMarathi}
-                    </p>
-                  )}
-                </div>
-
-                {/* Footer Actions */}
-                <div className="mt-6 pt-4 border-t border-[#E5DDD0] dark:border-[#332228] flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-stone-400">
-                    {isEn
-                      ? "Sahitya Niketan Library, Ambajogai"
-                      : isHi
-                      ? "साहित्य निकेतन पुस्तकालय, अंबाजोगाई"
-                      : "साहित्य निकेतन ग्रंथालय, अंबाजोगाई"}
-                  </span>
-                  <button
-                    onClick={() => setActiveItem(null)}
-                    className="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 text-stone-800 dark:text-stone-200 text-xs font-bold cursor-pointer"
+              {ch.image && (
+                <figure className="pt-3">
+                  <div
+                    className={`relative mx-auto w-full overflow-hidden rounded-2xl border border-[#E5DAC6] bg-[#EAE0CE] dark:border-[#332228] dark:bg-[#1C1216] ${
+                      ch.imageAspect === "aspect-[4/5]" ? "max-w-lg aspect-[4/5]" : "aspect-[3/2]"
+                    }`}
                   >
-                    {isEn ? "Close" : isHi ? "बंद करें" : "बंद करा"}
-                  </button>
-                </div>
+                    <EditableImage
+                      id={`ambajogai.${ch.id}.image`}
+                      src={ch.image}
+                      alt={ch.imageAlt ? ch.imageAlt[idx] : ch.title[idx]}
+                      sizes="(max-width: 768px) 100vw, 768px"
+                      className="object-cover"
+                    />
+                  </div>
+                  {ch.imageCaption && (
+                    <EditableText
+                      id={`ambajogai.${ch.id}.caption`}
+                      value={ch.imageCaption[idx]}
+                      as="figcaption"
+                      className="mx-auto mt-3 max-w-2xl text-center text-xs leading-relaxed text-[#6B5D51] dark:text-[#B8A699]"
+                    />
+                  )}
+                </figure>
+              )}
 
-              </motion.div>
+              <div className="pt-4">
+                <div className="h-px w-20 bg-[#D9CCB5] dark:bg-[#332228]" />
+              </div>
+            </section>
+          ))}
+
+          {/* Honest Attribution & Further Reading Note */}
+          <aside className="rounded-2xl border border-[#E5DAC6] bg-[#FFFCF6] p-6 dark:border-[#332228] dark:bg-[#1A1215] sm:p-8">
+            <p
+              className={`text-xs font-semibold text-[#8C6508] dark:text-[#E5B869] ${
+                isEn ? "uppercase tracking-wider" : "tracking-normal"
+              }`}
+            >
+              {isEn
+                ? "Further Reading & Attribution"
+                : isHi
+                  ? "अधिक अध्ययन एवं स्रोत"
+                  : "अधिक वाचन व संदर्भ स्रोत"}
+            </p>
+            <p className="mt-2.5 text-sm leading-[1.8] text-[#4A4139] dark:text-[#D5C2B4]">
+              {isEn
+                ? "For detailed architectural photographs, inscription translations, and field documentation of Ambajogai’s temples and bastion, explore these dedicated heritage resources."
+                : isHi
+                  ? "अंबाजोगाई के मंदिरों, शिलालेखों और ऐतिहासिक बुर्ज के विस्तृत छायाचित्रों एवं क्षेत्रीय अध्ययन के लिए इन समर्पित धरोहर स्रोतों को देखें।"
+                  : "अंबाजोगाईतील मंदिरे, शिलालेख आणि ऐतिहासिक बुरुजाच्या सविस्तर क्षेत्रसंशोधनासाठी व अतिरिक्त छायाचित्रांसाठी खालील संदर्भ स्रोत वाचा."}
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href="https://puratattva.in/ambajogai-kuladevi-of-chitpavan-brahmins/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#800020]/30 bg-white px-5 py-2 text-xs font-bold text-[#800020] transition-colors hover:border-[#800020] hover:bg-[#FAF3E6] dark:border-[#E5B869]/35 dark:bg-[#120B0D] dark:text-[#E5B869] sm:text-sm"
+              >
+                <span>
+                  {isEn
+                    ? "Read on Puratattva.in"
+                    : isHi
+                      ? "Puratattva.in पर पढ़ें"
+                      : "Puratattva.in वर वाचा"}
+                </span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+
+              <a
+                href="https://durgbharari.in/ambajogai/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#800020]/30 bg-white px-5 py-2 text-xs font-bold text-[#800020] transition-colors hover:border-[#800020] hover:bg-[#FAF3E6] dark:border-[#E5B869]/35 dark:bg-[#120B0D] dark:text-[#E5B869] sm:text-sm"
+              >
+                <span>
+                  {isEn
+                    ? "Read on Durgbharari.in"
+                    : isHi
+                      ? "Durgbharari.in पर पढ़ें"
+                      : "Durgbharari.in वर वाचा"}
+                </span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+
+              <Link
+                href="/history"
+                className="inline-flex items-center gap-2 rounded-full bg-[#800020] px-5 py-2 text-xs font-bold text-[#FFF9F0] transition-colors hover:bg-[#66001A] sm:text-sm"
+              >
+                <span>
+                  {isEn
+                    ? "Sahitya Niketan History"
+                    : isHi
+                      ? "साहित्य निकेतन का इतिहास"
+                      : "साहित्य निकेतनचा इतिहास"}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-          )}
-        </AnimatePresence>
-
+          </aside>
+        </article>
       </main>
       <Footer />
     </>

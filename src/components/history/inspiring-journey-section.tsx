@@ -5,13 +5,9 @@ import Image from "next/image";
 import { useLanguage } from "@/context/language-context";
 import { OFFICIAL_LIBRARY_HISTORY } from "@/lib/data/library-history-original";
 import {
-  BookOpen,
-  Calendar,
   Award,
   Users,
-  Building,
   CheckCircle2,
-  Sparkles,
   Quote
 } from "lucide-react";
 
@@ -143,8 +139,12 @@ export function InspiringJourneySection() {
   return (
     <section className="py-14 sm:py-20 px-4 sm:px-6 max-w-5xl mx-auto space-y-16">
       {/* ── SECTION HEADER & MOTTO PLAQUE ── */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <p className="text-xs sm:text-sm font-semibold tracking-wider text-[#800020] dark:text-amber-400 uppercase">
+      <div className="text-center max-w-3xl mx-auto space-y-5">
+        <p
+          className={`mx-auto max-w-none text-center text-xs sm:text-sm font-semibold text-[#800020] dark:text-[#E5B869] ${
+            isEn ? "uppercase tracking-wider" : "tracking-normal"
+          }`}
+        >
           {isEn
             ? `Official Archival Records • Reg. No. ${registration.regNumber}`
             : isHi
@@ -152,24 +152,45 @@ export function InspiringJourneySection() {
               : `अधिकृत ऐतिहासिक दस्तऐवज • नोंदणी क्र. ${registration.regNumber}`}
         </p>
 
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-marathi-heading text-stone-900 dark:text-white leading-tight">
-          {isEn
-            ? OFFICIAL_LIBRARY_HISTORY.mainHeadingEn
-            : isHi
-              ? "हमारी प्रेरक यात्रा: साहित्य निकेतन, अंबाजोगाई"
-              : OFFICIAL_LIBRARY_HISTORY.mainHeading}
+        <h2
+          className="text-2xl sm:text-4xl md:text-[2.65rem] font-bold font-marathi-heading text-[#1E1915] dark:text-[#FAF2E8] leading-[1.32] mx-auto"
+          style={{ textWrap: "balance" }}
+        >
+          {isEn ? (
+            <>
+              Our Inspiring Journey:{" "}
+              <br className="hidden sm:block" />
+              Sahitya&nbsp;Niketan, Ambajogai
+            </>
+          ) : isHi ? (
+            <>
+              हमारी प्रेरक यात्रा:{" "}
+              <br className="hidden sm:block" />
+              साहित्य&nbsp;निकेतन, अंबाजोगाई
+            </>
+          ) : (
+            <>
+              आमचा प्रेरणादायी प्रवास:{" "}
+              <br className="hidden sm:block" />
+              साहित्य&nbsp;निकेतन, अंबाजोगाई
+            </>
+          )}
         </h2>
 
         {/* Founding Motto Inscription Callout */}
-        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#800020]/5 via-amber-500/5 to-transparent border border-[#800020]/20 dark:border-amber-500/20 text-center relative overflow-hidden my-6">
-          <Quote className="w-10 h-10 text-[#800020]/15 dark:text-amber-400/15 absolute -top-1 -left-1" />
-          <p className="text-xs uppercase tracking-widest font-bold text-[#800020] dark:text-amber-400 mb-1">
+        <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#800020]/[0.05] via-[#E5B869]/[0.08] to-[#FAF6EE]/60 dark:from-[#800020]/15 dark:via-[#E5B869]/[0.06] dark:to-transparent border border-[#800020]/15 dark:border-[#E5B869]/20 text-center relative overflow-hidden mt-8">
+          <Quote className="w-10 h-10 text-[#800020]/12 dark:text-[#E5B869]/15 absolute top-2 left-3" />
+          <p
+            className={`mx-auto max-w-none text-center text-xs font-semibold text-[#800020] dark:text-[#E5B869] mb-2 ${
+              isEn ? "uppercase tracking-widest" : "tracking-normal"
+            }`}
+          >
             {isEn ? "The Founding Motto (1945)" : isHi ? "संस्था का मूल ध्येय वाक्य (१९४५)" : "संस्थेचे मूळ ब्रीदवाक्य"}
           </p>
-          <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold font-marathi-heading text-stone-900 dark:text-amber-100">
+          <div className="text-2xl sm:text-3xl md:text-[2.15rem] font-bold font-marathi-heading text-[#1E1915] dark:text-[#FAF2E8] leading-[1.35]">
             “{isEn ? motto.en : motto.mr}”
           </div>
-          <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mt-2 max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-[#5C5349] dark:text-[#D5C2B4] mt-3 max-w-xl mx-auto leading-relaxed">
             {isEn
               ? "Laying the foundation of public awareness, social reform, and patriotic unity through literature."
               : isHi
@@ -181,28 +202,32 @@ export function InspiringJourneySection() {
 
       {/* ── 7 AUTHENTIC CHRONICLE CHAPTERS ── */}
       <div className="space-y-12 sm:space-y-16">
-        {chapters.map((chapter, idx) => {
+        {chapters.map((chapter) => {
           return (
             <article
               key={chapter.id}
               id={chapter.id}
-              className="p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#1A1215] border border-stone-200/80 dark:border-stone-800 shadow-sm transition-all hover:shadow-md space-y-6"
+              className="p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#1A1215] border border-[#E6DDD0] dark:border-[#332228] shadow-sm transition-all hover:shadow-md space-y-6"
             >
               {/* Chapter Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 dark:border-stone-800 pb-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EFE8DC] dark:border-[#332228] pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#800020] text-white text-sm font-black">
+                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#800020] text-white text-sm font-bold shrink-0">
                     {chapter.number}
                   </span>
                   <div>
-                    <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider block">
+                    <span
+                      className={`text-[11px] font-semibold text-[#8C6508] dark:text-[#E5B869] block ${
+                        isEn ? "uppercase tracking-wider" : "tracking-normal"
+                      }`}
+                    >
                       {isEn
                         ? EN_YEARS[chapter.id] ?? chapter.yearRange
                         : isHi
                           ? HI_YEARS[chapter.id] ?? chapter.yearRange
                           : chapter.yearRange}
                     </span>
-                    <h3 className="text-xl sm:text-2xl font-bold font-marathi-heading text-stone-900 dark:text-white">
+                    <h3 className="text-xl sm:text-2xl font-bold font-marathi-heading text-[#1E1915] dark:text-[#FAF2E8]">
                       {isEn ? chapter.titleEn : isHi ? HI_TITLES[chapter.id] ?? chapter.title : chapter.title}
                     </h3>
                   </div>
@@ -213,29 +238,33 @@ export function InspiringJourneySection() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Content Story (7 cols) */}
                 <div className="lg:col-span-7 space-y-4">
-                  <p className="text-sm sm:text-base leading-relaxed text-stone-700 dark:text-stone-300 font-marathi-body text-justify">
+                  <p className="text-sm sm:text-base leading-relaxed text-[#4A4139] dark:text-[#D5C2B4] font-marathi-body text-justify">
                     {isEn ? chapter.contentEn : chapter.content}
                   </p>
 
                   {/* Highlights Bullet List */}
                   <div className="pt-2">
-                    <h4 className="text-xs font-bold text-stone-900 dark:text-stone-200 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <h4
+                      className={`text-xs font-bold text-[#1E1915] dark:text-[#FAF2E8] mb-2.5 flex items-center gap-1.5 ${
+                        isEn ? "uppercase tracking-wider" : "tracking-normal"
+                      }`}
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#800020] dark:text-[#E5B869] shrink-0" />
                       {isEn
                         ? "Key Historical Takeaways:"
                         : isHi
                           ? "प्रमुख ऐतिहासिक संदर्भ:"
                           : "महत्त्वाचे ऐतिहासिक संदर्भ:"}
                     </h4>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-stone-600 dark:text-stone-300">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#4A4139] dark:text-[#D5C2B4]">
                       {(isEn
                         ? EN_HIGHLIGHTS[chapter.id] ?? chapter.keyHighlights
                         : isHi
                           ? HI_HIGHLIGHTS[chapter.id] ?? chapter.keyHighlights
                           : chapter.keyHighlights
                       ).map((hl, i) => (
-                        <li key={i} className="flex items-start gap-2 bg-stone-50 dark:bg-[#231A1E] p-2.5 rounded-xl border border-stone-100 dark:border-stone-800/80">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#800020] dark:bg-amber-400 shrink-0 mt-1.5" />
+                        <li key={i} className="flex items-start gap-2 bg-[#FAF6EE] dark:bg-[#23181C] p-2.5 rounded-xl border border-[#EFE8DC] dark:border-[#332228]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#800020] dark:bg-[#E5B869] shrink-0 mt-1.5" />
                           <span>{hl}</span>
                         </li>
                       ))}
@@ -245,7 +274,7 @@ export function InspiringJourneySection() {
 
                 {/* Real Archival Photo (5 cols) */}
                 {chapter.image && (
-                  <div className="lg:col-span-5 relative group overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800 shadow-sm aspect-4/3 w-full bg-stone-100 dark:bg-stone-900">
+                  <div className="lg:col-span-5 relative group overflow-hidden rounded-2xl border border-[#E6DDD0] dark:border-[#332228] shadow-sm aspect-4/3 w-full bg-[#F3ECE3] dark:bg-[#170F12]">
                     <Image
                       src={chapter.image}
                       alt={isEn ? chapter.titleEn : isHi ? HI_TITLES[chapter.id] ?? chapter.title : chapter.title}
@@ -253,9 +282,9 @@ export function InspiringJourneySection() {
                       sizes="(max-width: 1024px) 100vw, 400px"
                       className="object-cover object-center group-hover:scale-102 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80" />
-                    <div className="absolute bottom-3 inset-x-3 text-white text-xs font-semibold drop-shadow-sm flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-amber-400" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#120B0D]/80 via-transparent to-transparent opacity-85" />
+                    <div className="absolute bottom-3 inset-x-3 text-[#FAF2E8] text-xs font-semibold drop-shadow-sm flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#E5B869] shrink-0" />
                       <span>{isEn ? chapter.titleEn : isHi ? HI_TITLES[chapter.id] ?? chapter.title : chapter.title}</span>
                     </div>
                   </div>
@@ -267,19 +296,23 @@ export function InspiringJourneySection() {
       </div>
 
       {/* ── GOVERNANCE & TRUSTEES CARD (matches chapter-card style) ── */}
-      <div className="p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#1A1215] border border-stone-200/80 dark:border-stone-800 shadow-sm transition-all hover:shadow-md space-y-6">
+      <div className="p-6 sm:p-10 rounded-3xl bg-white dark:bg-[#1A1215] border border-[#E6DDD0] dark:border-[#332228] shadow-sm transition-all hover:shadow-md space-y-6">
         {/* Chapter-style header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-100 dark:border-stone-800 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EFE8DC] dark:border-[#332228] pb-4">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#800020] text-white">
+            <span className="flex items-center justify-center w-8 h-8 rounded-full bg-[#800020] text-white shrink-0">
               <Award className="w-4 h-4" />
             </span>
             <div>
-              <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider block">
+              <span
+                className={`text-[11px] font-semibold text-[#8C6508] dark:text-[#E5B869] block ${
+                  isEn ? "uppercase tracking-wider" : "tracking-normal"
+                }`}
+              >
                 {isEn ? registration.actEn : registration.act} ({isEn ? "Reg. No." : isHi ? "पंजीकरण सं." : "नोंदणी क्र."}{" "}
                 {registration.regNumber})
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold font-marathi-heading text-stone-900 dark:text-white">
+              <h3 className="text-xl sm:text-2xl font-bold font-marathi-heading text-[#1E1915] dark:text-[#FAF2E8]">
                 {isEn
                   ? "Board of Trustees & Leadership Legacy"
                   : isHi
@@ -290,7 +323,7 @@ export function InspiringJourneySection() {
           </div>
         </div>
 
-        <p className="text-sm sm:text-base leading-relaxed text-stone-700 dark:text-stone-300 font-marathi-body text-justify">
+        <p className="text-sm sm:text-base leading-relaxed text-[#4A4139] dark:text-[#D5C2B4] font-marathi-body text-justify">
           {isEn
             ? "Guided by legendary pioneers in 1962 and sustained by distinguished public trustees today."
             : isHi
@@ -301,8 +334,12 @@ export function InspiringJourneySection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
           {/* First Trustees */}
           <div className="space-y-2.5">
-            <h4 className="text-xs font-bold text-stone-900 dark:text-stone-200 uppercase tracking-wider flex items-center gap-1.5">
-              <Award className="w-4 h-4 text-[#800020] dark:text-amber-400" />
+            <h4
+              className={`text-xs font-bold text-[#1E1915] dark:text-[#FAF2E8] flex items-center gap-1.5 ${
+                isEn ? "uppercase tracking-wider" : "tracking-normal"
+              }`}
+            >
+              <Award className="w-4 h-4 text-[#800020] dark:text-[#E5B869] shrink-0" />
               <span>
                 {isEn
                   ? "First Trustees (1962)"
@@ -311,10 +348,10 @@ export function InspiringJourneySection() {
                     : "पहिले विश्वस्त मंडळ (१९६२)"}
               </span>
             </h4>
-            <ul className="grid grid-cols-1 gap-2 text-xs text-stone-600 dark:text-stone-300">
+            <ul className="grid grid-cols-1 gap-2 text-xs text-[#4A4139] dark:text-[#D5C2B4]">
               {(isEn ? registration.firstTrusteesEn : registration.firstTrustees).map((t, idx) => (
-                <li key={idx} className="flex items-start gap-2 bg-stone-50 dark:bg-[#231A1E] p-2.5 rounded-xl border border-stone-100 dark:border-stone-800/80">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#800020] dark:bg-amber-400 shrink-0 mt-1.5" />
+                <li key={idx} className="flex items-start gap-2 bg-[#FAF6EE] dark:bg-[#23181C] p-2.5 rounded-xl border border-[#EFE8DC] dark:border-[#332228]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#800020] dark:bg-[#E5B869] shrink-0 mt-1.5" />
                   <span>{t}</span>
                 </li>
               ))}
@@ -323,8 +360,12 @@ export function InspiringJourneySection() {
 
           {/* Current Trustees */}
           <div className="space-y-2.5">
-            <h4 className="text-xs font-bold text-stone-900 dark:text-stone-200 uppercase tracking-wider flex items-center gap-1.5">
-              <Users className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+            <h4
+              className={`text-xs font-bold text-[#1E1915] dark:text-[#FAF2E8] flex items-center gap-1.5 ${
+                isEn ? "uppercase tracking-wider" : "tracking-normal"
+              }`}
+            >
+              <Users className="w-4 h-4 text-[#800020] dark:text-[#E5B869] shrink-0" />
               <span>
                 {isEn
                   ? "Current Board of Trustees"
@@ -333,10 +374,10 @@ export function InspiringJourneySection() {
                     : "विद्यमान विश्वस्त मंडळ"}
               </span>
             </h4>
-            <ul className="grid grid-cols-1 gap-2 text-xs text-stone-600 dark:text-stone-300">
+            <ul className="grid grid-cols-1 gap-2 text-xs text-[#4A4139] dark:text-[#D5C2B4]">
               {(isEn ? registration.currentTrusteesEn : registration.currentTrustees).map((t, idx) => (
-                <li key={idx} className="flex items-start gap-2 bg-stone-50 dark:bg-[#231A1E] p-2.5 rounded-xl border border-stone-100 dark:border-stone-800/80">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 shrink-0 mt-1.5" />
+                <li key={idx} className="flex items-start gap-2 bg-[#FAF6EE] dark:bg-[#23181C] p-2.5 rounded-xl border border-[#EFE8DC] dark:border-[#332228]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#8C6508] dark:bg-[#E5B869] shrink-0 mt-1.5" />
                   <span className="font-medium">{t}</span>
                 </li>
               ))}
@@ -345,8 +386,8 @@ export function InspiringJourneySection() {
         </div>
 
         {/* Founding Youth & Dedicated Teachers Memorial Strip */}
-        <div className="pt-6 border-t border-stone-100 dark:border-stone-800 grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs text-stone-600 dark:text-stone-300">
-          <div className="p-4 rounded-2xl bg-amber-50/40 dark:bg-amber-950/15 border border-amber-200/50 dark:border-amber-900/30">
+        <div className="pt-6 border-t border-[#EFE8DC] dark:border-[#332228] grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs text-[#4A4139] dark:text-[#D5C2B4]">
+          <div className="p-4 rounded-2xl bg-[#FAF6EE] dark:bg-[#23181C] border border-[#E6DDD0] dark:border-[#332228]">
             <span className="text-[#800020] dark:text-[#E5B869] font-bold block mb-2.5">
               {isEn
                 ? "Pioneering Youth Founders (1945):"
@@ -358,14 +399,14 @@ export function InspiringJourneySection() {
               {foundingList.map((name, idx) => (
                 <span
                   key={idx}
-                  className="px-2.5 py-1 rounded-full bg-white dark:bg-[#1A1215] border border-stone-200/80 dark:border-stone-700/60 font-medium text-stone-700 dark:text-stone-200 leading-relaxed"
+                  className="px-2.5 py-1 rounded-full bg-white dark:bg-[#1A1215] border border-[#E6DDD0] dark:border-[#332228] font-medium text-[#1E1915] dark:text-[#FAF2E8] leading-relaxed"
                 >
                   {name}
                 </span>
               ))}
             </div>
           </div>
-          <div className="p-4 rounded-2xl bg-amber-50/40 dark:bg-amber-950/15 border border-amber-200/50 dark:border-amber-900/30">
+          <div className="p-4 rounded-2xl bg-[#FAF6EE] dark:bg-[#23181C] border border-[#E6DDD0] dark:border-[#332228]">
             <span className="text-[#800020] dark:text-[#E5B869] font-bold block mb-2.5">
               {isEn
                 ? "Early Dedicated Teachers (Honorary Service):"
@@ -377,7 +418,7 @@ export function InspiringJourneySection() {
               {teacherList.map((name, idx) => (
                 <span
                   key={idx}
-                  className="px-2.5 py-1 rounded-full bg-white dark:bg-[#1A1215] border border-stone-200/80 dark:border-stone-700/60 font-medium text-stone-700 dark:text-stone-200 leading-relaxed"
+                  className="px-2.5 py-1 rounded-full bg-white dark:bg-[#1A1215] border border-[#E6DDD0] dark:border-[#332228] font-medium text-[#1E1915] dark:text-[#FAF2E8] leading-relaxed"
                 >
                   {name}
                 </span>

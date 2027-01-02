@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { 
-  Geist,
-  Noto_Sans_Devanagari, 
+  Plus_Jakarta_Sans,
+  Mukta,
+  Noto_Serif_Devanagari,
 } from "next/font/google";
 import dynamic from "next/dynamic";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -11,6 +12,8 @@ import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provi
 import { LibrarySchema } from "@/components/seo/structured-data";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { CookieConsent } from "@/components/layout/cookie-consent";
+import { LiveEditProvider } from "@/context/live-edit-context";
+import { LiveEditBar } from "@/components/cms/live-edit-bar";
 import { Analytics } from "@vercel/analytics/next";
 import {
   DEFAULT_OG_IMAGE,
@@ -20,7 +23,8 @@ import {
 } from "@/lib/site";
 import "./globals.css";
 
-const geist = Geist({
+const plusJakartaSans = Plus_Jakarta_Sans({
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin", "latin-ext"],
   variable: "--font-geist-sans",
   display: "swap",
@@ -28,14 +32,23 @@ const geist = Geist({
 });
 
 /**
- * Unified Typography Suite:
- * - Noto Sans Devanagari: Headings, body & UI (same family as Maharashtra Times)
- * - Geist: Ultra-clean English & UI base
+ * Unified Typography Suite (Option D — Heritage Library + Modern Readability):
+ * - Noto Serif Devanagari (400–800): Real bold printed-book serif for Marathi/Hindi headings
+ * - Mukta (400–800): Ek Type Mumbai warm, crisp Devanagari sans for body & UI (authentic Marathi digits)
+ * - Plus Jakarta Sans (400–800): Warm geometric Latin/English font
  */
-const notoSansDevanagari = Noto_Sans_Devanagari({
+const mukta = Mukta({
   weight: ["400", "500", "600", "700", "800"],
   subsets: ["devanagari", "latin", "latin-ext"],
   variable: "--font-noto-devanagari",
+  display: "swap",
+  preload: true,
+});
+
+const notoSerifDevanagari = Noto_Serif_Devanagari({
+  weight: ["400", "500", "600", "700", "800"],
+  subsets: ["devanagari", "latin", "latin-ext"],
+  variable: "--font-tiro-marathi",
   display: "swap",
   preload: true,
 });
@@ -105,7 +118,7 @@ export default function RootLayout({
     <html
       lang="mr"
       suppressHydrationWarning
-      className={`${geist.variable} ${notoSansDevanagari.variable}`}
+      className={`${plusJakartaSans.variable} ${mukta.variable} ${notoSerifDevanagari.variable}`}
     >
       <head>
         <meta charSet="UTF-8" />
@@ -130,7 +143,10 @@ export default function RootLayout({
 
             <WishlistProvider>
               <TooltipProvider>
-                {children}
+                <LiveEditProvider>
+                  {children}
+                  <LiveEditBar />
+                </LiveEditProvider>
                 <MobileBottomNav />
                 <CookieConsent />
               </TooltipProvider>

@@ -297,16 +297,10 @@ export function Navbar() {
       title: isEn ? "About" : isHi ? "साहित्य निकेतन" : "साहित्य निकेतन",
       items: [
         { 
-          label: isEn ? "Introduction" : isHi ? "परिचय" : "परिचय", 
-          href: "/about#intro", 
-          icon: Info, 
-          description: isEn ? "81 years of literary tradition and heritage" : isHi ? "८१ वर्षों की ज्ञान परंपरा व कार्य" : "८१ वर्षांची अखंड ज्ञानपरंपरा व कार्य"
-        },
-        { 
-          label: isEn ? "History (81 Yrs)" : isHi ? "इतिहास (८१ वर्ष)" : "इतिहास (८१ वर्षे)",
+          label: isEn ? "Introduction" : isHi ? "परिचय" : "परिचय",
           href: "/history", 
           icon: History, 
-          description: isEn ? "Aug 1, 1945 — Amrit Mahotsav heritage saga" : isHi ? "१ अगस्त १९४५ — अमृत महोत्सव गौरवगाथा" : "१ ऑगस्ट १९४५ — अमृत महोत्सवी गौरवगाथा" 
+          description: isEn ? "Aug 1, 1945 — 81 years of literary heritage" : isHi ? "१ अगस्त १९४५ — ८१ वर्षों की ज्ञान परंपरा" : "१ ऑगस्ट १९४५ — ८१ वर्षांची अखंड ज्ञानपरंपरा व गौरवगाथा" 
         },
         { 
           label: isEn ? "Our Journey" : isHi ? "हमारी यात्रा" : "आमची वाटचाल", 
@@ -321,43 +315,49 @@ export function Navbar() {
         title: isEn ? "Struggle Against Nizam Rule & Foundation" : isHi ? "निजामशाही के विरुद्ध संघर्ष और साहित्य निकेतन की स्थापना" : "निजामशाहीविरुद्धचा लढा आणि साहित्य निकेतनची स्थापना",
         description: isEn ? "Ignited by underground freedom fighters in Hyderabad Liberation Movement on Tilak Punyatithi." : isHi ? "हैदराबाद मुक्तिसंग्राम के राष्ट्रभक्तों द्वारा प्रज्वलित ज्ञानदीप." : "हैद्राबाद मुक्तिसंग्रामातील भूमिगत राष्ट्रभक्तांनी लोकमान्य टिळक पुण्यतिथीला लावलेले ज्ञानदीप.",
         href: "/history",
-        ctaText: isEn ? "Explore History Gallery" : isHi ? "विशेष इतिहास दालन देखें" : "विशेष इतिहास दालन पहा",
+        ctaText: isEn ? "Read Introduction" : isHi ? "परिचय पढ़ें" : "परिचय वाचा",
       },
     },
     {
       title: isEn ? "Committee" : isHi ? "कार्यकारिणी" : "कार्यकारिणी",
       items: [
         { 
-          label: isEn ? "Board of Trustees" : isHi ? "विश्वस्त मंडल" : "विश्वस्त मंडळ", 
+          label: isEn ? "Current Trustees" : isHi ? "वर्तमान न्यासी मंडल" : "विद्यमान विश्वस्त मंडळ", 
           href: "/trustees", 
           icon: Users, 
-          description: isEn ? "Respected trustees & governing council" : isHi ? "संस्था के आदरणीय ट्रस्टी व नीति समिति" : "संस्थेचे आदरणीय विश्वस्त व धोरण समिती" 
+          description: isEn ? "Incumbent board of trustees & governance" : isHi ? "संस्था के वर्तमान न्यासी एवं नीति समिति" : "संस्थेचे विद्यमान विश्वस्त व धोरण समिती" 
         },
         { 
           label: isEn ? "Executive Committee" : isHi ? "कार्यकारिणी मंडल" : "कार्यकारिणी मंडळ", 
-          href: "/about#team", 
+          href: "/committee", 
           icon: Award, 
           description: isEn ? "Term 2023–24 to 2028–29" : isHi ? "कार्यकाल २०२३-२४ से २०२८-२९" : "कार्यकाल २०२३-२४ ते २०२८-२९" 
         },
         { 
-          label: isEn ? "Staff & Librarians" : isHi ? "ग्रंथपाल व कर्मचारी" : "ग्रंथपाल व कर्मचारी", 
-          href: "/about#team", 
-          icon: BookOpen, 
-          description: isEn ? "Section managers & reference assistants" : isHi ? "पुस्तकालय प्रबंधक व संदर्भ सहायक" : "दालन व्यवस्थापक व संदर्भ साहाय्यक" 
+          label: isEn ? "1962 Founding Trustees" : isHi ? "प्रथम न्यासी (१९६२)" : "पहिले विश्वस्त (१९६२)", 
+          href: "/founding-trustees", 
+          icon: History, 
+          description: isEn ? "First registered board (BHR/3/1962)" : isHi ? "पंजीकरण १९६२ के प्रथम न्यासी" : "नोंदणी १९६२ चे पहिले विश्वस्त मंडळ" 
         },
         { 
-          label: isEn ? "Founding Trustees & Luminaries" : isHi ? "पहिले विश्वस्त व संस्थापक" : "पहिले विश्वस्त व संस्थापक", 
-          href: "/trustees", 
-          icon: History, 
-          description: isEn ? "1962 founding board & 1945 visionary pioneers" : isHi ? "१९६२ के प्रथम ट्रस्टी व १९४५ के संस्थापक" : "१९६२ चे पहिले विश्वस्त मंडळ व १९४५ चे संस्थापक" 
+          label: isEn ? "1945 Founding Pioneers" : isHi ? "१९४५ के संस्थापक" : "१९४५ चे संस्थापक", 
+          href: "/founders", 
+          icon: Landmark, 
+          description: isEn ? "Visionary youth who started the library" : isHi ? "१ अगस्त १९४५ के ध्येयवादी युवा संस्थापक" : "१ ऑगस्ट १९४५ चे ध्येयवादी तरुण संस्थापक" 
+        },
+        { 
+          label: isEn ? "Early Teachers (1945–55)" : isHi ? "प्रारंभिक शिक्षक (१९४५–५५)" : "प्रारंभीचे शिक्षक (१९४५–५५)", 
+          href: "/early-teachers", 
+          icon: BookOpen, 
+          description: isEn ? "Honorary educators of the founding decade" : isHi ? "प्रारंभिक दशक के समर्पित शिक्षक" : "प्रारंभीच्या दशकातील समर्पित शिक्षक" 
         },
       ],
       showcase: {
         image: "/images/real/library_signboard.png",
         badge: isEn ? "Democratic Governance" : isHi ? "लोकतांत्रिक प्रबंधन" : "लोकशाही व्यवस्थापन",
-        title: isEn ? "Sahitya Niketan Board & Trustees" : isHi ? "साहित्य निकेतन नियामक व विश्वस्त मंडल" : "साहित्य निकेतन नियामक व विश्वस्त मंडळ",
+        title: isEn ? "Executive Committee (2023–29)" : isHi ? "कार्यकारिणी मंडल (२०२३–२९)" : "कार्यकारिणी मंडळ (२०२३–२९)",
         description: isEn ? "81 years of selfless knowledge service and transparent democratic administration." : isHi ? "८१ वर्षों की निष्कलंक ज्ञानसेवा और पारदर्शी प्रशासन." : "८१ वर्षांची निष्कलंक ज्ञानसेवा आणि लोकशाही मूल्यांवर आधारित पारदर्शी ग्रंथालय प्रशासन.",
-        href: "/about#team",
+        href: "/committee",
         ctaText: isEn ? "Meet the Committee" : isHi ? "कार्यकारिणी परिचय देखें" : "कार्यकारिणी परिचय पहा",
       },
     },
@@ -560,26 +560,8 @@ export function Navbar() {
 
             {/* Desktop & Tablet Masthead Row: Pure Centered Branding with Single CTA */}
             <div className="flex items-center justify-between gap-4">
-              {/* Left heritage note to keep logo perfectly centered */}
-              <div className="hidden lg:flex lg:w-36 xl:w-44 shrink-0 flex-col items-start gap-0.5 text-left">
-                <span className="text-[9.5px] font-bold uppercase tracking-[0.22em] text-[#B8860B] dark:text-[#E5B869]">
-                  {language === "en" ? "Established" : language === "hi" ? "स्थापना" : "स्थापना"}
-                </span>
-                <span className="font-marathi-heading text-[13px] font-bold leading-tight text-[#5A0A1A] dark:text-[#FAF2E8]">
-                  {language === "en"
-                    ? "1 August 1945"
-                    : language === "hi"
-                      ? "१ अगस्त १९४५"
-                      : "१ ऑगस्ट १९४५"}
-                </span>
-                <span className="text-[10px] font-semibold leading-tight text-stone-500 dark:text-stone-400">
-                  {language === "en"
-                    ? "Grade 'A' · Ambajogai"
-                    : language === "hi"
-                      ? "वर्ग 'अ' · अंबाजोगाई"
-                      : "वर्ग 'अ' · अंबाजोगाई"}
-                </span>
-              </div>
+              {/* Left spacer to keep logo centered opposite the CTA */}
+              <div aria-hidden="true" className="hidden lg:block lg:w-36 xl:w-44 shrink-0" />
 
               {/* Center: Grand Centered Heritage Logo */}
               <div className="flex-1 flex justify-center text-center py-1 sm:py-2">

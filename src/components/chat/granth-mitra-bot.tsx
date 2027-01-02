@@ -18,6 +18,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
+import { hapticTap } from "@/lib/haptics";
 
 interface ChatMessage {
   id: string;
@@ -320,7 +321,10 @@ export function GranthMitraBot() {
                       {filteredFaqs.map((item, idx) => (
                         <div
                           key={idx}
-                          onClick={() => handleSend(item.query)}
+                          onClick={() => {
+                            hapticTap();
+                            handleSend(item.query);
+                          }}
                           className="flex items-center justify-between py-2 px-2.5 rounded-xl hover:bg-[#FAF2E6] dark:hover:bg-slate-800/80 cursor-pointer transition-colors text-xs font-bold text-gray-800 dark:text-slate-200 group"
                         >
                           <span className="truncate pr-2">{item.title}</span>
@@ -406,7 +410,10 @@ export function GranthMitraBot() {
                     {FAQ_ITEMS.map((item, idx) => (
                       <div
                         key={idx}
-                        onClick={() => handleSend(item.query)}
+                        onClick={() => {
+                          hapticTap();
+                          handleSend(item.query);
+                        }}
                         className="bg-white dark:bg-slate-900 p-3 rounded-xl border border-gray-200 dark:border-slate-800 hover:border-[#C0392B] cursor-pointer transition-all flex items-center justify-between text-xs font-bold"
                       >
                         <span>{item.title}</span>
