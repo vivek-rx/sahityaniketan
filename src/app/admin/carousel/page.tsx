@@ -409,7 +409,7 @@ export default function AdminCarouselPage() {
                 { label: isMr ? "फलक" : "Signboard", url: "/images/real/library_signboard.webp" },
                 { label: isMr ? "कपाटे" : "Cupboards", url: "/images/real/library_cupboards.webp" },
                 { label: isMr ? "दुर्मीळ ग्रंथ" : "Rare Books", url: "/images/real/library_vintage_books.webp" },
-                { label: isMr ? "शिलालेख" : "1945 Plaque", url: "/images/real/library_inauguration_plaque.webp" },
+                { label: isMr ? "उद्घाटन फलक" : "1997 Plaque", url: "/images/real/library_inauguration_plaque.webp" },
               ].map((p) => (
                 <button
                   key={p.url}

@@ -13,7 +13,7 @@ const MARATHI_MILESTONES: ContourTimelineItem[] = [
       "“एक हृदय हो भारत जननी” या उदात्त प्रेरणेने १ ऑगस्ट १९४५ रोजी अंबाजोगाईत साहित्य निकेतनची स्थापना झाली. श्री. गोविंदलाल जाजू, विश्वराव जाधव, रामचंद्रजी क्षीरसागर, विपत वहमवार, चंद्रगुप्त आर्य, के. बी. पाटील, प्र. गो. रामदासी या ध्येयवादी तरुणांनी स्वातंत्र्यलढ्यात लोकजागृतीसाठी ग्रंथालय सुरू केले.",
     image: {
       src: "/images/real/library_inauguration_plaque.webp",
-      alt: "स्थापना शिलालेख फलक १९४५",
+      alt: "नुतन इमारत उद्घाटन शिलालेख (६ ऑगस्ट १९९७)",
     },
     linkLabel: "स्थापना इतिहास वाचा",
     link: "/history#founding-chapter",
@@ -121,7 +121,7 @@ const ENGLISH_MILESTONES: ContourTimelineItem[] = [
       "Inspired by 'Ek Hriday Ho Bharat Janani', Sahitya Niketan was founded on 1 August 1945 by zealous youth including Govindlal Jaju, Vishwarao Jadhav, Ramchandraji Kshirsagar, Vipat Wahamwar, Chandragupta Arya, K. B. Patil, and P. G. Ramdasi to awaken civic consciousness during the freedom struggle.",
     image: {
       src: "/images/real/library_inauguration_plaque.webp",
-      alt: "Founding Inscription 1945",
+      alt: "New Building Inauguration Plaque (6 August 1997)",
     },
     linkLabel: "Read Foundation Chapter",
     link: "/history#founding-chapter",
@@ -229,7 +229,7 @@ const HINDI_MILESTONES: ContourTimelineItem[] = [
       "“एक हृदय हो भारत जननी” के पवित्र ध्येय से १ अगस्त १९४५ को अंबाजोगाई में साहित्य निकेतन की स्थापना हुई। स्वाधीनता आंदोलन के दौरान लोकचेतना जागृत करने हेतु युवाओं ने इस ग्रन्थालय का शुभारम्भ किया।",
     image: {
       src: "/images/real/library_inauguration_plaque.webp",
-      alt: "स्थापना शिलालेख पट्टिका १९४५",
+      alt: "नवीन भवन उद्घाटन शिलालेख (६ अगस्त १९९७)",
     },
     linkLabel: "स्थापना इतिहास पढ़ें",
     link: "/history#founding-chapter",

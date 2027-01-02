@@ -100,7 +100,7 @@ export function StatsSection() {
               <div className="relative rounded-2xl overflow-hidden border border-[#E5DAC6] dark:border-[#3A2A2F] shadow-md aspect-4/3 bg-[#F3ECE3] dark:bg-[#24171C]">
                 <Image
                   src="/images/real/library_inauguration_plaque.webp"
-                  alt={isEn ? "Sahitya Niketan Original Founding Inscription - 1 August 1945" : isHi ? "साहित्य निकेतन मूल स्थापना शिलालेख - १ अगस्त १९४५" : "साहित्य निकेतन मूळ स्थापना शिलालेख - १ ऑगस्ट १९४५"}
+                  alt={isEn ? "Sahitya Niketan New Building Inauguration Plaque - 6 August 1997" : isHi ? "साहित्य निकेतन नवीन भवन उद्घाटन शिलालेख - ६ अगस्त १९९७" : "साहित्य निकेतन नुतन इमारत उद्घाटन शिलालेख - ६ ऑगस्ट १९९७"}
                   fill
                   className="object-cover group-hover:scale-103 transition-transform duration-500"
                   sizes="(max-width: 1024px) 100vw, 420px"
@@ -113,10 +113,10 @@ export function StatsSection() {
                 {/* Overlaid Historical Tag */}
                 <div className="absolute bottom-3 left-3 right-3 text-white">
                   <span className="inline-block px-2.5 py-1 rounded bg-[#800020]/90 backdrop-blur-xs text-[11px] font-bold tracking-wider uppercase mb-1">
-                    {isEn ? "Historic Foundation Inscription" : isHi ? "मूल स्थापना शिलालेख" : "मूळ स्थापना शिलालेख"}
+                    {isEn ? "New Building Inauguration Plaque" : isHi ? "नवीन भवन उद्घाटन शिलालेख" : "नुतन इमारत उद्घाटन शिलालेख"}
                   </span>
                   <p className="text-xs text-stone-200 font-medium leading-snug">
-                    {isEn ? "Unveiled on 1 August 1945 at Ambajogai" : isHi ? "१ अगस्त १९४५ को अनावरित ऐतिहासिक कोनशिला" : "१ ऑगस्ट १९४५ रोजी अनावरण झालेली ऐतिहासिक कोनशिला"}
+                    {isEn ? "Unveiled on 6 August 1997 at Ambajogai" : isHi ? "६ अगस्त १९९७ को अनावरित उद्घाटन पट्टिका" : "६ ऑगस्ट १९९७ रोजी अनावरण झालेली उद्घाटन पट्टिका"}
                   </p>
                 </div>
               </div>

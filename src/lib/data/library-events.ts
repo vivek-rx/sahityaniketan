@@ -53,9 +53,9 @@ export const LIBRARY_EVENTS: LibraryEvent[] = [
       {
         id: "p1-1",
         url: "/images/real/library_inauguration_plaque.webp",
-        caption: "साहित्य निकेतन मूळ ऐतिहासिक स्थापना शिलालेख (१ ऑगस्ट १९४५)",
-        captionEn: "Sahitya Niketan Original Historic Founding Inscription (1 August 1945)",
-        captionHi: "साहित्य निकेतन मूल ऐतिहासिक स्थापना शिलालेख (१ अगस्त १९४५)",
+        caption: "साहित्य निकेतन नुतन इमारत उद्घाटन शिलालेख (६ ऑगस्ट १९९७)",
+        captionEn: "Sahitya Niketan New Building Inauguration Plaque (6 August 1997)",
+        captionHi: "साहित्य निकेतन नवीन भवन उद्घाटन शिलालेख (६ अगस्त १९९७)",
       },
       {
         id: "p1-2",
@@ -232,9 +232,9 @@ export const LIBRARY_EVENTS: LibraryEvent[] = [
       {
         id: "p5-2",
         url: "/images/real/library_inauguration_plaque.webp",
-        caption: "मुक्तिसंग्राम काळातील मूळ स्थापना शिलालेख",
-        captionEn: "Founding Plaque from the Hyderabad Liberation Struggle Era",
-        captionHi: "मुक्ति संग्राम कालीन मूल स्थापना शिलालेख",
+        caption: "नुतन इमारत उद्घाटन शिलालेख (६ ऑगस्ट १९९७)",
+        captionEn: "New Building Inauguration Plaque (6 August 1997)",
+        captionHi: "नवीन भवन उद्घाटन शिलालेख (६ अगस्त १९९७)",
       },
       {
         id: "p5-3",

@@ -47,9 +47,9 @@ export default function HistoryPage() {
       ),
       image: "/images/real/library_inauguration_plaque.webp",
       alt: t(
-        "साहित्य निकेतन मूळ स्थापना शिलालेख, १ ऑगस्ट १९४५",
-        "साहित्य निकेतन मूल स्थापना शिलालेख, १ अगस्त १९४५",
-        "Original Sahitya Niketan inauguration plaque from 1 August 1945"
+        "साहित्य निकेतन नुतन इमारत उद्घाटन शिलालेख, ६ ऑगस्ट १९९७",
+        "साहित्य निकेतन नवीन भवन उद्घाटन शिलालेख, ६ अगस्त १९९७",
+        "Sahitya Niketan new building inauguration plaque, 6 August 1997"
       ),
       reverse: false,
     },
